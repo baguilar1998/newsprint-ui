@@ -1,0 +1,227 @@
+# Newsprint UI design direction: the wall, with a colour for each category
+
+Approved by Brian on 25 December 2026, after comparing three directions.
+
+**The idea:** a gallery wall. Big slab headlines, serif text to read, plain sans controls, and pictures hung at one height.
+The page is black and white. A story or recipe can wear the colour of its category. Artworks never do.
+
+**The mockup is `mockups/c-colour/`.** It adds one short stylesheet to `mockups/c-wall/`, which shows the same pages without
+category colours. `a-band` and `b-column` were not chosen. To view them, run this from the repo root and open
+<http://localhost:4321>:
+
+```bash
+python3 -m http.server 4321 --bind 127.0.0.1 --directory mockups
+```
+
+Where this file and the mockup differ, this file wins. The mockup is a picture of the design, not code to build on.
+
+## Colour
+
+### The page
+
+| Name | Use | Light | Dark |
+|---|---|---|---|
+| Page | Background | `#ffffff` | `#121212` |
+| Ink | Text, main button, selected option | `#171717` | `#f2f1ee` |
+| Soft | Captions, dates, labels in a list | `#5b5b58` | `#abaaa5` |
+| Wall | Behind an artwork, footer, quiet button | `#ecebe7` | `#222221` |
+| Line | Thin lines in lists | `#cfcdc7` | `#41413f` |
+| Focus | Focus outline | `#1b4fd8` | `#9cb8ff` |
+
+Lowest text contrast: soft on wall, 5.7:1 in light and 6.8:1 in dark. WCAG AA asks for 4.5:1.
+
+### The block
+
+A block is a large area of flat colour with text on it. It is the only bright colour on the page.
+
+| Name | Value | Contrast with its text |
+|---|---|---|
+| Block, the default when categories are off | `#f7cf1d` | 11.8:1 |
+| Text on any block | `#171717` | |
+| Button on a block | `#ffffff`, with `#171717` text | 17.9:1 |
+
+### Category colours
+
+Optional. The library names them by colour, and each site decides what they stand for.
+
+| Tone | Value | Contrast with its text | In the mockup |
+|---|---|---|---|
+| Blue | `#a9c8f7` | 10.4:1 | Printmaking |
+| Pink | `#f6b3c4` | 10.3:1 | Textiles |
+| Orange | `#f3a36d` | 8.7:1 | Painting |
+| Stone | `#cdcdc6` | 11.2:1 | Photography |
+| Green | `#a3d7b1` | 11.0:1 | Books |
+| Yellow | `#f6d55c` | 12.4:1 | Opinion |
+| Lime | `#d2dd66` | 12.1:1 | Tequila |
+| Sand | `#cbbca6` | 9.6:1 | Mezcal |
+| Amber | `#efb25c` | 9.5:1 | Whiskey |
+| Teal | `#a2d3c9` | 10.8:1 | Gin |
+
+### Colour rules
+
+- Blocks keep the same colour in dark theme, with the same dark text. Darker versions were tried and looked muddy.
+- A category's colour fills its title area, pull quote and lead story, and a small square beside its name in lists.
+- **Always print the category's name.** The square is decoration, at under 3:1 against a white page.
+- Never use a block colour for text, lines, icons or buttons.
+- One category per article or recipe page. A front page has two blocks at most, never touching.
+- Artworks hang on wall grey, so no colour competes with them.
+
+## Type
+
+| Role | Font | Fallbacks | Used for |
+|---|---|---|---|
+| Headline | Besley | Rockwell, Georgia, serif | Titles, headings, quotes, large numbers, site name |
+| Reading | Source Serif 4 | Georgia, serif | Article text, summaries, wall labels, reviews, method |
+| Control | Archivo | system-ui, sans-serif | Buttons, menus, bylines, captions, facts |
+
+All three are under the SIL Open Font License 1.1, checked in the Google Fonts repo.
+
+Eight sizes, and no others:
+
+| Size | Desktop | Phone, 860px and under | Line height | Used for |
+|---|---|---|---|---|
+| Small | 15px | 15px | 1.45 | Captions, notes under a name |
+| Base | 17px | 17px | 1.45 | Controls, bylines, facts |
+| Reading | 21px | 20px | 1.55 in articles, 1.4 elsewhere | Article text, wall labels, reviews |
+| Large | 24px | 22px | 1.4 for text, 1.08 for headings | Summaries, method, headings in lists |
+| Heading | 32px | 32px | 1.08 | Section headings, artwork title, site name |
+| Lead | 40 to 68px, `4.4vw` | 40px | 1 | Lead story, long titles, measure amounts |
+| Display | 42 to 92px, `6vw` | 42px | 1 | Pull quote, opinion |
+| Title | 44 to 110px, `7.6vw` | 44px | 1 | Title of an article or recipe |
+
+| Weight | Use |
+|---|---|
+| 400 | Text |
+| 600 | Buttons, menus, names |
+| 700 | Headings |
+| 800 | Lead, display and title sizes |
+| 900 | Site name only |
+
+- Letter spacing is -0.02em on headings and -0.04em on lead, display, title and the site name. Text has none.
+- A title longer than about 45 characters uses the lead size.
+- **The largest value of a fluid size is at most 2.5 times its smallest.** Beyond that, browser zoom cannot double the text.
+  In code, write the fixed values in `rem`, so the reader's own text size counts too.
+- Article lines are about 60 to 75 characters on tablet and desktop, and never wider than 640px.
+- Italics only for titles of works and real emphasis.
+
+## Spacing
+
+One scale: **4, 8, 12, 16, 24, 32, 48, 64, 96px**.
+
+| Where | Desktop | Phone |
+|---|---|---|
+| Side margin | 32px, more above 1664px | 16px |
+| Between columns | 24px | 16px |
+| Between buttons | 8px | 8px |
+| Above and below a row in a list | 12px | 12px |
+| Between paragraphs | 24px | 24px |
+| Inside a block, above and below | 32 to 48px, 64px in a pull quote | 24 to 32px, 48px in a pull quote |
+| Above a section | 64 to 96px | 48 to 64px |
+| Between a section heading and its content | 24px | 16 to 24px |
+
+## Lines, corners and depth
+
+- Lines are 1px. They go above each row in a list: facts, measures, shows, reviews and short reads.
+- On a block, the line is its text colour at 35%.
+- No lines around things, between sections or under headings. Space separates those.
+- Corners are square. There are no shadows and no gradients.
+
+## Grid
+
+- 12 equal columns, 1600px wide at most. Blocks and lead pictures run to the edges of the screen.
+- **Text starts at column 5.** Section headings, bylines and dates sit in columns 1 to 4. This empty left side is what makes a
+  page look like a wall, so do not fill it.
+
+| Part | Columns on desktop |
+|---|---|
+| Title | 1 to 11 |
+| Summary, facts, method, pictures in an article | 5 to 10 |
+| Article text | 5 to 9, or 5 to 11 at 1150px and under |
+| Lists | 5 to 12, in two or three columns |
+| Front page lead | Picture 7, block 5 |
+| Opinion | Block 7, picture 5 |
+| Artwork | Picture 8, wall label 4 |
+| Recipe | Picture 6, measures 6 |
+
+At 860px and under, everything is one column.
+
+## Pictures
+
+- **Pictures in a row share one height, and keep their own shapes.** On a phone they are 250px high and scroll sideways, with
+  the next one partly showing.
+- Never crop an artwork on its own page or in a row. Lead pictures may be cropped.
+- A picture is wider than the text around it.
+- Captions are small and soft: first what it is, then the credit.
+- If a picture is missing, the text takes its place. Never show an empty box.
+
+## Controls
+
+- Every control is at least 44px high and wide. The link on a headline is at least 46px high.
+- **Main button:** ink with page-coloured text, one per group. **Quiet button:** wall grey with ink text, or white on a block.
+- Hover underlines the words. Colour never changes alone.
+- Links in text are always underlined. Headlines are underlined on hover.
+- The current page has a 3px underline. The selected option is filled with ink.
+- Focus is a 3px outline with a 3px gap, in the focus colour, or `#171717` on a block.
+- Sentence case everywhere.
+
+## The four pages
+
+| Page | From top to bottom |
+|---|---|
+| Article | Title block, picture edge to edge, caption, text with the byline on the left, one pull quote, more stories in a row |
+| Artwork | Picture on wall grey with its label beside it, facts, works hanging nearby |
+| Front page | Lead story, new stories in a row, opinion block, shows, short reads |
+| Recipe | Title block, picture beside the measures, method, facts, reviews, what to try next |
+
+On the recipe page the title and measures share one colour, so it wraps around the picture.
+
+## What a theme can change
+
+| Can change | Stays the same |
+|---|---|
+| All page colours, in light and dark | One meaning for each colour name |
+| The block colour, and category colours on or off, with any names | Dark text on blocks, and the name printed beside the colour |
+| The three fonts, and their weights | Which role each font plays |
+| Text sizes, within the 2.5 times rule | The eight steps |
+| The 4px spacing step, side margin and widest width | The 12 columns and the order of the page |
+| Corners, 0 by default | No shadows and no gradients |
+| Line colour | 44px controls and visible focus |
+
+A theme can cover the whole site or one part of a page. Whoever makes it must check its contrast again.
+
+**The Bevy theme** is the first test. It needs Libre Franklin in all three roles, ink `#1a1a1c`, soft `#5c5d62`, line `#d6d7da`,
+wall `#e4e5e7`, focus `#2468e5`, a 1220px page, and one colour for each of its ten spirits. Bevy has no dark theme, so its dark
+colours are new work. Its exact values are in `docs/design/direction.md` in the Bevy repo.
+
+## What to avoid
+
+- Gradients, shadows, rounded cards, and boxes around things that a line or space can separate.
+- Small all-caps labels, wide letter spacing, and text under 15px.
+- More than one main button in a group, or a row of buttons where a list would do.
+- Icons for decoration. Add one only when it is clearer than a word.
+- Colour without a meaning, tinted page backgrounds, and coloured text.
+- A grid of equal cards on the front page.
+- A museum's logo, pictures, fonts or exact layout.
+
+## Not designed yet
+
+These are not in the mockup. Brian judges each one when it is first built.
+
+- **Form fields.** Start from a 1px border in `#767672` in light and `#8a8a85` in dark. That is at least 3.8:1 on page and wall,
+  above the 3:1 that WCAG asks for.
+- Error, success and warning colours.
+- Pressed, disabled and loading states.
+- Dialog, tabs, accordion, tags and icons.
+- Movement. Start with none.
+
+## What was checked
+
+On 25 December 2026, in one Chromium browser: all four pages, with and without category colours, in light and dark, at 320,
+390, 720, 768, 1024, 1440 and 1920px wide.
+
+- Text contrast, headings in order, picture descriptions, visible focus, 44px touch height (except links inside a sentence),
+  and no sideways scrolling of the page.
+- 720px is the same layout as 200% zoom on a 1440px screen, and 320px the same as 400% on a 1280px one.
+
+**Not checked:** Safari, Firefox, a real phone, VoiceOver, a full walk through by keyboard, larger text set in the browser,
+Windows high contrast mode, very long words, and languages other than English.
