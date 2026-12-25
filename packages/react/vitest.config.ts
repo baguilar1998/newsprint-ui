@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { type PlaywrightProviderOptions, playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 
@@ -11,6 +12,9 @@ const project = (
   browsers: BrowserName[],
   contextOptions: PlaywrightProviderOptions["contextOptions"] = {},
 ) => ({
+  resolve: {
+    alias: [{ find: /^newsprint-ui$/, replacement: fileURLToPath(new URL("src/index.ts", import.meta.url)) }],
+  },
   test: {
     name,
     include: [include],

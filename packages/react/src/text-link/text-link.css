@@ -1,0 +1,45 @@
+@layer newsprint.components {
+  .np-link {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--np-link-line-color, currentColor);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .np-link-standalone {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: var(--np-control-size);
+    min-height: var(--np-control-size);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-base);
+    font-weight: var(--np-weight-control);
+    line-height: var(--np-line-height-base);
+    letter-spacing: normal;
+  }
+
+  @media (hover: hover) {
+    .np-link:hover {
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .np-link:active {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 3px;
+  }
+
+  .np-link:focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+  }
+
+  .np-link-standalone:focus-visible {
+    outline-offset: var(--np-focus-gap);
+    box-shadow: 0 0 0 var(--np-focus-gap) var(--np-color-focus-ring, transparent);
+  }
+}

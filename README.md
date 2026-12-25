@@ -2,7 +2,7 @@
 
 Styled React components for art, journalism and blogging sites. Plain CSS, with no other component library underneath.
 
-**Early work.** Button is the only component so far, and it is not on npm yet.
+**Early work.** It is not on npm yet.
 
 ## Work on it
 

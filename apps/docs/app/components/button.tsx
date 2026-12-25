@@ -1,36 +1,11 @@
-import type { ReactNode } from "react";
+import docs from "docs-of:button";
+import { Button } from "newsprint-ui";
+import { useState } from "react";
+import { ComponentPage } from "../component-page.tsx";
+import type { Prints } from "../print.tsx";
 
-const square = "0 0 400 400";
-const wide = "0 0 820 400";
-
-const colours = ["yellow", "pink", "blue", "orange", "green", "stone", "teal", "lime", "amber", "sand"];
-
-const tiles = [
-  <path key="quarter" d="M0 0h200a200 200 0 0 1-200 200z" />,
-  <circle key="circle" cx="100" cy="100" r="70" />,
-  <path key="half" d="M0 100a100 100 0 0 1 200 0z" />,
-  <path key="lines" d="M0 20h200v24H0zM0 88h200v24H0zM0 156h200v24H0z" />,
-  <path key="corner" d="M0 0l200 200H0z" />,
-  <path key="arch" d="M30 200v-100a70 70 0 0 1 140 0v100z" />,
-  <path key="square" d="M60 60h80v80H60z" />,
-];
-
-const pieces: Record<string, { viewBox: string; shapes: ReactNode }> = {
-  palette: {
-    viewBox: "0 0 1200 600",
-    shapes: Array.from({ length: 18 }, (_, index) => {
-      const x = (index % 6) * 200;
-      const y = Math.floor(index / 6) * 200;
-      return (
-        <g key={`${x} ${y}`} transform={`translate(${x} ${y})`}>
-          <rect width="200" height="200" data-np-block={colours[(index * 3) % colours.length]} />
-          {tiles[(index * 2) % tiles.length]}
-        </g>
-      );
-    }),
-  },
+const prints: Prints = {
   poster: {
-    viewBox: "0 0 1200 600",
     shapes: (
       <>
         <rect x="700" width="500" height="600" data-np-block="yellow" />
@@ -42,7 +17,7 @@ const pieces: Record<string, { viewBox: string; shapes: ReactNode }> = {
     ),
   },
   group: {
-    viewBox: wide,
+    wide: "on desktop",
     shapes: (
       <>
         <circle cx="690" cy="235" r="190" data-np-block="orange" />
@@ -51,7 +26,6 @@ const pieces: Record<string, { viewBox: string; shapes: ReactNode }> = {
     ),
   },
   "hover-line": {
-    viewBox: square,
     shapes: (
       <>
         <rect width="400" height="190" data-np-block="pink" />
@@ -59,8 +33,16 @@ const pieces: Record<string, { viewBox: string; shapes: ReactNode }> = {
       </>
     ),
   },
+  text: {
+    wide: "on desktop",
+    shapes: (
+      <>
+        <circle cx="660" cy="150" r="140" data-np-block="green" />
+        <circle cx="430" cy="215" r="45" className="outline" />
+      </>
+    ),
+  },
   selected: {
-    viewBox: square,
     shapes: (
       <>
         <rect x="35" y="45" width="150" height="150" className="outline" />
@@ -69,7 +51,6 @@ const pieces: Record<string, { viewBox: string; shapes: ReactNode }> = {
     ),
   },
   loading: {
-    viewBox: square,
     shapes: (
       <>
         <rect width="400" height="235" data-np-block="teal" />
@@ -81,7 +62,6 @@ const pieces: Record<string, { viewBox: string; shapes: ReactNode }> = {
     ),
   },
   disabled: {
-    viewBox: square,
     shapes: (
       <>
         <rect x="190" width="210" height="400" data-np-block="sand" />
@@ -90,7 +70,6 @@ const pieces: Record<string, { viewBox: string; shapes: ReactNode }> = {
     ),
   },
   link: {
-    viewBox: square,
     shapes: (
       <>
         <path d="M0 30l130 95L0 220z" data-np-block="lime" />
@@ -100,7 +79,7 @@ const pieces: Record<string, { viewBox: string; shapes: ReactNode }> = {
     ),
   },
   "on-a-block": {
-    viewBox: wide,
+    wide: "always",
     shapes: (
       <>
         <rect x="410" width="410" height="400" data-np-block="yellow" />
@@ -110,16 +89,26 @@ const pieces: Record<string, { viewBox: string; shapes: ReactNode }> = {
   },
 };
 
-/** The paper is always light, so the art looks the same in both schemes. */
-export function Canvas({ art, children }: { art: string; children?: ReactNode }) {
-  const piece = pieces[art];
-  if (!piece) throw new Error(`There is no art called ${art}`);
+function LargeButton() {
+  const [loading, setLoading] = useState(false);
+  const subscribe = () => {
+    setLoading(true);
+    setTimeout(() => setLoading(false), 2000);
+  };
   return (
-    <div className={`canvas canvas-${art}`} data-np-scheme="light">
-      <svg aria-hidden="true" viewBox={piece.viewBox} preserveAspectRatio="xMaxYMin slice">
-        {piece.shapes}
-      </svg>
-      {children && <div className="canvas-work">{children}</div>}
-    </div>
+    <Button variant="main" hover="line" loading={loading} loadingText="Thank you" onClick={subscribe}>
+      Subscribe
+    </Button>
   );
+}
+
+const sample = (
+  <>
+    <Button variant="main">Subscribe</Button>
+    <Button>Save</Button>
+  </>
+);
+
+export default function ButtonPage() {
+  return <ComponentPage docs={docs} prints={prints} sample={sample} parts={{ LargeButton }} />;
 }

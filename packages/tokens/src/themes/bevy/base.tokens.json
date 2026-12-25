@@ -179,5 +179,11 @@
       "$type": "string",
       "$value": "none"
     }
+  },
+  "link": {
+    "line-color": {
+      "$type": "string",
+      "$value": "color-mix(in srgb, currentColor 50%, transparent)"
+    }
   }
 }

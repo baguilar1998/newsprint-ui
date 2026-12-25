@@ -2,3 +2,11 @@
 @import "./block.css";
 @import "./visually-hidden.css";
 @import "../button/button.css";
+@import "../heading/heading.css";
+@import "../text/text.css";
+@import "../text-link/text-link.css";
+@import "../tag-list/tag-list.css";
+@import "../icons/icons.css";
+@import "../icon-button/icon-button.css";
+@import "../notice/notice.css";
+@import "../skip-link/skip-link.css";

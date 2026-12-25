@@ -8,5 +8,5 @@
       "newsprint-ui": ["./src/index.ts"]
     }
   },
-  "include": ["src", "scripts", "test", "*.ts"]
+  "include": ["src", "stories", "scripts", "test", "*.ts"]
 }

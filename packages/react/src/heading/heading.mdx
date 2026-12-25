@@ -1,0 +1,126 @@
+<Title summary="Names a page, a section or a story.">Heading</Title>
+
+<Poster art="poster" scale={0.5} caption="A working Heading, in its largest size, title.">
+  <LargeHeading />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="sizes" title="Level" option="level={1}">
+
+Its place in the outline of the page, from 1 to 6. Level 1 is a title, 2 a section and 3 a story in a list. Each picks its own
+size.
+
+</Work>
+
+<Work name="link" title="Headline link" option="<a>">
+
+Put a plain link inside, or the `Link` of Next.js or React Router. It is underlined on hover, and its press area is at least 46px
+high.
+
+</Work>
+
+<Work name="words-link" title="A link in the words" option="<TextLink>">
+
+When only some of the words are a link, use a text link. It stays underlined, so people can see it.
+
+</Work>
+
+<Work name="size" title="Size" option={'size="lead"'}>
+
+When the look should differ from the level. This is a level 2 heading, as large as a lead story. A title of more than about 45
+characters also looks best as `lead`.
+
+</Work>
+
+<Work name="another-element" title="On another element" option="headingClass()">
+
+For words that look like a heading but are not one, such as a large number or a legend.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+Inside a block, headings use the block's dark text, also in the dark theme.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use one level 1 heading on a page: its title.
+- Go down one level at a time. Choose the level for the outline, then change `size` if the look is wrong.
+- For words that only need to be large, use `headingClass()` on another element.
+- Heading has no space around it. The page or its grid decides that.
+
+</Section>
+
+<Section title="Writing">
+
+- Use sentence case, without a full stop.
+- Say what the story is about, so that it makes sense on its own in a list.
+- Use italics only for the title of a work.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is the browser's own heading, so screen reader users can jump from one to the next.
+- On a phone, all sizes grow with the reader's own text size. On a wide screen, the three largest follow the width of the screen
+  instead, so they grow later than the rest when someone zooms in.
+- Long words break instead of leaving a narrow screen.
+- A headline link shows a 3px outline on focus.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal heading also work, including `ref`, `className`, `style` and `id`.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-heading`, and `np-heading-` with a size.
+
+`headingClass()` takes `size` and `className`. Without a size, it is `heading`.
+
+```tsx
+import { headingClass } from "newsprint-ui";
+
+<legend className={headingClass({ size: "large" })}>Your visit</legend>
+```
+
+A theme changes the font, weights and sizes for all headings at once.
+
+<More title="Variables that change headings">
+
+| Variable | Changes |
+|---|---|
+| `--np-font-headline` | Font |
+| `--np-weight-heading`, `--np-weight-display` | Weight of the two small sizes, and of the three large ones |
+| `--np-text-large`, `--np-text-heading`, `--np-text-lead`, `--np-text-display`, `--np-text-title` | Text sizes |
+| `--np-line-height-heading`, `--np-line-height-lead`, `--np-line-height-display`, `--np-line-height-title` | Line heights |
+| `--np-letter-spacing-heading`, `--np-letter-spacing-display` | Letter spacing |
+
+</More>
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/heading`. To see every state in Storybook, run `pnpm storybook` and open Heading, Every
+State.
+
+</Section>

@@ -1,0 +1,131 @@
+<Title summary="Goes to another page, inside a sentence or on its own.">Text link</Title>
+
+<Poster art="poster" caption="A working link, shown much larger than life. It goes to the options below.">
+  <LargeLink />
+</Poster>
+
+<h2 id="options">Options</h2>
+
+<Gallery>
+
+<Work name="in-text" title="In a sentence" option="TextLink">
+
+A plain link takes the font, size and colour of the words around it. It is always underlined, and the line grows on hover.
+
+</Work>
+
+<Work name="standalone" title="Standing alone" option={'variant="standalone"'}>
+
+For a link that is not in a sentence, such as one under a list. It is at least 44px high, so it is easy to press.
+
+</Work>
+
+<Work name="new-tab" title="To a new tab" option={'target="_blank"'}>
+
+Screen readers hear "(opens in a new tab)" after the words. Use `newTabText` to say it in another language.
+
+</Work>
+
+<Work name="link-class" title="Any other link" option="linkClass()">
+
+Gives the same look to a router's own link, or to a link in plain HTML.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+Inside a block, the words, line and focus outline change to a colour that works on it.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it to go to another page, or to another place on this one.
+- For something that happens on this page, such as Cancel or Remove, use a button with `variant="text"`. It looks the same.
+- For the one link that matters most, such as "Plan your visit", use `buttonClass()`.
+- For a headline, put a plain `<a>` inside a `Heading`. For a row of topics, use a `TagList`.
+- Open a new tab only when people would lose their work without it, such as reading the terms halfway through a form.
+
+</Section>
+
+<Section title="With a router">
+
+`TextLink` is a normal `<a>`. To keep a router's fast page changes, give its own link the class.
+
+```tsx
+import { linkClass } from "newsprint-ui";
+import Link from "next/link";
+
+<Link className={linkClass()} href="/shows">All shows</Link>
+```
+
+```tsx
+import { linkClass } from "newsprint-ui";
+import { Link } from "react-router";
+
+<Link className={linkClass({ variant: "standalone" })} to="/shows">All shows</Link>
+```
+
+`linkClass()` changes only the look. If such a link opens a new tab, write the words about that yourself.
+
+</Section>
+
+<Section title="Writing">
+
+- Say where the link goes: "See all shows", not "Click here" or "More".
+- Link two to five words, not a whole sentence.
+- Leave the full stop or comma outside the link.
+- Use the same words for the same page everywhere.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is the browser's own link, so it opens in a new tab, copies and prints as people expect.
+- The underline is always there, so nobody has to tell links apart by colour.
+- In a sentence, the focus outline sits close to the words, so that it does not cover the line above.
+- A link in a sentence can be lower than 44px. WCAG allows that, and `standalone` is for the others.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<a>` also work, including `href`, `ref`, `className`, `style` and `onClick`.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-link` and `np-link-standalone`.
+
+That also means that a rule for every link on your site changes these links. Leave them out of it:
+
+```css
+a:not([class^="np-"]) {
+  color: darkblue;
+}
+```
+
+`linkClass()` always puts its own class first, so this works with your classes too.
+
+A theme can set `--np-link-line-color` to make the underline quieter. Keep it at 3:1 or more against the page. On hover the line
+takes the colour of the words.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/text-link`. To see every state in Storybook, run `pnpm storybook` and open Text link,
+Every State.
+
+</Section>

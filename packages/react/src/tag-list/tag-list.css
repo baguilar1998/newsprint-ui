@@ -1,0 +1,34 @@
+@layer newsprint.components {
+  .np-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--np-space-4);
+    margin: 0;
+    padding: 0;
+    color: var(--np-color-ink);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-base);
+    font-weight: var(--np-weight-text);
+    line-height: var(--np-line-height-base);
+    letter-spacing: normal;
+    list-style: none;
+  }
+
+  .np-tag-list > li,
+  .np-tag-list > li > a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    min-height: var(--np-control-size);
+    overflow-wrap: anywhere;
+  }
+
+  .np-tag-list > li > a {
+    min-width: var(--np-control-size);
+  }
+
+  .np-tag-list > li > a:focus-visible {
+    outline-offset: var(--np-focus-gap);
+    box-shadow: 0 0 0 var(--np-focus-gap) var(--np-color-focus-ring, transparent);
+  }
+}

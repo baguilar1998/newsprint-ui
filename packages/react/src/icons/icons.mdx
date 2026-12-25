@@ -1,0 +1,86 @@
+<Title summary="Six small pictures that stand beside words, or in place of them.">Icons</Title>
+
+<Poster art="poster" caption="The share icon, shown much larger than life.">
+  <LargeIcon />
+</Poster>
+
+<Section title="Every icon">
+
+<EveryIcon />
+
+</Section>
+
+## Options
+
+<Gallery>
+
+<Work name="in-a-button" title="With a word" option="<ShareIcon />">
+
+Put the icon beside the word in a Button. Screen readers skip the icon and read only the word.
+
+</Work>
+
+<Work name="size" title="Size" option="width, height">
+
+An icon is a little larger than the text around it, and grows with it. Set `width` and `height` for another size.
+
+</Work>
+
+<Work name="alone" title="In place of a word" option="aria-label">
+
+An icon that says something the words don't needs a name. Screen readers then read it as an image.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use a word first. Few icons mean the same thing to everyone, apart from close, search and a tick.
+- Add an icon to a word when it helps people find the word faster, such as Share under every story.
+- Don't put an icon on every button or heading. If everything has one, none of them helps.
+- For a button with only an icon, use Icon button. It asks you for a name.
+- Any other icon works beside these. Draw it on a 24px grid with a 2px line and square corners, and it will match.
+
+</Section>
+
+<Section title="Writing">
+
+- When an icon needs a name, say what it means here, not what it looks like: "Included", not "Tick".
+- Leave the name out when the words beside it already say it. Otherwise it is read out twice.
+
+</Section>
+
+<Section title="Accessibility">
+
+- An icon is hidden from screen readers, until you give it `aria-label` or `aria-labelledby`.
+- It has the colour of the text around it, so it is as easy to see as the text.
+- It grows when the reader makes text larger.
+- An icon is not a button. Put it in a Button or an Icon button if people can press it.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+Icons have no props of their own. All attributes of a normal `<svg>` work, including `ref`, `className`, `style`, `width`,
+`height` and `strokeWidth`.
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. Every icon has the class name
+`np-icon`, which stays the same between versions. The line takes its colour from `color`.
+
+</Section>
+
+<Section title="Source">
+
+The icons are in `packages/react/src/icons`. To see them in Storybook, run `pnpm storybook` and open Icons, Every Icon.
+
+</Section>

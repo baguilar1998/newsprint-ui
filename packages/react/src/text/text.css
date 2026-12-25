@@ -1,0 +1,35 @@
+@layer newsprint.components {
+  .np-text {
+    max-width: var(--np-layout-article-width);
+    margin: 0;
+    color: var(--np-color-ink);
+    font-family: var(--np-font-reading);
+    font-size: var(--np-text-reading);
+    font-weight: var(--np-weight-text);
+    line-height: var(--np-line-height-reading);
+    letter-spacing: normal;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  .np-text-large {
+    font-size: var(--np-text-large);
+    line-height: var(--np-line-height-large);
+  }
+
+  .np-text-base {
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-base);
+    line-height: var(--np-line-height-base);
+  }
+
+  .np-text-small {
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-small);
+    line-height: var(--np-line-height-small);
+  }
+
+  .np-text-soft {
+    color: var(--np-color-soft);
+  }
+}

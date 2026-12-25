@@ -49,6 +49,13 @@
         "components": [0.54118, 0.54118, 0.52157],
         "hex": "#8a8a85"
       }
+    },
+    "error": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1.0, 0.4902, 0.43137],
+        "hex": "#ff7d6e"
+      }
     }
   }
 }

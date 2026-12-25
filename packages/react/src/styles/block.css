@@ -7,6 +7,8 @@
     --np-color-wall: var(--np-color-block-button);
     --np-color-line: var(--np-color-block-line);
     --np-color-focus: var(--np-color-block-focus);
+    --np-color-field: var(--np-color-on-block);
+    --np-color-error: var(--np-color-on-block);
     --np-button-quiet-line: transparent;
     background-color: var(--np-color-block);
     color: var(--np-color-on-block);

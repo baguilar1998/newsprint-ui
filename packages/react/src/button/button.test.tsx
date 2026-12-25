@@ -194,6 +194,68 @@ describe("look", () => {
   });
 });
 
+describe("text button", () => {
+  test.each(["default", "bevy"])("has no fill or edge, and is always underlined, in the %s theme", async (theme) => {
+    await render(
+      <div data-np-theme={theme}>
+        <Button variant="text">Cancel</Button>
+      </div>,
+    );
+    expect(styleOf("Cancel")).toMatchObject({
+      backgroundColor: "rgba(0, 0, 0, 0)",
+      borderTopWidth: "0px",
+      textDecorationLine: "underline",
+    });
+    await button("Cancel").hover();
+    expect(styleOf("Cancel").textDecorationLine).toBe("underline");
+    expect(button("Cancel").element().getBoundingClientRect().height).toBe(44);
+  });
+
+  test("its words start where the text above them starts", async () => {
+    await render(<Button variant="text">Cancel</Button>);
+    const words = document.createRange();
+    words.selectNodeContents(page.getByText("Cancel", { exact: true }).element());
+    expect(words.getBoundingClientRect().left).toBeCloseTo(button("Cancel").element().getBoundingClientRect().left, 1);
+  });
+
+  test("long words wrap with text twice as large", async () => {
+    document.documentElement.style.fontSize = "200%";
+    await render(
+      <div style={{ width: 288 }}>
+        <Button variant="text">Remove every story from the reading list</Button>
+      </div>,
+    );
+    const element = button("Remove every story from the reading list").element();
+    expect(element.getBoundingClientRect().width).toBeLessThanOrEqual(288);
+    expect(element.scrollWidth).toBeLessThanOrEqual(element.clientWidth);
+    document.documentElement.style.fontSize = "";
+  });
+
+  test("ignores the hover line", () => {
+    expect(buttonClass({ variant: "text", hover: "line" })).toBe("np-button np-button-text");
+  });
+
+  test("shows that it is selected with a thicker line", async () => {
+    await render(
+      <Button variant="text" aria-pressed>
+        Prints
+      </Button>,
+    );
+    expect(styleOf("Prints")).toMatchObject({ textDecorationThickness: "3px", color: "rgb(23, 23, 23)" });
+  });
+});
+
+test("a long title beside it does not squeeze a button below its words", async () => {
+  await render(
+    <div style={{ display: "flex", width: 288 }}>
+      <p>The first photobook was about seaweed, not about people</p>
+      <Button variant="text">Remove</Button>
+    </div>,
+  );
+  const element = button("Remove").element();
+  expect(element.scrollWidth).toBeLessThanOrEqual(element.clientWidth);
+});
+
 describe("hover", () => {
   test("underlines the words", async () => {
     await render(<Button>Save</Button>);

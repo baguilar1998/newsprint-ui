@@ -1,0 +1,111 @@
+<Title summary="Paragraphs, captions, dates and facts.">Text</Title>
+
+<Poster art="poster" caption="A working Text, shown much larger than life.">
+  <LargeText />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="sizes" title="Size" option={'size="base"'}>
+
+Large and reading are for reading, in the serif. Base and small are for facts and captions, in the sans. Without a size, it is
+reading.
+
+</Work>
+
+<Work name="soft" title="Soft" option={'tone="soft"'}>
+
+For captions, dates and other words that matter less.
+
+</Work>
+
+<Work name="caption" title="On another element" option="textClass()">
+
+Text is a paragraph. This gives any other element the same look, such as a `figcaption`, `span` or `time`.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+Inside a block, soft text is as dark as the rest, because grey is hard to read on colour.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use reading for running text and wall labels, and large for the summary under a title.
+- Use base for facts, bylines and dates, and small for captions.
+- For titles, use a heading.
+- Text has no space around it. The page or its grid decides that.
+
+</Section>
+
+<Section title="Writing">
+
+- Keep paragraphs short, with one idea in each.
+- In a caption, first say what it is, then the credit.
+- Use italics only for titles of works and real emphasis.
+
+</Section>
+
+<Section title="Accessibility">
+
+- Soft text has a contrast of at least 5.7:1 in the default theme, on the page and on wall grey.
+- Do not put soft text straight on a colour of your own. Use `data-np-block`, which makes it dark.
+- The smallest size is 15px in the default theme, and 14px in Bevy. All sizes grow with the reader's own text size.
+- Lines are at most 640px wide, which is easier to read. Long words break instead of leaving a narrow screen.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<p>` also work, including `ref`, `className`, `style` and `lang`.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-text`, `np-text-soft`, and `np-text-` with a size.
+
+`textClass()` takes `size`, `tone` and `className`.
+
+```tsx
+import { textClass } from "newsprint-ui";
+
+<time className={textClass({ size: "base", tone: "soft" })}>18 December</time>
+```
+
+For wider lines, set `max-width` yourself.
+
+<More title="Variables that change text">
+
+| Variable | Changes |
+|---|---|
+| `--np-font-reading`, `--np-font-control` | The serif, and the sans |
+| `--np-text-large`, `--np-text-reading`, `--np-text-base`, `--np-text-small` | Text sizes |
+| `--np-line-height-large`, `--np-line-height-reading`, `--np-line-height-base`, `--np-line-height-small` | Line heights |
+| `--np-weight-text` | Weight |
+| `--np-layout-article-width` | The widest line |
+| `--np-light-soft`, `--np-dark-soft` | Colour of soft text |
+
+</More>
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/text`. To see every state in Storybook, run `pnpm storybook` and open Text, Every State.
+
+</Section>

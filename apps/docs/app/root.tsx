@@ -3,15 +3,25 @@ import "@fontsource/archivo/600.css";
 import "@fontsource/besley/700.css";
 import "@fontsource/besley/800.css";
 import "@fontsource/besley/900.css";
+import "@fontsource/libre-franklin/400.css";
 import "@fontsource/libre-franklin/600.css";
+import "@fontsource/libre-franklin/700.css";
 import "@fontsource/source-serif-4/400.css";
 import "newsprint-ui/styles.css";
 import "newsprint-ui/categories.css";
 import "newsprint-ui/themes/bevy.css";
 import "./docs.css";
-import { Button } from "newsprint-ui";
+import { Button, SkipLink } from "newsprint-ui";
 import { type ReactNode, useState } from "react";
-import { Link, Links, Meta, NavLink, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { Link, Links, Meta, type MetaArgs, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { Menu } from "./menu.tsx";
+import { componentPages, pathOf } from "./pages.ts";
+
+export function meta({ location }: MetaArgs) {
+  const path = location.pathname.replace(/\/$/, "");
+  const page = componentPages.find(({ slug }) => pathOf(slug) === path);
+  return [{ title: page ? `${page.name}, Newsprint UI` : "Newsprint UI" }];
+}
 
 export function Layout({ children }: { children: ReactNode }) {
   const [scheme, setScheme] = useState<"light" | "dark">();
@@ -24,19 +34,12 @@ export function Layout({ children }: { children: ReactNode }) {
         <Links />
       </head>
       <body>
-        <a className="skip" href="#content">
-          Skip to content
-        </a>
+        <SkipLink />
         <header className="top">
           <Link className="name" to="/">
             Newsprint UI
           </Link>
-          <nav aria-label="Docs">
-            <NavLink to="/" end>
-              Start
-            </NavLink>
-            <NavLink to="/components/button">Button</NavLink>
-          </nav>
+          <Menu />
           <div className="scheme">
             <Button aria-pressed={scheme === "light"} onClick={() => setScheme("light")}>
               Light

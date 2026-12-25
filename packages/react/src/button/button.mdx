@@ -20,6 +20,13 @@ Hovering underlines the words. With this option, a line draws across the bottom 
 
 </Work>
 
+<Work name="text" title="Text" option={'variant="text"'}>
+
+For the action that matters least, such as Cancel, Close, or Remove on every row of a list. It is an underlined word, still 44px
+high, and it starts where the text above it starts. The hover option does nothing here.
+
+</Work>
+
 <Work name="selected" title="Selected" option="aria-pressed">
 
 For something people switch on and off. A selected button is filled with ink.
@@ -42,7 +49,7 @@ For an action that is not possible now. The keyboard skips it, so use it rarely.
 <Work name="link" title="A link that looks like a button" option="buttonClass()">
 
 Something that goes to another page is a link. This gives any link the same look, including the `Link` of Next.js and React
-Router. If your own CSS sets a colour on every link, leave these out of it with `a:not(.np-button)`, or the words can disappear.
+Router. If your own CSS sets a colour on every link, leave these out of it with `a:not([class^="np-"])`, or the words can disappear.
 
 </Work>
 
@@ -63,6 +70,7 @@ Inside a block, buttons change to colours that work on it.
 - Use it when something happens on this page: save, send, open, play.
 - Use one main button in a group. If two actions matter equally, make both quiet.
 - For going to another page, use a link.
+- Use a text button when a filled one on every row would be too much.
 - For more than about four choices, use a list.
 - Avoid disabled buttons where you can. Leave the button on, and say what is missing after the click.
 
@@ -99,7 +107,7 @@ All attributes of a normal `<button>` also work, including `ref`, `className`, `
 <Section title="Your own CSS">
 
 The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
-versions: `np-button`, `np-button-main` and `np-button-hover-line`.
+versions: `np-button`, `np-button-main`, `np-button-text` and `np-button-hover-line`.
 
 A theme can also set variables for buttons only. Without them, a button uses the theme's page colours.
 
@@ -109,6 +117,7 @@ A theme can also set variables for buttons only. Without them, a button uses the
 |---|---|
 | `--np-button-font-size` | Text size |
 | `--np-button-hover-decoration` | `none` removes the underline on hover |
+| `--np-link-line-color` | Underline of a text button, and of links |
 | `--np-light-button-quiet`, `--np-dark-button-quiet` | Fill of a quiet button |
 | `--np-light-button-quiet-line`, `--np-dark-button-quiet-line` | Border of a quiet button |
 | `--np-light-button-quiet-line-hover`, `--np-dark-button-quiet-line-hover` | Its border on hover |

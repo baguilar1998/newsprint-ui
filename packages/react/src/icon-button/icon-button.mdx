@@ -1,0 +1,107 @@
+<Title summary="A button with an icon instead of words, for the few actions everyone knows.">Icon button</Title>
+
+<Poster art="poster" caption="A working icon button, shown much larger than life. Please touch.">
+  <LargeIconButton />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="share" title="Quiet" option="label">
+
+A plain icon button is quiet. The label is always needed. It is read out, and shown when the mouse rests on the button.
+
+</Work>
+
+<Work name="main" title="Main" option={'variant="main"'}>
+
+For the one action that matters most, such as the search button beside a search field.
+
+</Work>
+
+<Work name="no-fill" title="No fill" option={'variant="text"'}>
+
+For the corner of a notice or a picture, where a grey square would be too much. It is still 44px high and wide.
+
+</Work>
+
+<Work name="selected" title="Selected" option="aria-pressed">
+
+For something people switch on and off. A selected button is filled with ink. Without a fill, it has a thick line instead. Keep
+the label the same in both states, because screen readers say the state themselves.
+
+</Work>
+
+<Work name="disabled" title="Disabled" option="disabled">
+
+For an action that is not possible now. The keyboard skips it, so use it rarely.
+
+</Work>
+
+<Work name="your-own-icon" title="Your own icon" option="children">
+
+Any svg works. It is always shown 24px wide and high. Add `aria-hidden="true"` to it, because the label is already the name.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use a word if there is room. A Button that says "Share" is quicker to understand than an icon.
+- Use an icon button where space is short and the icon is well known: close, search, share, play.
+- For an action that is hard to undo, such as deleting, always use a word.
+- Don't put more than about three in a row.
+- For going to another page, use a link.
+
+</Section>
+
+<Section title="Writing">
+
+- Say what the button does, not what the icon shows: "Close", not "Cross".
+- Name the thing if there are several on the page: "Share Wet Paper", not "Share" ten times.
+- Use sentence case, and leave out the word "button". Screen readers add it.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is the browser's own button. Enter and Space both work.
+- It is 44px high and wide, and grows when the reader makes text larger.
+- Focus shows a 3px outline.
+- The label also shows when a mouse rests on it. It does not show on a touch screen or with the keyboard, which is one more reason
+  to prefer a word.
+- To change that text, set `title`. To leave it out, set `title={undefined}`. The label is still read out.
+- In Safari on a Mac, Tab skips buttons unless the reader holds Option or has turned on Tab for all items. This is the same on
+  every site.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<button>` also work, including `ref`, `className`, `style` and `onClick`. From Button it also takes
+`variant`, which is `quiet`, `main` or `text`. It has no loading option.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class name `np-icon-button` stays
+the same between versions. It also has the class names of Button, such as `np-button-main`, and follows the same theme variables.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/icon-button`. To see every state in Storybook, run `pnpm storybook` and open Icon button,
+Every State.
+
+</Section>

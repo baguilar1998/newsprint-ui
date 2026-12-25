@@ -1,0 +1,85 @@
+<Title summary="Lets people who use a keyboard jump past the menu, straight to the story.">Skip link</Title>
+
+<Poster art="poster" caption="It is always visible here. On a real page, it shows only when the keyboard reaches it.">
+  <LargeSkipLink />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="plain" title="Plain" option="no options">
+
+Put it first on the page. It goes to the element with the id `content`. To see it at work, reload this page and press Tab.
+
+</Work>
+
+<Work name="words" title="Your own words and target" option="href, children">
+
+Name the place it goes to, and give that place the same id.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use one on every page that has a menu or anything else before its main content.
+- It must be the first thing the keyboard reaches.
+- Give the target an `id`, and `tabIndex={-1}` so that it can take the focus.
+
+```tsx
+<SkipLink />
+<header>…</header>
+<main id="content" tabIndex={-1}>…</main>
+```
+
+- One is enough for most pages. More than two is another menu to get past.
+
+</Section>
+
+<Section title="Writing">
+
+- Say where it goes: "Skip to content", or "Skip to the recipe".
+- Keep it to about four words.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is a normal link that is hidden from sight, not from screen readers.
+- With focus it appears at the top left, above everything else, and is at least 44px high.
+- The target gets the focus, so the next Tab goes on from there. Some browsers draw an outline around it. If that is a whole page,
+  you can remove it with `main:focus { outline: none }`.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+It has no props of its own. All attributes of a normal `<a>` work, including `ref`, `className`, `style` and `onClick`.
+
+| Attribute | Starts as |
+|---|---|
+| `href` | `#content` |
+| `children` | Skip to content |
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class name stays the same between
+versions: `np-skip-link`. It is above everything with a `z-index` of 1000. Raise it if something on your site is higher.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/skip-link`. To see every state in Storybook, run `pnpm storybook` and open Skip link,
+Every State.
+
+</Section>

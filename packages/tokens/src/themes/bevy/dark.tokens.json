@@ -49,6 +49,9 @@
         "components": [0.52157, 0.52941, 0.55686],
         "hex": "#85878e"
       }
+    },
+    "error": {
+      "$value": "{color.ink}"
     }
   },
   "button": {

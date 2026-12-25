@@ -3,9 +3,10 @@ import { createRequire } from "node:module";
 import type { AxeResults, NodeResult } from "axe-core";
 import { type BrowserType, chromium, firefox, webkit } from "playwright";
 import { preview } from "vite";
+import { componentPages, pathOf } from "../app/pages.ts";
 
 const axe = await readFile(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
-const paths = ["/", "/components/button/"];
+const paths = ["/", ...componentPages.map(({ slug }) => `${pathOf(slug)}/`)];
 const readers: [BrowserType, number, "light" | "dark"][] = [
   [chromium, 1440, "light"],
   [chromium, 390, "dark"],

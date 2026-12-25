@@ -1,5 +1,5 @@
-import type { ComponentProps, ReactNode } from "react";
-import { Canvas } from "./art.tsx";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import { Canvas, usePrint } from "./print.tsx";
 
 export function Title({ summary, children }: { summary: string; children: string }) {
   return (
@@ -10,10 +10,20 @@ export function Title({ summary, children }: { summary: string; children: string
   );
 }
 
-export function Poster({ art, caption, children }: { art: string; caption: string; children?: ReactNode }) {
+interface PosterProps {
+  art: string;
+  caption: string;
+  /** Makes the example smaller or larger than a poster's usual 4 times. */
+  scale?: number;
+  children?: ReactNode;
+}
+
+export function Poster({ art, caption, scale, children }: PosterProps) {
   return (
-    <figure className="poster">
-      <Canvas art={art}>{children}</Canvas>
+    <figure className="poster" style={{ "--poster-scale": scale } as CSSProperties}>
+      <Canvas print={usePrint(art)} viewBox="0 0 1200 600">
+        {children}
+      </Canvas>
       <figcaption>{caption}</figcaption>
     </figure>
   );

@@ -1,0 +1,98 @@
+<Title summary="A short message about the page, a form or one action, such as a correction or an error.">Notice</Title>
+
+<Poster art="poster" caption="A working Notice, shown larger than life. Send the letter, and it goes wrong." scale={0.55}>
+  <LargeNotice />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="note" title="Note" option={'variant="note"'}>
+
+A plain notice is a note, such as a correction or a sold out show. It is part of the page, so it is not announced.
+
+</Work>
+
+<Work name="success" title="Success" option={'variant="success"'}>
+
+Something worked. Keep the notice on the page and add the words later. Until then it is empty and takes no space.
+
+</Work>
+
+<Work name="error" title="Error" option={'variant="error"'}>
+
+Something went wrong. The words are bold, and the line and icon are red. On a block they are ink.
+
+</Work>
+
+<Work name="small" title="Small" option={'size="small"'}>
+
+For one action, right beside its button. It has no fill.
+
+</Work>
+
+<Work name="icon-text" title="Your own words for the icon" option="iconText">
+
+Screen readers hear "Error:" or "Success:" in place of the icon. Replace it in other languages.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it for something the reader needs to know now, close to what it is about.
+- For a mistake in one field of a form, use the error of that field.
+- Use small when one button did not do its job, and the normal size for a whole form or page.
+- To announce something later, keep the notice mounted and change its words. Screen readers often miss a message that appears
+  together with its box.
+- Do not hide it after a few seconds. People read at different speeds.
+
+</Section>
+
+<Section title="Writing">
+
+- Say what happened, then what to do: "We could not send your letter. Try again in a moment."
+- Do not begin with "Error". The icon says it, and screen readers hear it.
+- Keep it to one or two sentences. Links and short lists can go inside.
+
+</Section>
+
+<Section title="Accessibility">
+
+- An error has the role `alert`, which interrupts. Success has the role `status`, which waits. A note has none.
+- Set `role` to change this, for example for an error that is already there when the page opens.
+- Colour is never the only sign. An error also has an icon, a line and bold words.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<div>` also work, including `ref`, `className`, `style` and `role`.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-notice`, `np-notice-note`, `np-notice-success`, `np-notice-error`, `np-notice-small`, `np-notice-icon` and
+`np-notice-words`.
+
+The red is the theme colour `error`. Set `--np-light-error` and `--np-dark-error` to change it.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/notice`. To see every state in Storybook, run `pnpm storybook` and open Notice, Every
+State.
+
+</Section>

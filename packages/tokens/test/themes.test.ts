@@ -37,6 +37,10 @@ describe.each(themeNames)("%s theme", async (name) => {
     test.each(["color.focus", "color.field"])("%s stands out from the page", (id) => {
       expect(contrast(color(tokens, id), color(tokens, "color.page"))).toBeGreaterThanOrEqual(3);
     });
+
+    test.each(["color.page", "color.wall"])("the error colour stands out from %s", (background) => {
+      expect(contrast(color(tokens, "color.error"), color(tokens, background))).toBeGreaterThanOrEqual(3);
+    });
   });
 
   test("text is readable on every block", () => {

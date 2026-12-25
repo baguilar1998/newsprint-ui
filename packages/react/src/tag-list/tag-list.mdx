@@ -1,0 +1,82 @@
+<Title summary="A row of topics, filters or short facts that belong together.">Tag list</Title>
+
+<Poster art="poster" caption="A working list of tags, shown larger than life. They wrap when the wall gets narrow." scale={0.5}>
+  <LargeTagList />
+</Poster>
+
+<h2 id="options">Options</h2>
+
+<Gallery>
+
+<Work name="topics" title="Topics" option="TextLink inside">
+
+Put a `TextLink` in it for each topic. Each one is at least 44px high, and they wrap onto as many lines as they need.
+
+</Work>
+
+<Work name="filters" title="Filters" option={'Button variant="text" inside'}>
+
+Put text buttons in it to change what is shown on the page. The chosen one has a thicker line.
+
+</Work>
+
+<Work name="words" title="Only words" option="span inside">
+
+Words that go nowhere have no underline, so nobody tries to press them.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it under an article for its topics, or above a list to filter it.
+- It has no boxes or pills. In a row of topics, the words are enough.
+- For more than about eight tags, show the best ones and link to the rest.
+- For the one category of a story, above its headline, do not use a list.
+
+</Section>
+
+<Section title="Writing">
+
+- Use the words readers would search for: "Woodblock prints", not "Techniques, East Asian".
+- Keep a tag to one to three words, in sentence case.
+- Put the most useful tag first.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is a real list, so screen readers can say how many tags there are.
+- Give it a name with `aria-label`, such as "Topics", or point `aria-labelledby` to a heading.
+- For filters, set `aria-pressed` on each button, so the chosen one is read out too.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+It has no options of its own. All attributes of a normal `<ul>` work, including `aria-label`, `ref`, `className` and `style`.
+Everything you put inside becomes one item of the list, and empty places are left out.
+
+For a router's own link, use `linkClass()`, as Text link explains.
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class name stays the same between
+versions: `np-tag-list`.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/tag-list`. To see every state in Storybook, run `pnpm storybook` and open Tag list, Every
+State.
+
+</Section>

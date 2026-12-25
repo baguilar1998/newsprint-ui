@@ -1,4 +1,4 @@
-declare module "*?props" {
-  const props: { name: string; type?: string; description?: string; defaultValue?: string }[];
-  export default props;
+declare module "docs-of:*" {
+  const docs: import("./component-page.tsx").ComponentDocs;
+  export default docs;
 }

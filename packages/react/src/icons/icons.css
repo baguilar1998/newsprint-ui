@@ -1,0 +1,6 @@
+@layer newsprint.components {
+  .np-icon {
+    flex: none;
+    vertical-align: -0.25em;
+  }
+}

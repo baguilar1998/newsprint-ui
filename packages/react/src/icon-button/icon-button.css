@@ -1,0 +1,23 @@
+@layer newsprint.components {
+  .np-icon-button {
+    flex: none;
+    padding: 0;
+  }
+
+  .np-icon-button > svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .np-icon-button.np-button-text {
+    justify-content: center;
+  }
+
+  .np-icon-button.np-button-text:active:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--np-color-wall);
+  }
+
+  .np-icon-button.np-button-text[aria-pressed="true"]::after {
+    inline-size: calc(100% + 2 * var(--np-line-width));
+  }
+}
