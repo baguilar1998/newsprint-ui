@@ -1,0 +1,22 @@
+{
+  "name": "example-astro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "start": "astro preview --host 127.0.0.1 --port 4304 --ignore-lock"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.11",
+    "@fontsource/archivo": "5.3.1",
+    "astro": "7.5.3",
+    "newsprint-ui": "file:../newsprint-ui.tgz",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.1.2"
+  }
+}

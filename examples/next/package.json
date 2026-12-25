@@ -1,0 +1,21 @@
+{
+  "name": "example-next",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 4301"
+  },
+  "dependencies": {
+    "@fontsource/archivo": "5.3.1",
+    "newsprint-ui": "file:../newsprint-ui.tgz",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.1.2"
+  }
+}

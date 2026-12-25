@@ -20,3 +20,5 @@ await writeFile(new URL("styles.css", dist), await inlineImports(new URL("../src
 for (const file of ["categories.css", "themes/bevy.css"]) {
   await copyFile(new URL(import.meta.resolve(`@newsprint-ui/tokens/${file}`)), new URL(file, dist));
 }
+
+await writeFile(new URL("css.d.ts", dist), "export {};\n");

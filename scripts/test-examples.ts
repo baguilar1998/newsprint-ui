@@ -1,0 +1,111 @@
+import { spawn } from "node:child_process";
+import { readFile, rename, rm } from "node:fs/promises";
+import { chromium, firefox, type Page, webkit } from "playwright";
+
+const root = new URL("../", import.meta.url);
+const examples = new URL("examples/", root);
+const apps = { next: 4301, "react-router": 4302, vite: 4303, astro: 4304 };
+
+const env = { ...process.env, CI: "1", ASTRO_TELEMETRY_DISABLED: "1", NEXT_TELEMETRY_DISABLED: "1" };
+
+async function run(cwd: URL, ...args: string[]) {
+  const child = spawn("pnpm", args, { cwd, env });
+  let output = "";
+  for (const stream of [child.stdout, child.stderr]) {
+    stream.on("data", (text) => {
+      output += text;
+    });
+  }
+  const code = await new Promise((resolve) => child.on("close", resolve));
+  if (code !== 0) throw new Error(`pnpm ${args.join(" ")} failed in ${cwd.pathname}\n${output}`);
+}
+
+function expectEqual(actual: unknown, expected: unknown, what: string) {
+  if (actual !== expected) throw new Error(`${what}: expected ${expected}, got ${actual}`);
+}
+
+async function waitForServer(url: string) {
+  for (let attempt = 0; attempt < 100; attempt++) {
+    const ready = await fetch(url)
+      .then((response) => response.ok)
+      .catch(() => false);
+    if (ready) return;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  throw new Error(`${url} did not start`);
+}
+
+async function checkPage(page: Page, url: string) {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  await page.goto(url, { waitUntil: "networkidle" });
+
+  const background = (name: string) =>
+    page.getByRole("button", { name }).evaluate((element) => getComputedStyle(element).backgroundColor);
+  expectEqual(await background("Save"), "rgb(236, 235, 231)", "Default theme");
+  expectEqual(await background("Dark section"), "rgb(34, 34, 33)", "Dark section");
+  expectEqual(await background("Bevy section"), "rgb(255, 255, 255)", "Bevy section");
+  expectEqual(await background("Blue block"), "rgb(255, 255, 255)", "Blue block");
+
+  await page.getByRole("button", { name: "Save" }).click();
+  await page.getByRole("button", { name: "Saving…" }).waitFor();
+  await page.getByRole("button", { name: "Save", pressed: true }).waitFor();
+
+  await page.getByRole("link", { name: "Plan your visit" }).click();
+  await page.waitForURL(/visit$/);
+  await page.getByRole("heading", { name: "Plan your visit" }).waitFor();
+  expectEqual(errors.join("\n"), "", "Browser errors");
+}
+
+async function testApp(name: string, port: number) {
+  const cwd = new URL(`${name}/`, examples);
+  await Promise.all(
+    ["node_modules", "pnpm-lock.yaml"].map((path) => rm(new URL(path, cwd), { recursive: true, force: true })),
+  );
+  await run(cwd, "install", "--no-frozen-lockfile");
+
+  for (const file of ["styles.css", "index.js"]) {
+    const [built, installed] = await Promise.all([
+      readFile(new URL(`packages/react/dist/${file}`, root), "utf8"),
+      readFile(new URL(`node_modules/newsprint-ui/dist/${file}`, cwd), "utf8"),
+    ]);
+    expectEqual(installed === built, true, `${name} installed the newest ${file}`);
+  }
+
+  await run(cwd, "run", "build");
+  await run(cwd, "run", "--if-present", "typecheck");
+
+  const server = spawn("pnpm", ["run", "start"], { cwd, env, detached: true, stdio: "ignore" });
+  try {
+    const url = `http://127.0.0.1:${port}/`;
+    await waitForServer(url);
+    for (const type of [chromium, firefox, webkit]) {
+      const browser = await type.launch();
+      try {
+        await checkPage(await browser.newPage({ colorScheme: "dark" }), url);
+      } catch (error) {
+        throw new Error(`${name} in ${type.name()}: ${(error as Error).message}`);
+      } finally {
+        await browser.close();
+      }
+    }
+  } finally {
+    if (server.pid) process.kill(-server.pid);
+  }
+  console.log(`${name}: installed, built, and passed in Chromium, Firefox and WebKit`);
+}
+
+await run(root, "--filter", "newsprint-ui...", "build");
+await run(new URL("packages/react/", root), "pack", "--pack-destination", "../../examples");
+await rename(new URL("newsprint-ui-0.0.0.tgz", examples), new URL("newsprint-ui.tgz", examples));
+
+const results = await Promise.allSettled(Object.entries(apps).map(([name, port]) => testApp(name, port)));
+for (const result of results) {
+  if (result.status === "rejected") {
+    console.error(result.reason.message);
+    process.exitCode = 1;
+  }
+}
