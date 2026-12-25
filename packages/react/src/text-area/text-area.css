@@ -1,0 +1,5 @@
+@layer newsprint.components {
+  .np-text-area {
+    resize: vertical;
+  }
+}

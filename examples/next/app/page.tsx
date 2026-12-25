@@ -1,5 +1,6 @@
 import { Button, buttonClass } from "newsprint-ui";
 import Link from "next/link";
+import { LetterForm } from "./letter-form";
 import { SaveButton } from "./save-button";
 
 export default function Page() {
@@ -19,6 +20,7 @@ export default function Page() {
       <section data-np-block="blue" style={{ padding: 32 }}>
         <Button>Blue block</Button>
       </section>
+      <LetterForm />
     </main>
   );
 }

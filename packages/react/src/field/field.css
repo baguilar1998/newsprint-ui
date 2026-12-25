@@ -1,0 +1,129 @@
+@layer newsprint.components {
+  .np-field,
+  .np-field-group {
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--np-color-ink);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-base);
+    font-weight: var(--np-weight-text);
+    line-height: var(--np-line-height-base);
+    letter-spacing: normal;
+  }
+
+  .np-field-label {
+    display: block;
+    padding: 0;
+    margin-block-end: var(--np-space-2);
+    font-weight: var(--np-weight-control);
+    overflow-wrap: anywhere;
+  }
+
+  .np-field-required {
+    color: var(--np-color-soft);
+    font-size: var(--np-text-small);
+    font-weight: var(--np-weight-text);
+  }
+
+  .np-field-hint {
+    max-width: var(--np-layout-article-width);
+    margin-block: calc(-1 * var(--np-space-1)) var(--np-space-2);
+    color: var(--np-color-soft);
+    font-size: var(--np-text-small);
+    line-height: var(--np-line-height-small);
+    overflow-wrap: anywhere;
+  }
+
+  .np-field > .np-notice,
+  .np-field-group > .np-notice {
+    margin-block-start: var(--np-space-2);
+  }
+
+  .np-field-group-controls > .np-field + .np-field {
+    margin-block-start: var(--np-space-3);
+  }
+
+  .np-input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--np-control-size);
+    margin: 0;
+    padding: var(--np-space-2) var(--np-space-3);
+    border: var(--np-line-width) solid var(--np-color-field);
+    border-radius: var(--np-corner);
+    background-color: var(--np-color-page);
+    color: var(--np-color-ink);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-base);
+    font-weight: var(--np-weight-text);
+    line-height: var(--np-line-height-base);
+    letter-spacing: normal;
+    text-align: start;
+    appearance: none;
+  }
+
+  .np-input::placeholder,
+  .np-text-input::placeholder {
+    color: color-mix(in srgb, var(--np-color-ink) 65%, var(--np-color-page));
+    opacity: 1;
+  }
+
+  .np-input::file-selector-button {
+    margin-inline-end: var(--np-space-3);
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--np-weight-control);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .np-input:hover {
+      border-color: var(--np-color-ink);
+    }
+  }
+
+  .np-input:is(:focus-visible, :has(> :focus-visible)) {
+    border-color: var(--np-color-ink);
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+    outline-offset: var(--np-focus-gap);
+    box-shadow: 0 0 0 var(--np-focus-gap) var(--np-color-focus-ring, transparent);
+  }
+
+  .np-input:is([aria-invalid="true"], :has(> [aria-invalid="true"])) {
+    padding: calc(var(--np-space-2) - 1px) calc(var(--np-space-3) - 1px);
+    border-width: 2px;
+    border-color: var(--np-color-error);
+  }
+
+  .np-input:is([readonly], :has(> [readonly])) {
+    border-color: var(--np-color-line);
+    background-color: var(--np-color-wall);
+  }
+
+  .np-input:is(:disabled, :has(> input:disabled)) {
+    border-color: var(--np-color-line);
+    background-color: transparent;
+    color: var(--np-color-soft);
+    opacity: 1;
+    cursor: not-allowed;
+    -webkit-text-fill-color: var(--np-color-soft);
+  }
+
+  @media (forced-colors: active) {
+    .np-input:is(:disabled, :has(> input:disabled)) {
+      border-color: GrayText;
+      color: GrayText;
+      -webkit-text-fill-color: GrayText;
+    }
+  }
+}

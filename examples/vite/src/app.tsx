@@ -1,4 +1,5 @@
 import { Button, buttonClass } from "newsprint-ui";
+import { LetterForm } from "./letter-form";
 import { SaveButton } from "./save-button";
 
 export function App() {
@@ -18,6 +19,7 @@ export function App() {
       <section data-np-block="blue" style={{ padding: 32 }}>
         <Button>Blue block</Button>
       </section>
+      <LetterForm />
       <h2 id="visit">Plan your visit</h2>
     </main>
   );

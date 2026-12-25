@@ -369,8 +369,24 @@ td {
 }
 
 td {
-  min-width: 4.5rem;
+  min-width: 4rem;
   overflow-wrap: anywhere;
+}
+
+@media (max-width: 30rem) {
+  th,
+  td {
+    padding-right: var(--np-space-2);
+  }
+
+  td {
+    min-width: 5.4rem;
+  }
+
+  td:last-child {
+    min-width: 4rem;
+    padding-right: 0;
+  }
 }
 
 tbody th {
@@ -441,4 +457,8 @@ tbody th {
   .poster .canvas-work > * {
     zoom: max(1, 1.6 * var(--poster-scale, 1));
   }
+}
+
+.page :is(p, li) code {
+  overflow-wrap: anywhere;
 }

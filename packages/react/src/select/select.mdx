@@ -1,0 +1,87 @@
+<Title summary="Lets people choose one thing from a longer list.">Select</Title>
+
+<Poster art="poster" caption="A working Select, shown larger than life. Open a drawer." scale={0.55}>
+  <LargeSelect />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="basic" title="In a field" option="Select">
+
+A `Field` gives it a label, a hint and an error. Start with an empty choice, so nobody sends the first one by accident.
+
+</Work>
+
+<Work name="groups" title="Groups" option="<optgroup>">
+
+The browser's own groups help people find their way in a long list.
+
+</Work>
+
+<Work name="text" title="Without a box" option={'variant="text"'}>
+
+For a small choice beside a list, such as its order. It is still 44px high. Give it a name with `aria-label`.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it for one choice out of six or more. For two to five, a `RadioGroup` shows them all at once.
+- For more than one choice, use checkboxes in a `FieldGroup`. A list of several choices is hard to use without a mouse.
+- For a list that people know by heart, such as their year of birth, a `TextInput` is quicker.
+- Use the text look to sort or filter what is already on the page, not in a form.
+
+</Section>
+
+<Section title="Writing">
+
+- Make the first, empty choice an instruction: "Choose a section".
+- Keep each choice to a few words, and start with the word that differs. A long one is cut off with three dots.
+- Use an order that people expect: the alphabet, a map or time.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is the browser's own `<select>`. On a phone it opens the phone's own picker, and on a computer people can type the first
+  letters of a choice.
+- The arrow is only a picture. Screen readers skip it, and a click on it opens the list.
+- It is at least 44px high and shows a 3px outline on focus.
+- An empty first choice that is `disabled` cannot be chosen again. Leave out `disabled` if no answer is fine too.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<select>` also work, including `value`, `defaultValue`, `onChange`, `ref`, `className` and `style`.
+They go to the select, not to the box around it.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-select`, `np-select-text`, `np-select-icon`, and `np-select-box` around them. It shares the look of its box,
+`np-input`, with the other fields.
+
+The list that opens belongs to the browser, so CSS changes little in it.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/select`. To see every state in Storybook, run `pnpm storybook` and open Select, Every
+State.
+
+</Section>

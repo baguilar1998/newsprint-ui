@@ -1,0 +1,103 @@
+<Title summary="Says yes or no to one thing, or chooses several from a short list.">Checkbox</Title>
+
+<Poster art="poster" caption="A working Checkbox, shown much larger than life. Please tick.">
+  <LargeCheckbox />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="one" title="One question" option="children">
+
+The words are the label, so a press on them also ticks the box. Use `defaultChecked` to start with a tick.
+
+</Work>
+
+<Work name="hint" title="Hint" option="hint">
+
+Says what happens without a tick, or anything else people need to know first.
+
+</Work>
+
+<Work name="required" title="Required" option="required">
+
+Shows a word after the label. Use `requiredText` to say it in another language.
+
+</Work>
+
+<Work name="error" title="Error" option="error">
+
+Says what is wrong. The box gets a thick red line. Tick it, and this one goes away.
+
+</Work>
+
+<Work name="group" title="Several in a group" option="<FieldGroup>">
+
+Put them in a `FieldGroup`, which adds the question. It takes a hint and an error for all of them together.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use one checkbox for a yes or no, such as agreeing to the house rules.
+- Use several in a `FieldGroup` when people can choose more than one.
+- To choose one of a few, use a radio group. For one of many, use a select.
+- For something that changes at once, such as following a topic, use a button with `aria-pressed`.
+
+</Section>
+
+<Section title="Writing">
+
+- Say what a tick means: "Send me the Sunday letter", not "Newsletter".
+- Never ask with a "not": "Do not send me letters" is easy to get wrong.
+- In an error, say what to do: "Agree before you comment".
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is the browser's own checkbox. Tab moves to it and Space ticks it.
+- The whole row is at least 44px high, and a press anywhere on the words works.
+- Screen readers get the label, then that it is required or wrong, then the error and the hint.
+- A link inside the label opens without ticking the box.
+- There is no mixed state, for a box that ticks a whole list.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<input>` also work, including `name`, `value`, `checked`, `defaultChecked`, `onChange` and `ref`.
+They go to the input, and so do `className` and `style`. `FieldGroup` is on the Field page.
+
+| Prop           | What it does                                                          |
+| -------------- | --------------------------------------------------------------------- |
+| `hint`         | Help that is always there.                                            |
+| `error`        | What is wrong and how to fix it. Leave it out when nothing is wrong. |
+| `required`     | Shows a word after the label, and tells browsers and screen readers. |
+| `requiredText` | The word after the label. Starts as "Required".                       |
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-choice` for the whole row, `np-choice-label`, `np-choice-input` and `np-choice-tick`.
+
+Set `--np-choice-size` on `np-choice` to change the size of the box.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/checkbox`. To see every state in Storybook, run `pnpm storybook` and open Checkbox, Every
+State.
+
+</Section>

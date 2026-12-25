@@ -1,0 +1,10 @@
+@layer newsprint.components {
+  .np-radio {
+    border-radius: 50%;
+  }
+
+  .np-radio:checked:checked {
+    border-width: calc(var(--np-choice-size) / 3);
+    background-color: var(--np-color-page);
+  }
+}

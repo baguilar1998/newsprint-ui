@@ -1,0 +1,142 @@
+@layer newsprint.components {
+  .np-choice {
+    --np-choice-size: 1.5rem;
+    box-sizing: border-box;
+    min-width: 0;
+    color: var(--np-color-ink);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-base);
+    font-weight: var(--np-weight-text);
+    line-height: var(--np-line-height-base);
+    letter-spacing: normal;
+  }
+
+  .np-choice-label {
+    position: relative;
+    display: flex;
+    gap: var(--np-space-3);
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    min-width: var(--np-control-size);
+    min-height: var(--np-control-size);
+    padding-block: calc((var(--np-control-size) - var(--np-line-height-base) * 1em) / 2);
+    cursor: pointer;
+  }
+
+  .np-choice-box {
+    position: relative;
+    flex: none;
+    width: var(--np-choice-size);
+    height: var(--np-choice-size);
+    margin-block-start: calc((var(--np-line-height-base) * 1em - var(--np-choice-size)) / 2);
+  }
+
+  .np-choice-words {
+    min-width: 0;
+    max-width: var(--np-layout-article-width);
+    overflow-wrap: anywhere;
+  }
+
+  .np-choice > .np-field-hint,
+  .np-choice > .np-notice {
+    margin-inline-start: calc(var(--np-choice-size) + var(--np-space-3));
+  }
+
+  .np-choice > .np-notice {
+    margin-block-end: var(--np-space-2);
+  }
+
+  .np-choice-input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border: var(--np-line-width) solid var(--np-color-field);
+    border-radius: var(--np-corner);
+    background-color: var(--np-color-page);
+    letter-spacing: normal;
+    appearance: none;
+    cursor: inherit;
+    print-color-adjust: exact;
+  }
+
+  @media (hover: hover) {
+    :where(.np-choice-label:hover) .np-choice-input {
+      border-width: 2px;
+      border-color: var(--np-color-ink);
+    }
+  }
+
+  :where(.np-choice-label:active) .np-choice-input {
+    border-color: var(--np-color-ink);
+    background-color: color-mix(in srgb, var(--np-color-ink) 20%, var(--np-color-page));
+  }
+
+  .np-choice-input:focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+    outline-offset: var(--np-focus-gap);
+    box-shadow: 0 0 0 var(--np-focus-gap) var(--np-color-focus-ring, transparent);
+  }
+
+  .np-choice-input:checked {
+    border-color: var(--np-color-ink);
+    background-color: var(--np-color-ink);
+  }
+
+  :where(.np-choice-label:active) .np-choice-input:checked {
+    border-color: color-mix(in srgb, var(--np-color-ink) 75%, var(--np-color-page));
+    background-color: color-mix(in srgb, var(--np-color-ink) 75%, var(--np-color-page));
+  }
+
+  .np-choice-input[aria-invalid="true"],
+  :where(.np-field-group:has(> .np-notice-error)) .np-choice-input:enabled {
+    border-width: 2px;
+    border-color: var(--np-color-error);
+  }
+
+  .np-choice-label:has(:disabled) {
+    color: var(--np-color-soft);
+    cursor: not-allowed;
+  }
+
+  .np-choice-input:disabled {
+    border-width: var(--np-line-width);
+    border-color: var(--np-color-line);
+    background-color: transparent;
+  }
+
+  .np-choice-input:disabled:checked {
+    border-color: color-mix(in srgb, var(--np-color-ink) 50%, transparent);
+    background-color: color-mix(in srgb, var(--np-color-ink) 50%, transparent);
+  }
+
+  .np-choice-tick {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    color: var(--np-color-page);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .np-choice-input:checked + .np-choice-tick {
+    visibility: visible;
+  }
+
+  @media (forced-colors: active) {
+    .np-choice-tick {
+      color: CanvasText;
+    }
+
+    .np-choice-label:has(:disabled),
+    .np-choice-input:disabled + .np-choice-tick {
+      color: GrayText;
+    }
+
+    .np-choice-input:disabled {
+      border-color: GrayText;
+    }
+  }
+}

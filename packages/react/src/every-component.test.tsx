@@ -5,7 +5,25 @@ import { describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
 import * as library from "./index.ts";
 
-const { Button, CloseIcon, Heading, IconButton, Notice, SkipLink, TagList, Text, TextLink } = library;
+const {
+  Button,
+  Checkbox,
+  CloseIcon,
+  Field,
+  FieldGroup,
+  Heading,
+  IconButton,
+  Notice,
+  Radio,
+  RadioGroup,
+  Select,
+  SkipLink,
+  TagList,
+  Text,
+  TextArea,
+  TextInput,
+  TextLink,
+} = library;
 
 type ComponentName = {
   [Name in keyof typeof library]: Name extends Capitalize<Name> ? Name : never;
@@ -25,9 +43,22 @@ interface SharedProps {
 const components: Record<ComponentName, (props: SharedProps) => ReactElement> = {
   AlertIcon: (props) => <library.AlertIcon {...props} />,
   Button: (props) => <Button {...props}>Save</Button>,
+  Checkbox: (props) => <Checkbox {...props}>Send me the newsletter</Checkbox>,
   CheckIcon: (props) => <library.CheckIcon {...props} />,
   ChevronDownIcon: (props) => <library.ChevronDownIcon {...props} />,
   CloseIcon: (props) => <CloseIcon {...props} />,
+  Field: (props) => (
+    <Field label="Email" {...props}>
+      <TextInput />
+    </Field>
+  ),
+  FieldGroup: (props) => (
+    <FieldGroup label="Topics" {...props}>
+      <Field label="Other">
+        <TextInput />
+      </Field>
+    </FieldGroup>
+  ),
   Heading: (props) => <Heading {...props}>After the wave</Heading>,
   IconButton: (props) => (
     <IconButton label="Close" {...props}>
@@ -35,7 +66,23 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
     </IconButton>
   ),
   Notice: (props) => <Notice {...props}>The museum is closed today.</Notice>,
+  Radio: (props) => (
+    <Radio value="weekly" {...props}>
+      Weekly
+    </Radio>
+  ),
+  RadioGroup: (props) => (
+    <RadioGroup label="How often?" defaultValue="weekly" {...props}>
+      <Radio value="daily">Daily</Radio>
+      <Radio value="weekly">Weekly</Radio>
+    </RadioGroup>
+  ),
   SearchIcon: (props) => <library.SearchIcon {...props} />,
+  Select: (props) => (
+    <Select aria-label="Topic" {...props}>
+      <option>Books</option>
+    </Select>
+  ),
   ShareIcon: (props) => <library.ShareIcon {...props} />,
   SkipLink: (props) => <SkipLink {...props} />,
   TagList: (props) => (
@@ -44,6 +91,8 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
     </TagList>
   ),
   Text: (props) => <Text {...props}>A deep blue.</Text>,
+  TextArea: (props) => <TextArea aria-label="Letter" {...props} />,
+  TextInput: (props) => <TextInput aria-label="Email" {...props} />,
   TextLink: (props) => (
     <TextLink href="#blue" {...props}>
       Blue

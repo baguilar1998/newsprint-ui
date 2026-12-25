@@ -1,0 +1,45 @@
+@layer newsprint.components {
+  .np-text-input-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0;
+  }
+
+  .np-text-input-box:has(> [aria-invalid="true"]) {
+    padding: 0;
+  }
+
+  .np-text-input-before {
+    color: var(--np-color-soft);
+    padding-block: var(--np-space-2);
+    padding-inline: var(--np-space-3) 1px;
+    white-space: nowrap;
+    cursor: text;
+  }
+
+  .np-text-input-before:has(+ [aria-invalid="true"]) {
+    padding-inline-start: calc(var(--np-space-3) - 1px);
+  }
+
+  .np-text-input {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding-block: var(--np-space-2);
+    padding-inline: 0 var(--np-space-3);
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+    appearance: none;
+  }
+
+  :is(.np-text-input, .np-text-input-before):is(:disabled, :has(+ :disabled)) {
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,141 @@
+<Title summary="Ties a label, a hint and an error to anything people fill in.">Field</Title>
+
+<Poster art="poster" caption="A working field, shown larger than life. Press its label to start typing." scale={0.6}>
+  <LargeField />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="label-and-hint" title="Label and hint" option="label, hint">
+
+Every field needs a label. A hint is help that is always there. Both are read out.
+
+</Work>
+
+<Work name="error" title="Error" option="error">
+
+Say what is wrong, and the field turns red. Leave it out when nothing is wrong. Press Subscribe to see it.
+
+</Work>
+
+<Work name="hide-label" title="Several in a group" option="FieldGroup, hideLabel">
+
+A group puts one question, hint and error around several fields. In a row like this, each label can be hidden from view. It is
+still read out.
+
+</Work>
+
+<Work name="required" title="Required" option="required, requiredText">
+
+Shows a word beside the label, and tells the browser. Replace the word in other languages.
+
+</Work>
+
+<Work name="your-own-control" title="Your own control" option="useFieldControl()">
+
+Gives the label, hint and error to a control you made, such as this slider.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+Inside a block, the words, lines and errors use the block's dark text. The box stays white.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Put a Field around every TextInput, TextArea and Select. It makes the ids, so you don't have to.
+- Use one Field for one control.
+- Use FieldGroup for one question with several answers, such as three links or a few checkboxes.
+- Checkbox has its own label and error, and RadioGroup has its own question. They need no Field.
+- For a message about the whole form, use a Notice.
+- Field has no space around it. The form or its grid decides that.
+
+```tsx
+<Field label="Section" error={errors.section} required>
+  <Select name="section">…</Select>
+</Field>
+```
+
+</Section>
+
+<Section title="Your own control">
+
+`useFieldControl()` adds the id, the description, and whether the field is required or wrong. Give the result to the element that
+takes the focus.
+
+```tsx
+import { useFieldControl } from "newsprint-ui";
+
+function Slider(props: ComponentProps<"input">) {
+  return <input type="range" {...useFieldControl(props)} />;
+}
+```
+
+Without a Field around it, it changes nothing.
+
+</Section>
+
+<Section title="Writing">
+
+- **Label:** name the answer in one to three words: "Your name", not "Please enter your name".
+- **Hint:** say what people cannot guess, such as the format or why you ask. Leave it out if the label is enough.
+- **Error:** say how to fix it: "Write your email with an @.", not "Invalid input".
+- Use sentence case. Labels have no full stop. Hints and errors are sentences, so they do.
+- If most fields are required, say so once above the form, and mark the others in their label: "Phone (optional)".
+
+</Section>
+
+<Section title="Accessibility">
+
+- Screen readers get the label, whether the field is required or wrong, then the error and the hint.
+- An error is not announced by itself, so it does not interrupt someone who is typing. After sending, move focus to the first field
+  that is wrong, as the example does.
+- Put `noValidate` on the form when you show your own errors. If you don't, the browser shows its own messages first.
+- An error also has an icon, bold words and a thicker line, so colour is never the only sign.
+- A press on the label starts typing.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<div>` also work, including `ref`, `className` and `style`.
+
+<Props />
+
+</Section>
+
+<Section title="Props of FieldGroup">
+
+FieldGroup takes the same words, and all attributes of a normal `<fieldset>`, such as `disabled`.
+
+<Props of="FieldGroup" />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-field`, `np-field-group`, `np-field-label`, `np-field-required` and `np-field-hint`. The error is a small Notice.
+
+The edge of a box is the theme colour `field`, and red is `error`. Set `--np-light-field` and `--np-dark-field`, or
+`--np-light-error` and `--np-dark-error`, to change them.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/field`. To see every state in Storybook, run `pnpm storybook` and open Field, Every State.
+For a whole form, open Together, Forms.
+
+</Section>

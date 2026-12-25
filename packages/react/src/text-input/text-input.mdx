@@ -1,0 +1,109 @@
+<Title summary="One line to fill in, such as a name, an email or a date.">Text input</Title>
+
+<Poster art="poster" caption="A working input, shown much larger than life. Change the words." scale={0.8}>
+  <LargeInput />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="basic" title="Plain" option="TextInput">
+
+The browser's own input, as wide as the space it is in. Put it in a Field, which gives it a label.
+
+</Work>
+
+<Work name="before" title="Fixed character" option={'before="@"'}>
+
+A few characters that are always there, such as @ or a currency. They are not part of the answer.
+
+</Work>
+
+<Work name="type" title="Other types" option={'type="date"'}>
+
+Every type of browser input works, such as email, password, number, date and file. The browser adds its own calendar.
+
+</Work>
+
+<Work name="read-only" title="Read only" option="readOnly">
+
+For text that people can select and copy, but not change. The keyboard still reaches it.
+
+</Work>
+
+<Work name="disabled" title="Disabled" option="disabled">
+
+For an answer that is not possible now. The keyboard skips it and the form does not send it, so say why in the hint.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it for a short answer. For more than one line, use a text area.
+- For a choice from a short list, use a radio group or a select.
+- Put it in a Field. If there is no room for a label, use `hideLabel` on the Field, or give the input an `aria-label`.
+
+```tsx
+<Field label="Email" error={error}>
+  <TextInput type="email" name="email" autoComplete="email" />
+</Field>
+```
+
+</Section>
+
+<Section title="Help people fill it in">
+
+- Set `type`, so that phones show the right keyboard: `email`, `tel`, `url` or `search`.
+- Set `autoComplete` for facts about the reader, such as `name`, `email` or `new-password`. The browser can then fill them in.
+- For a username, set `autoCapitalize="none"` and `spellCheck={false}`.
+- Make it narrower for a short answer, such as a year, with `style` on the Field.
+
+</Section>
+
+<Section title="Writing">
+
+- Put what people need to know in the label or the hint. A placeholder disappears as soon as they type.
+- If you use a placeholder, make it an example: `ines@example.com`.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is at least 44px high, and grows when the reader makes text larger.
+- The words are 16px, so iPhones do not zoom in when someone starts typing.
+- Focus shows a 3px outline, around the fixed character too.
+- The fixed character is not read out. If it matters, say so in the hint.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<input>` also work, including `ref`, `type`, `value`, `defaultValue` and `onChange`. With `before`,
+`className` and `style` go to the input inside the box.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-input` is the box, also of a text area and a select. With a fixed character, `np-text-input-box`,
+`np-text-input-before` and `np-text-input` are its parts.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/text-input`. To see every state in Storybook, run `pnpm storybook` and open Text input,
+Every State.
+
+</Section>

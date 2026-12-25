@@ -18,7 +18,17 @@ const groups: PageGroup[] = [
       { slug: "skip-link", name: "Skip link" },
     ],
   },
-  { name: "Forms", pages: [] },
+  {
+    name: "Forms",
+    pages: [
+      { slug: "field", name: "Field" },
+      { slug: "text-input", name: "Text input" },
+      { slug: "text-area", name: "Text area" },
+      { slug: "select", name: "Select" },
+      { slug: "checkbox", name: "Checkbox" },
+      { slug: "radio-group", name: "Radio group" },
+    ],
+  },
 ];
 
 export const pageGroups = groups.filter(({ pages }) => pages.length > 0);

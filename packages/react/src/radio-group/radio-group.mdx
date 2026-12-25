@@ -1,0 +1,106 @@
+<Title summary="Chooses one answer from a few that are all in view.">Radio group</Title>
+
+<Poster art="poster" caption="A working Radio group, shown larger than life. You can only choose one." scale={0.7}>
+  <LargeRadioGroup />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="start" title="One is chosen" option="defaultValue">
+
+Start with the answer that suits most people. Without `defaultValue`, nothing is chosen.
+
+</Work>
+
+<Work name="your-own-state" title="Your own state" option="value, onValueChange">
+
+Hold the choice yourself when something else on the page depends on it. `onValueChange` gives you the new value.
+
+</Work>
+
+<Work name="error" title="Required and error" option="required, error">
+
+The error belongs to the question, not to one answer. Choose one, and this one goes away.
+
+</Work>
+
+<Work name="hints" title="Hints" option="hint">
+
+Each answer can have one, such as a price or a condition. The question can have one too.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+Inside a block, everything uses the block's dark text, also in the dark theme.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it for one answer out of two to about six, when people should see them all.
+- For a longer list, use a select. For more than one answer, use checkboxes in a `FieldGroup`.
+- For one yes or no, use one checkbox.
+- People cannot undo a choice. If no answer is also fine, add one that says so, such as "No preference".
+
+</Section>
+
+<Section title="Writing">
+
+- Make the label a short question or the start of the answer: "How often?", "Sign it with".
+- Start with the most common answer, or use an order people know, such as from small to large.
+- Keep each answer to a few words, and put the rest in its hint.
+
+</Section>
+
+<Section title="Accessibility">
+
+- These are the browser's own radio buttons in a real `<fieldset>`. Tab moves into the group once, and the arrow keys choose.
+- Every row is at least 44px high, and a press anywhere on the words works.
+- Screen readers get the question, then that it is required or wrong, then the error and the hint. Each answer has its own hint.
+- Some may say "required" twice, for the group and for an answer.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+RadioGroup also takes `label`, `hint`, `error`, `required`, `requiredText` and `hideLabel`, as `FieldGroup` does, and all
+attributes of a normal `<fieldset>`, including `disabled`.
+
+<Props of="RadioGroup" />
+
+<More title="Props of Radio">
+
+Radio takes all attributes of a normal `<input>`, including `disabled` and `ref`. Its words go inside it, and `hint` adds help
+under them.
+
+<Props of="Radio" />
+
+</More>
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-field-group` for the group, `np-choice` for a row, `np-choice-label` and `np-radio`.
+
+Set `--np-choice-size` on `np-choice` to change the size of the circle.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/radio-group`. To see every state in Storybook, run `pnpm storybook` and open Radio group, Every
+State.
+
+</Section>

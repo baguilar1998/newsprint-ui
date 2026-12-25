@@ -1,0 +1,83 @@
+<Title summary="A box for more than one line, such as a letter or a comment.">Text area</Title>
+
+<Poster art="poster" caption="A working Text area, shown larger than life. Please write." scale={0.5}>
+  <LargeTextArea />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="basic" title="In a field" option="rows={5}">
+
+A `Field` gives it a label, a hint and an error. The number of rows shows how much you expect. Without it, there are 4.
+
+</Work>
+
+<Work name="word-count" title="An error while writing" option="error">
+
+Your own state can check the words as they change. Type a few more words to see it.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it when an answer can have more than one line: a letter, a comment, a summary.
+- For a name, a title or a link, use a `TextInput`.
+- It is for plain words. It cannot make them bold or add a picture.
+
+</Section>
+
+<Section title="Writing">
+
+- Say how long the answer can be in the hint, before people start to write.
+- Say what to do in an error: "Take out 3 words", not "Too long".
+- Don't put help in the box as a placeholder. It goes away when people start to write.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is the browser's own `<textarea>`, so spelling checks and dictation work.
+- It shows a 3px outline on focus, and people can drag it taller.
+- Its words are at least 16px in both themes, so a phone does not zoom in.
+- A limit set with `maxLength` stops people without saying why. An error is kinder.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+It has no options of its own. All attributes of a normal `<textarea>` work, including `rows`, `value`, `defaultValue`,
+`onChange`, `ref`, `className` and `style`. Only `rows` has a start of its own: 4.
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class name stays the same between
+versions: `np-text-area`. It shares the look of its box, `np-input`, with the other fields.
+
+To let the box grow with the words, in browsers that can:
+
+```css
+.np-text-area {
+  field-sizing: content;
+  min-height: 6lh;
+}
+```
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/text-area`. To see every state in Storybook, run `pnpm storybook` and open Text area,
+Every State.
+
+</Section>

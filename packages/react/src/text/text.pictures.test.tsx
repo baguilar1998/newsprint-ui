@@ -24,6 +24,7 @@ test.each([
   ["bevy", "light"],
   ["bevy", "dark"],
 ])("%s theme, %s", async (theme, scheme) => {
+  await page.viewport(414, 1200);
   await render(
     <div data-testid="picture" data-np-theme={theme} data-np-scheme={scheme} style={{ width: 392 }}>
       <div style={stack}>

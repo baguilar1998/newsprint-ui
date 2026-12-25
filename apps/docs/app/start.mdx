@@ -41,6 +41,14 @@ import { Button } from "newsprint-ui";
 
 </Section>
 
+<Section title="In Astro">
+
+Put a form in a `.tsx` file of its own, then use that file on your page. Astro draws each React component separately, so a `Field`
+written straight in an `.astro` page cannot find its input, and its label does nothing. The same is true for `RadioGroup` and
+`TagList`.
+
+</Section>
+
 <Section title="Light and dark">
 
 Colours follow the reader's device. To choose yourself, set `data-np-scheme` to `light` or `dark`, on the page or on one part of

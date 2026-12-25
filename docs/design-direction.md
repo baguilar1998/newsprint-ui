@@ -57,12 +57,22 @@ Optional. The library names them by colour, and each site decides what they stan
 | Amber | `#efb25c` | 9.5:1 | Whiskey |
 | Teal | `#a2d3c9` | 10.8:1 | Gin |
 
+### Forms and errors
+
+Added in step 3, approved by Brian.
+
+| Name | Use | Light | Dark |
+|---|---|---|---|
+| Field | Edge of a text box, checkbox and radio | `#767672` | `#8a8a85` |
+| Error | Edge and icon of something that is wrong | `#c01f1f` | `#ff7d6e` |
+
 ### Colour rules
 
 - Blocks keep the same colour in dark theme, with the same dark text. Darker versions were tried and looked muddy.
 - A category's colour fills its title area, pull quote and lead story, and a small square beside its name in lists.
 - **Always print the category's name.** The square is decoration, at under 3:1 against a white page.
 - Never use a block colour for text, lines, icons or buttons.
+- Red is only for the edge and the icon of an error. Its words stay in ink. On a block, and in the Bevy theme, all of it is ink.
 - One category per article or recipe page. A front page has two blocks at most, never touching.
 - Artworks hang on wall grey, so no colour competes with them.
 
@@ -161,7 +171,13 @@ At 860px and under, everything is one column.
 - Hover underlines the words. Colour never changes alone.
 - Links in text are always underlined. Headlines are underlined on hover.
 - The current page has a 3px underline. The selected option is filled with ink.
-- Focus is a 3px outline with a 3px gap, in the focus colour, or `#171717` on a block.
+- Focus is a 3px outline with a 3px gap, in the focus colour, or `#171717` on a block. A link inside a sentence has no gap, so the
+  outline does not cover the line above.
+- **Text button:** underlined words with no fill, for Cancel, Close and Remove. Its words line up with the text above it.
+- A form shows its label above the box, then the hint. An error goes below the box, with an icon and bold words, and the edge gets
+  thicker. "Required" is a word beside the label, not a star.
+- A pressed button has a 3px underline. A disabled one has no fill, a thin line and soft words. While loading, the words change and
+  nothing moves.
 - Sentence case everywhere.
 
 ## The four pages
@@ -207,11 +223,8 @@ colours are new work. Its exact values are in `docs/design/direction.md` in the 
 
 These are not in the mockup. Brian judges each one when it is first built.
 
-- **Form fields.** Start from a 1px border in `#767672` in light and `#8a8a85` in dark. That is at least 3.8:1 on page and wall,
-  above the 3:1 that WCAG asks for.
-- Error, success and warning colours.
-- Pressed, disabled and loading states.
-- Dialog, tabs, accordion, tags and icons.
+- A colour for success and for warnings. Notices use ink for now.
+- Dialog, tabs and accordion.
 - Movement. Start with none.
 
 ## What was checked

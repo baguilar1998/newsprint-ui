@@ -35,6 +35,27 @@ async function waitForServer(url: string) {
   throw new Error(`${url} did not start`);
 }
 
+async function checkForm(page: Page) {
+  const form = page.getByRole("form", { name: "Letter" });
+  await form.getByLabel("Your name").fill("Ines");
+  await form.getByLabel("Section").selectOption("Books");
+  await form.getByLabel("Letter", { exact: true }).fill("Dear editor");
+  await form.getByText("On this site").click();
+  await form.getByText("Shows").click();
+  const answers = await form.evaluate((element) =>
+    new URLSearchParams([...new FormData(element as HTMLFormElement)] as string[][]).toString(),
+  );
+  expectEqual(answers, "name=Ines&section=Books&letter=Dear+editor&print=site&topics=shows", "Answers in the form");
+
+  const describedBy = (label: string) =>
+    form
+      .getByRole("textbox", { name: label, exact: true })
+      .evaluate((element) => document.getElementById(element.getAttribute("aria-describedby") ?? "")?.textContent);
+  expectEqual(await describedBy("Your name"), "As we should print it.", "Hint of the name");
+  expectEqual((await describedBy("Letter"))?.trim(), "Write at least 10 words.", "Error of the letter");
+  expectEqual(await form.getByRole("list", { name: "Topics" }).getByRole("listitem").count(), 2, "Tags in the list");
+}
+
 async function checkPage(page: Page, url: string) {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -53,6 +74,8 @@ async function checkPage(page: Page, url: string) {
   await page.getByRole("button", { name: "Save" }).click();
   await page.getByRole("button", { name: "Saving…" }).waitFor();
   await page.getByRole("button", { name: "Save", pressed: true }).waitFor();
+
+  await checkForm(page);
 
   await page.getByRole("link", { name: "Plan your visit" }).click();
   await page.waitForURL(/visit$/);
