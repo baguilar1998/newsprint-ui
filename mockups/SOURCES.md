@@ -31,4 +31,4 @@ Written for these mockups. *Proof*, its writers, the shows and their venues are 
 
 ## Changing a page
 
-Text is in `shared/content.mjs`, and each direction has its own `pages.mjs` and `style.css`. After editing an `.mjs` file, run `node mockups/build.mjs` on a Mac.
+Text is in `shared/content.mjs`, and each direction has its own `pages.mjs` and `style.css`. `c-colour` reuses the pages and styles of `c-wall` and only adds the category colours. After editing an `.mjs` file, run `node mockups/build.mjs` on a Mac.

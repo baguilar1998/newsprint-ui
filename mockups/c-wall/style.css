@@ -3,6 +3,7 @@
   --page: light-dark(#ffffff, #121212);
   --soft: light-dark(#5b5b58, #abaaa5);
   --wall: light-dark(#ecebe7, #222221);
+  --line: light-dark(#cfcdc7, #41413f);
   --block: #f7cf1d;
   --on-block: #171717;
   --focus: light-dark(#1b4fd8, #9cb8ff);
@@ -71,6 +72,7 @@ blockquote p { grid-column: 1 / 12; font-family: var(--slab); font-size: clamp(3
 .listing > ul { grid-column: 5 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--col); }
 .listing > ul:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .listing h3 { margin-bottom: 6px; font-size: 25px; }
+.listing li { padding-top: 14px; border-top: 1px solid var(--line); }
 .listing li p { color: var(--soft); }
 .listing li .serif { margin-bottom: 8px; color: var(--ink); font-size: 21px; line-height: 1.4; }
 
@@ -81,8 +83,8 @@ blockquote p { grid-column: 1 / 12; font-family: var(--slab); font-size: clamp(3
 .wall-label .artist { font-weight: 600; font-size: 19px; }
 .wall-label .serif { font-size: 18px; }
 .wall-label .artist + p { margin: -8px 0 4px; color: var(--soft); }
-.list { grid-column: 5 / 11; display: grid; gap: 14px; }
-.list div { display: grid; grid-template-columns: 1fr 3fr; gap: var(--col); }
+.list { grid-column: 5 / 11; border-bottom: 1px solid var(--line); }
+.list div { display: grid; grid-template-columns: 1fr 3fr; gap: var(--col); padding-block: 12px; border-top: 1px solid var(--line); }
 .list dt { color: var(--soft); }
 
 .make { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
@@ -93,6 +95,7 @@ blockquote p { grid-column: 1 / 12; font-family: var(--slab); font-size: clamp(3
 .units button { width: 48px; height: 44px; font-weight: 600; }
 .units [aria-pressed="true"] { background: var(--on-block); color: #fff; }
 .measures li button { display: grid; grid-template-columns: minmax(120px, 1fr) 2fr; align-items: center; width: 100%; min-height: 104px; text-align: left; }
+.measures li { border-top: 1px solid color-mix(in srgb, var(--on-block) 35%, transparent); }
 .amount { font-family: var(--slab); font-size: 76px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; white-space: nowrap; }
 .amount small { font: 600 20px "Archivo", sans-serif; letter-spacing: 0; }
 .ingredient { font-size: 25px; font-weight: 600; line-height: 1.2; }

@@ -4,12 +4,14 @@ import { pictures } from "./shared/content.mjs";
 import * as band from "./a-band/pages.mjs";
 import * as column from "./b-column/pages.mjs";
 import * as wall from "./c-wall/pages.mjs";
+import * as colour from "./c-colour/pages.mjs";
 
 const here = new URL(".", import.meta.url).pathname;
 const directions = [
   { folder: "a-band", name: "A Band", ...band },
   { folder: "b-column", name: "B Column", ...column },
   { folder: "c-wall", name: "C Wall", ...wall },
+  { folder: "c-colour", name: "C with colour", ...colour },
 ];
 const pageNames = { article: "Article", artwork: "Artwork", front: "Front page", recipe: "Recipe" };
 
@@ -65,7 +67,7 @@ writeFileSync(`${here}index.html`, `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Newsprint UI: three design directions</title>
+<title>Newsprint UI: design directions</title>
 <link rel="stylesheet" href="shared/base.css">
 <style>
 body { padding: 32px 16px; font: 18px/1.5 system-ui, sans-serif; max-width: 720px; margin: auto; }
@@ -73,7 +75,7 @@ h2 { margin-top: 32px; } a { display: inline-block; line-height: 44px; margin-ri
 </style>
 </head>
 <body>
-<h1>Newsprint UI: three design directions</h1>
+<h1>Newsprint UI: design directions</h1>
 <p>Each direction shows the same four pages. The grey bar on every page switches direction, page and theme.</p>
 ${directions.map((d) => `<h2>${d.name}</h2>\n<p>${d.idea}</p>\n<p>${Object.entries(pageNames).map(([key, label]) => `<a href="${d.folder}/${key}.html">${label}</a>`).join("")}</p>`).join("\n")}
 </body>

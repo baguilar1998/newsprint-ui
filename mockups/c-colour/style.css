@@ -1,0 +1,25 @@
+@import "../c-wall/style.css";
+
+[data-category="printmaking"] { --block: #a9c8f7; }
+[data-category="textiles"] { --block: #f6b3c4; }
+[data-category="painting"] { --block: #f3a36d; }
+[data-category="photography"] { --block: #cdcdc6; }
+[data-category="books"] { --block: #a3d7b1; }
+[data-category="opinion"] { --block: #f6d55c; }
+[data-category="tequila"] { --block: #d2dd66; }
+[data-category="mezcal"] { --block: #cbbca6; }
+[data-category="whiskey"] { --block: #efb25c; }
+[data-category="gin"] { --block: #a2d3c9; }
+
+.category::before { content: ""; display: inline-block; width: 0.75em; height: 0.75em; margin-right: 0.4em; background: var(--block); }
+
+.head[data-category], .lead > [data-category] { --ink: var(--on-block); --page: #fff; --wall: #fff; --focus: var(--on-block); background: var(--block); color: var(--ink); }
+.lead { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0; align-items: stretch; padding-right: 0; }
+.lead > img { height: 100%; }
+.lead > div { display: flex; flex-direction: column; justify-content: flex-end; padding: 40px var(--edge) 32px 32px; }
+.head + .make { margin-top: -1px; }
+
+@media (max-width: 860px) {
+  .lead { grid-template-columns: minmax(0, 1fr); }
+  .lead > div { padding: 24px var(--edge); }
+}
