@@ -209,6 +209,14 @@ A theme can cover the whole site or one part of a page. Whoever makes it must ch
 wall `#e4e5e7`, focus `#2468e5`, a 1220px page, and one colour for each of its ten spirits. Bevy has no dark theme, so its dark
 colours are new work. Its exact values are in `docs/design/direction.md` in the Bevy repo.
 
+## The docs home page
+
+Approved by Brian in step 3. It is the only page where pictures move.
+
+- Flat shapes in the category colours rearrange on a white wall, every 4 seconds. A Pause button is always there.
+- Beside the reasons to use the library, the shapes rearrange as the reader scrolls. On a phone, each reason has its own picture.
+- For people who ask for less motion, the wall waits for Play, and shapes change place without sliding.
+
 ## What to avoid
 
 - Gradients, shadows, rounded cards, and boxes around things that a line or space can separate.
@@ -225,7 +233,7 @@ These are not in the mockup. Brian judges each one when it is first built.
 
 - A colour for success and for warnings. Notices use ink for now.
 - Dialog, tabs and accordion.
-- Movement. Start with none.
+- Movement in components. Start with none, apart from Button's hover line.
 
 ## What was checked
 

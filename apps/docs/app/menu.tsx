@@ -16,9 +16,7 @@ export function Menu() {
 
   return (
     <nav aria-label="Docs">
-      <NavLink to="/" end>
-        Start
-      </NavLink>
+      <NavLink to="/start">Start</NavLink>
       <details ref={menu} data-current={pathname.startsWith(pathOf("")) || undefined}>
         <summary>Components</summary>
         <div className="menu">

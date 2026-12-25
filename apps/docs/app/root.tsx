@@ -20,7 +20,8 @@ import { componentPages, pathOf } from "./pages.ts";
 export function meta({ location }: MetaArgs) {
   const path = location.pathname.replace(/\/$/, "");
   const page = componentPages.find(({ slug }) => pathOf(slug) === path);
-  return [{ title: page ? `${page.name}, Newsprint UI` : "Newsprint UI" }];
+  const name = path === "/start" ? "Get started" : page?.name;
+  return [{ title: name ? `${name}, Newsprint UI` : "Newsprint UI, for stories and art" }];
 }
 
 export function Layout({ children }: { children: ReactNode }) {

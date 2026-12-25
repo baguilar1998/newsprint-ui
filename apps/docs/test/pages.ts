@@ -4,9 +4,10 @@ import type { AxeResults, NodeResult } from "axe-core";
 import { type BrowserType, chromium, firefox, webkit } from "playwright";
 import { preview } from "vite";
 import { componentPages, pathOf } from "../app/pages.ts";
+import { findHomeProblems } from "./home.ts";
 
 const axe = await readFile(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
-const paths = ["/", ...componentPages.map(({ slug }) => `${pathOf(slug)}/`)];
+const paths = ["/", "/start/", ...componentPages.map(({ slug }) => `${pathOf(slug)}/`)];
 const readers: [BrowserType, number, "light" | "dark"][] = [
   [chromium, 1440, "light"],
   [chromium, 390, "dark"],
@@ -44,7 +45,12 @@ async function findProblems(type: BrowserType, width: number, colorScheme: "ligh
 
 const server = await preview({ configFile: false, build: { outDir: "build/client" }, preview: { port: 4310 } });
 const site = server.resolvedUrls?.local[0] ?? "";
-const problems = (await Promise.all(readers.map((reader) => findProblems(...reader, site)))).flat();
+const problems = (
+  await Promise.all([
+    ...readers.map((reader) => findProblems(...reader, site)),
+    ...[chromium, firefox, webkit].map((type) => findHomeProblems(type, site)),
+  ])
+).flat();
 await server.close();
 
 console.log(problems.join("\n") || `${paths.length} docs pages passed for ${readers.length} kinds of reader`);
