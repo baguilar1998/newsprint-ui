@@ -138,3 +138,53 @@ export const LoadingChoices: Story = {
     </div>
   ),
 };
+
+const runningLine = `
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .draft-running { overflow: clip; }
+    .draft-running:hover::after { inline-size: 33%; transition: none; animation: draft-running 1.2s linear infinite; }
+  }
+  @keyframes draft-running { from { inset-inline-start: -33%; } to { inset-inline-start: 100%; } }
+`;
+
+const hoverChoices: { name: string; props: ButtonProps }[] = [
+  { name: "Now: the words are underlined.", props: {} },
+  { name: "1. The line draws across once, then stays.", props: { hover: "line" } },
+  { name: "2. The line keeps running until you leave.", props: { hover: "line", className: "draft-running" } },
+];
+
+function HoverRows({ theme, scheme, block }: { theme: string; scheme: string; block?: string }) {
+  return (
+    <section data-np-theme={theme} data-np-scheme={scheme} data-np-block={block}>
+      <div style={{ ...text, display: "grid", gap: "var(--np-space-6)", padding: "var(--np-space-8)" }}>
+        <strong>
+          {theme === "default" ? "Newsprint" : "Bevy"}, {block ? "on a block" : scheme}
+        </strong>
+        {hoverChoices.map(({ name, props }) => (
+          <div key={name}>
+            <p style={{ margin: "0 0 var(--np-space-3)" }}>{name}</p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--np-space-2)" }}>
+              <Button {...props} variant="main">
+                Subscribe
+              </Button>
+              <Button {...props}>Give a subscription</Button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export const HoverChoices: Story = {
+  parameters: { pseudo: {} },
+  render: () => (
+    <div style={grid}>
+      <style>{runningLine}</style>
+      <HoverRows theme="default" scheme="light" />
+      <HoverRows theme="default" scheme="dark" />
+      <HoverRows theme="default" scheme="light" block="blue" />
+      <HoverRows theme="bevy" scheme="light" />
+    </div>
+  ),
+};

@@ -6,7 +6,10 @@ const meta = {
   title: "Components/Button",
   component: Button,
   args: { children: "Save this story" },
-  argTypes: { variant: { control: "inline-radio", options: ["quiet", "main"] } },
+  argTypes: {
+    variant: { control: "inline-radio", options: ["quiet", "main"] },
+    hover: { control: "inline-radio", options: ["underline", "line"] },
+  },
 } satisfies Meta<typeof Button>;
 
 export default meta;
@@ -23,6 +26,18 @@ export const Group: Story = {
     <div style={row}>
       <Button variant="main">Subscribe</Button>
       <Button>Give a subscription</Button>
+    </div>
+  ),
+};
+
+export const HoverLine: Story = {
+  args: { hover: "line" },
+  render: (args) => (
+    <div style={row}>
+      <Button {...args} variant="main">
+        Subscribe
+      </Button>
+      <Button {...args}>Give a subscription</Button>
     </div>
   ),
 };

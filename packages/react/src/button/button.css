@@ -33,7 +33,7 @@
   @media (hover: hover) {
     .np-button:hover {
       border-color: var(--np-button-quiet-line-hover, transparent);
-      text-decoration-line: var(--np-button-hover-line, underline);
+      text-decoration-line: var(--np-button-hover-decoration, underline);
       text-decoration-thickness: 1px;
       text-underline-offset: 3px;
     }
@@ -47,7 +47,7 @@
 
   .np-button:active {
     background-color: var(--np-button-quiet-pressed, color-mix(in srgb, var(--np-color-ink) 20%, var(--np-color-wall)));
-    text-decoration-line: var(--np-button-hover-line, underline);
+    text-decoration-line: var(--np-button-hover-decoration, underline);
     text-decoration-thickness: 3px;
     text-underline-offset: 3px;
   }
@@ -56,6 +56,48 @@
   .np-button[aria-pressed="true"]:active {
     border-color: transparent;
     background-color: var(--np-button-main-pressed, color-mix(in srgb, var(--np-color-ink) 75%, var(--np-color-page)));
+  }
+
+  .np-button-hover-line {
+    position: relative;
+  }
+
+  .np-button-hover-line::after {
+    content: "";
+    position: absolute;
+    inset-block-end: calc(-1 * var(--np-line-width));
+    inset-inline-start: calc(-1 * var(--np-line-width));
+    inline-size: 0;
+    border-block-end: var(--np-line-current-width) solid currentColor;
+    transition: inline-size 200ms ease-out;
+  }
+
+  @media (hover: hover) {
+    .np-button-hover-line:hover {
+      text-decoration-line: none;
+    }
+
+    .np-button-hover-line:hover::after {
+      inline-size: calc(100% + 2 * var(--np-line-width));
+    }
+  }
+
+  .np-button-hover-line:active {
+    text-decoration-line: none;
+  }
+
+  .np-button-hover-line:active::after {
+    inline-size: calc(100% + 2 * var(--np-line-width));
+  }
+
+  .np-button-hover-line:is(:disabled, [aria-disabled="true"])::after {
+    content: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .np-button-hover-line::after {
+      transition: none;
+    }
   }
 
   .np-button:focus-visible {

@@ -1,9 +1,11 @@
 import type { ComponentProps, MouseEvent } from "react";
-import { type ButtonVariant, buttonClass } from "./button-class.ts";
+import { type ButtonHover, type ButtonVariant, buttonClass } from "./button-class.ts";
 
 export interface ButtonProps extends ComponentProps<"button"> {
   /** `main` is the one most important action in a group. */
   variant?: ButtonVariant;
+  /** `line` draws a line along the bottom instead of underlining the words. */
+  hover?: ButtonHover;
   /** Set it to true while an action runs. The button keeps its focus and ignores clicks. */
   loading?: boolean;
   /** The words shown and read out while loading. */
@@ -17,6 +19,7 @@ function ignoreClick(event: MouseEvent<HTMLButtonElement>) {
 
 export function Button({
   variant,
+  hover,
   loading,
   loadingText = "Loading…",
   type = "button",
@@ -29,7 +32,7 @@ export function Button({
     <button
       {...props}
       type={type}
-      className={buttonClass({ variant, className })}
+      className={buttonClass({ variant, hover, className })}
       aria-disabled={loading || props["aria-disabled"]}
       data-loading={loading ? "" : undefined}
       onClick={loading ? ignoreClick : onClick}

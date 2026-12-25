@@ -175,7 +175,7 @@
         "unit": "rem"
       }
     },
-    "hover-line": {
+    "hover-decoration": {
       "$type": "string",
       "$value": "none"
     }
