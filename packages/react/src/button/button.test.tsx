@@ -245,6 +245,16 @@ describe("text button", () => {
   });
 });
 
+test("a selected text button stays readable under the mouse", async () => {
+  await render(
+    <Button variant="text" aria-pressed>
+      Saved
+    </Button>,
+  );
+  await button("Saved").hover();
+  expect(styleOf("Saved").backgroundColor).toBe("rgba(0, 0, 0, 0)");
+});
+
 test("a long title beside it does not squeeze a button below its words", async () => {
   await render(
     <div style={{ display: "flex", width: 288 }}>

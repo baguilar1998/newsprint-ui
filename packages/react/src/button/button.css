@@ -153,6 +153,10 @@
     text-decoration-thickness: var(--np-line-current-width);
   }
 
+  .np-button.np-button-text[aria-pressed="true"]:is(:hover, :active) {
+    background-color: transparent;
+  }
+
   .np-button.np-button-text:is(:disabled, [aria-disabled="true"]) {
     text-decoration-line: none;
   }
