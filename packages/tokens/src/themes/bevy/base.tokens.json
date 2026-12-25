@@ -1,0 +1,183 @@
+{
+  "font": {
+    "$type": "fontFamily",
+    "headline": {
+      "$value": ["Libre Franklin", "Franklin Gothic", "system-ui", "sans-serif"]
+    },
+    "reading": {
+      "$value": ["Libre Franklin", "Franklin Gothic", "system-ui", "sans-serif"]
+    },
+    "control": {
+      "$value": ["Libre Franklin", "Franklin Gothic", "system-ui", "sans-serif"]
+    }
+  },
+  "text": {
+    "$type": "dimension",
+    "small": {
+      "$value": {
+        "value": 0.875,
+        "unit": "rem"
+      }
+    },
+    "base": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "reading": {
+      "$value": {
+        "value": 1.0625,
+        "unit": "rem"
+      }
+    },
+    "large": {
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      }
+    },
+    "heading": {
+      "$value": {
+        "value": 1.75,
+        "unit": "rem"
+      }
+    },
+    "lead": {
+      "min": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.25,
+          "unit": "rem"
+        }
+      },
+      "max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3.5,
+          "unit": "rem"
+        }
+      },
+      "viewport-share": {
+        "$type": "number",
+        "$value": 4.2
+      }
+    },
+    "display": {
+      "min": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.25,
+          "unit": "rem"
+        }
+      },
+      "max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3.5,
+          "unit": "rem"
+        }
+      },
+      "viewport-share": {
+        "$type": "number",
+        "$value": 4.2
+      }
+    },
+    "title": {
+      "min": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.375,
+          "unit": "rem"
+        }
+      },
+      "max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4.5,
+          "unit": "rem"
+        }
+      },
+      "viewport-share": {
+        "$type": "number",
+        "$value": 5.4
+      }
+    }
+  },
+  "line-height": {
+    "$type": "number",
+    "large": {
+      "$value": 1.4
+    },
+    "heading": {
+      "$value": 1.1
+    },
+    "lead": {
+      "$value": 1.02
+    },
+    "display": {
+      "$value": 1.02
+    },
+    "title": {
+      "$value": 1.02
+    }
+  },
+  "weight": {
+    "$type": "fontWeight",
+    "display": {
+      "$value": 700
+    },
+    "site-name": {
+      "$value": 800
+    }
+  },
+  "letter-spacing": {
+    "$type": "number",
+    "display": {
+      "$value": -0.03
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "margin": {
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      }
+    },
+    "max-width": {
+      "$value": {
+        "value": 76.25,
+        "unit": "rem"
+      }
+    },
+    "phone": {
+      "$value": {
+        "value": 47.5,
+        "unit": "rem"
+      }
+    }
+  },
+  "focus": {
+    "$type": "dimension",
+    "gap": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    }
+  },
+  "button": {
+    "font-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.9375,
+        "unit": "rem"
+      }
+    },
+    "hover-line": {
+      "$type": "string",
+      "$value": "none"
+    }
+  }
+}

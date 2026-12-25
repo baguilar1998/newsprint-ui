@@ -1,0 +1,26 @@
+{
+  "text": {
+    "$type": "dimension",
+    "reading": {
+      "$value": {
+        "value": 1.0625,
+        "unit": "rem"
+      }
+    },
+    "large": {
+      "$value": {
+        "value": 1.125,
+        "unit": "rem"
+      }
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "margin": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    }
+  }
+}

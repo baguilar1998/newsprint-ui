@@ -1,0 +1,81 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "bevy",
+  "version": "2025.10",
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/base"
+    },
+    {
+      "$ref": "#/sets/categories"
+    },
+    {
+      "$ref": "#/modifiers/scheme"
+    },
+    {
+      "$ref": "#/modifiers/screen"
+    }
+  ],
+  "sets": {
+    "base": {
+      "sources": [
+        {
+          "$ref": "themes/default/base.tokens.json"
+        },
+        {
+          "$ref": "themes/bevy/base.tokens.json"
+        },
+        {
+          "$ref": "themes/default/block.tokens.json"
+        },
+        {
+          "$ref": "themes/bevy/block.tokens.json"
+        }
+      ]
+    },
+    "categories": {
+      "sources": [
+        {
+          "$ref": "themes/bevy/categories.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "scheme": {
+      "default": "light",
+      "contexts": {
+        "light": [
+          {
+            "$ref": "themes/default/light.tokens.json"
+          },
+          {
+            "$ref": "themes/bevy/light.tokens.json"
+          }
+        ],
+        "dark": [
+          {
+            "$ref": "themes/default/dark.tokens.json"
+          },
+          {
+            "$ref": "themes/bevy/dark.tokens.json"
+          }
+        ]
+      }
+    },
+    "screen": {
+      "default": "desktop",
+      "contexts": {
+        "desktop": [],
+        "phone": [
+          {
+            "$ref": "themes/default/phone.tokens.json"
+          },
+          {
+            "$ref": "themes/bevy/phone.tokens.json"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "text": {
+    "$type": "dimension",
+    "reading": {
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      }
+    },
+    "large": {
+      "$value": {
+        "value": 1.375,
+        "unit": "rem"
+      }
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "margin": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "gutter": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    }
+  }
+}

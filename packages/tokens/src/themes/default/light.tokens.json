@@ -1,0 +1,54 @@
+{
+  "color": {
+    "$type": "color",
+    "page": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      }
+    },
+    "ink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0902, 0.0902, 0.0902],
+        "hex": "#171717"
+      }
+    },
+    "soft": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.35686, 0.35686, 0.3451],
+        "hex": "#5b5b58"
+      }
+    },
+    "wall": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.92549, 0.92157, 0.90588],
+        "hex": "#ecebe7"
+      }
+    },
+    "line": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.81176, 0.80392, 0.78039],
+        "hex": "#cfcdc7"
+      }
+    },
+    "focus": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.10588, 0.3098, 0.84706],
+        "hex": "#1b4fd8"
+      }
+    },
+    "field": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.46275, 0.46275, 0.44706],
+        "hex": "#767672"
+      }
+    }
+  }
+}

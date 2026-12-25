@@ -1,0 +1,56 @@
+import type { ComponentProps, MouseEvent } from "react";
+import { type ButtonVariant, buttonClass } from "./button-class.ts";
+
+export interface ButtonProps extends ComponentProps<"button"> {
+  /** `main` is the one most important action in a group. */
+  variant?: ButtonVariant;
+  /** Set it to true while an action runs. The button keeps its focus and ignores clicks. */
+  loading?: boolean;
+  /** The words shown and read out while loading. */
+  loadingText?: string;
+}
+
+function ignoreClick(event: MouseEvent<HTMLButtonElement>) {
+  event.preventDefault();
+  event.stopPropagation();
+}
+
+export function Button({
+  variant,
+  loading,
+  loadingText = "Loading…",
+  type = "button",
+  className,
+  onClick,
+  children,
+  ...props
+}: ButtonProps) {
+  const button = (words: ButtonProps["children"]) => (
+    <button
+      {...props}
+      type={type}
+      className={buttonClass({ variant, className })}
+      aria-disabled={loading || props["aria-disabled"]}
+      data-loading={loading ? "" : undefined}
+      onClick={loading ? ignoreClick : onClick}
+    >
+      {words}
+    </button>
+  );
+
+  if (loading === undefined) return button(children);
+
+  return (
+    <>
+      {button(
+        <span className="np-button-words">
+          <span className="np-button-label">{children}</span>
+          <span className="np-button-loading">{loadingText}</span>
+        </span>,
+      )}
+      <span className="np-visually-hidden" role="status">
+        {loading ? loadingText : ""}
+      </span>
+    </>
+  );
+}

@@ -1,0 +1,334 @@
+{
+  "font": {
+    "$type": "fontFamily",
+    "headline": {
+      "$value": ["Besley", "Rockwell", "Georgia", "serif"]
+    },
+    "reading": {
+      "$value": ["Source Serif 4", "Georgia", "serif"]
+    },
+    "control": {
+      "$value": ["Archivo", "system-ui", "sans-serif"]
+    }
+  },
+  "text": {
+    "$type": "dimension",
+    "small": {
+      "$value": {
+        "value": 0.9375,
+        "unit": "rem"
+      }
+    },
+    "base": {
+      "$value": {
+        "value": 1.0625,
+        "unit": "rem"
+      }
+    },
+    "reading": {
+      "$value": {
+        "value": 1.3125,
+        "unit": "rem"
+      }
+    },
+    "large": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    },
+    "heading": {
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      }
+    },
+    "lead": {
+      "min": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.5,
+          "unit": "rem"
+        }
+      },
+      "max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4.25,
+          "unit": "rem"
+        }
+      },
+      "viewport-share": {
+        "$type": "number",
+        "$value": 4.4
+      }
+    },
+    "display": {
+      "min": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.625,
+          "unit": "rem"
+        }
+      },
+      "max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 5.75,
+          "unit": "rem"
+        }
+      },
+      "viewport-share": {
+        "$type": "number",
+        "$value": 6
+      }
+    },
+    "title": {
+      "min": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.75,
+          "unit": "rem"
+        }
+      },
+      "max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 6.875,
+          "unit": "rem"
+        }
+      },
+      "viewport-share": {
+        "$type": "number",
+        "$value": 7.6
+      }
+    }
+  },
+  "line-height": {
+    "$type": "number",
+    "small": {
+      "$value": 1.45
+    },
+    "base": {
+      "$value": 1.45
+    },
+    "reading": {
+      "$value": 1.4
+    },
+    "article": {
+      "$value": 1.55
+    },
+    "large": {
+      "$value": 1.4
+    },
+    "heading": {
+      "$value": 1.08
+    },
+    "lead": {
+      "$value": 1
+    },
+    "display": {
+      "$value": 1
+    },
+    "title": {
+      "$value": 1
+    }
+  },
+  "weight": {
+    "$type": "fontWeight",
+    "text": {
+      "$value": 400
+    },
+    "control": {
+      "$value": 600
+    },
+    "heading": {
+      "$value": 700
+    },
+    "display": {
+      "$value": 800
+    },
+    "site-name": {
+      "$value": 900
+    }
+  },
+  "letter-spacing": {
+    "$type": "number",
+    "heading": {
+      "$value": -0.02
+    },
+    "display": {
+      "$value": -0.04
+    }
+  },
+  "space": {
+    "1": {
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    },
+    "2": {
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      }
+    },
+    "3": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      }
+    },
+    "4": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "6": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    },
+    "8": {
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      }
+    },
+    "12": {
+      "$value": {
+        "value": 3,
+        "unit": "rem"
+      }
+    },
+    "16": {
+      "$value": {
+        "value": 4,
+        "unit": "rem"
+      }
+    },
+    "24": {
+      "$value": {
+        "value": 6,
+        "unit": "rem"
+      }
+    },
+    "$type": "dimension"
+  },
+  "layout": {
+    "$type": "dimension",
+    "margin": {
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      }
+    },
+    "gutter": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    },
+    "max-width": {
+      "$value": {
+        "value": 100,
+        "unit": "rem"
+      }
+    },
+    "article-width": {
+      "$value": {
+        "value": 40,
+        "unit": "rem"
+      }
+    },
+    "phone": {
+      "$value": {
+        "value": 53.75,
+        "unit": "rem"
+      }
+    },
+    "tablet": {
+      "$value": {
+        "value": 71.875,
+        "unit": "rem"
+      }
+    },
+    "picture-row-height": {
+      "$value": {
+        "value": 15.625,
+        "unit": "rem"
+      },
+      "$description": "Pictures in a row, on a phone"
+    }
+  },
+  "control": {
+    "$type": "dimension",
+    "size": {
+      "$value": {
+        "value": 2.75,
+        "unit": "rem"
+      }
+    },
+    "headline-link-size": {
+      "$value": {
+        "value": 2.875,
+        "unit": "rem"
+      }
+    }
+  },
+  "corner": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0,
+      "unit": "px"
+    }
+  },
+  "line": {
+    "$type": "dimension",
+    "width": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    },
+    "current-width": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      }
+    },
+    "headline-hover-width": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    }
+  },
+  "focus": {
+    "$type": "dimension",
+    "width": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      }
+    },
+    "gap": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      }
+    }
+  },
+  "grid": {
+    "$type": "number",
+    "columns": {
+      "$value": 12
+    },
+    "text-column": {
+      "$value": 5
+    }
+  }
+}

@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+.next
+.astro
+.react-router
+storybook-static
+*.tgz
+*.log
+.DS_Store
+__traces__
+.vitest-attachments

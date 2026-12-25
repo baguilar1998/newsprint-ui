@@ -1,0 +1,14 @@
+@layer newsprint.blocks {
+  [data-np-block] {
+    color-scheme: light;
+    --np-color-ink: var(--np-color-on-block);
+    --np-color-soft: var(--np-color-on-block);
+    --np-color-page: var(--np-color-block-button);
+    --np-color-wall: var(--np-color-block-button);
+    --np-color-line: var(--np-color-block-line);
+    --np-color-focus: var(--np-color-block-focus);
+    --np-button-quiet-line: transparent;
+    background-color: var(--np-color-block);
+    color: var(--np-color-on-block);
+  }
+}

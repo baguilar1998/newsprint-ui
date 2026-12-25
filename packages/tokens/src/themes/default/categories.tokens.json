@@ -1,0 +1,75 @@
+{
+  "category": {
+    "$type": "color",
+    "blue": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.66275, 0.78431, 0.96863],
+        "hex": "#a9c8f7"
+      }
+    },
+    "pink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.96471, 0.70196, 0.76863],
+        "hex": "#f6b3c4"
+      }
+    },
+    "orange": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.95294, 0.63922, 0.42745],
+        "hex": "#f3a36d"
+      }
+    },
+    "stone": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.80392, 0.80392, 0.77647],
+        "hex": "#cdcdc6"
+      }
+    },
+    "green": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.63922, 0.84314, 0.69412],
+        "hex": "#a3d7b1"
+      }
+    },
+    "yellow": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.96471, 0.83529, 0.36078],
+        "hex": "#f6d55c"
+      }
+    },
+    "lime": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.82353, 0.86667, 0.4],
+        "hex": "#d2dd66"
+      }
+    },
+    "sand": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.79608, 0.73725, 0.65098],
+        "hex": "#cbbca6"
+      }
+    },
+    "amber": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.93725, 0.69804, 0.36078],
+        "hex": "#efb25c"
+      }
+    },
+    "teal": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.63529, 0.82745, 0.78824],
+        "hex": "#a2d3c9"
+      }
+    }
+  }
+}
