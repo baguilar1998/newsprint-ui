@@ -1,9 +1,15 @@
 <Title summary="Styled React components for art, journalism and blogging sites.">Newsprint UI</Title>
 
+<Poster art="palette" caption="The ten category colours and one ink." />
+
+<Section title="What it needs">
+
 It needs React 19, and works in Next.js, React Router, Vite and Astro. It is not on npm yet, and Button is its only component so
 far.
 
-## Add the styles
+</Section>
+
+<Section title="Add the styles">
 
 Import them once, at the top of your app.
 
@@ -11,7 +17,9 @@ Import them once, at the top of your app.
 import "newsprint-ui/styles.css";
 ```
 
-## Add the fonts
+</Section>
+
+<Section title="Add the fonts">
 
 The library names its fonts but does not include them. Without them, it uses Georgia and the device's own sans-serif.
 
@@ -22,7 +30,9 @@ import "@fontsource/archivo/400.css";
 import "@fontsource/archivo/600.css";
 ```
 
-## Use a component
+</Section>
+
+<Section title="Use a component">
 
 ```tsx
 import { Button } from "newsprint-ui";
@@ -30,7 +40,9 @@ import { Button } from "newsprint-ui";
 <Button variant="main">Subscribe</Button>
 ```
 
-## Light and dark
+</Section>
+
+<Section title="Light and dark">
 
 Colours follow the reader's device. To choose yourself, set `data-np-scheme` to `light` or `dark`, on the page or on one part of
 it.
@@ -39,7 +51,9 @@ it.
 <html data-np-scheme="light">
 ```
 
-## Category colours
+</Section>
+
+<Section title="Category colours">
 
 Import `newsprint-ui/categories.css`, then name a colour: `blue`, `pink`, `orange`, `stone`, `green`, `yellow`, `lime`, `sand`,
 `amber` or `teal`.
@@ -56,7 +70,9 @@ Or name your own. Check that dark text is readable on it.
 }
 ```
 
-## Make a theme
+</Section>
+
+<Section title="Make a theme">
 
 A theme is a short CSS file. Set only what you want to change, and use `data-np-theme` on the page or on one part of it.
 
@@ -70,3 +86,5 @@ A theme is a short CSS file. Set only what you want to change, and use `data-np-
 
 Each page colour has a light and a dark value: `page`, `ink`, `soft`, `wall`, `line`, `focus` and `field`. The Bevy theme is a
 full example: import `newsprint-ui/themes/bevy.css` and set `data-np-theme="bevy"`.
+
+</Section>

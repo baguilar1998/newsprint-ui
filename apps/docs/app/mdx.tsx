@@ -1,25 +1,39 @@
-import type { ComponentProps, CSSProperties, ReactNode } from "react";
-import { usePageColour } from "./page-colour.ts";
+import type { ComponentProps, ReactNode } from "react";
+import { Canvas } from "./art.tsx";
 
 export function Title({ summary, children }: { summary: string; children: string }) {
-  const longestWord = Math.max(...children.split(" ").map((word) => word.length));
   return (
-    <header
-      className="title bleed"
-      data-np-block={usePageColour()}
-      style={{ "--letters": longestWord } as CSSProperties}
-    >
+    <header className="title">
       <h1>{children}</h1>
       <p>{summary}</p>
     </header>
   );
 }
 
-export function PullQuote({ children }: { children: ReactNode }) {
+export function Poster({ art, caption, children }: { art: string; caption: string; children?: ReactNode }) {
   return (
-    <p className="pull-quote bleed" data-np-block={usePageColour()}>
+    <figure className="poster">
+      <Canvas art={art}>{children}</Canvas>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+export function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="section">
+      <h2>{title}</h2>
+      <div>{children}</div>
+    </section>
+  );
+}
+
+export function More({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details>
+      <summary>{title}</summary>
       {children}
-    </p>
+    </details>
   );
 }
 
@@ -29,4 +43,4 @@ export function CodeBlock(props: ComponentProps<"pre">) {
   return <pre tabIndex={0} {...props} />;
 }
 
-export const mdxComponents = { Title, PullQuote, pre: CodeBlock };
+export const mdxComponents = { Title, Poster, Section, More, pre: CodeBlock };

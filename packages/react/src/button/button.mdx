@@ -1,81 +1,82 @@
 <Title summary="Starts an action, such as saving a story or subscribing.">Button</Title>
 
-<ButtonExhibit />
+<Poster art="poster" caption="A working Button, shown much larger than life. Please touch.">
+  <LargeButton />
+</Poster>
 
 ## Options
 
-### Main and quiet
+<Gallery>
 
-A plain `Button` is quiet. Use `variant="main"` for the one action that matters most in a group.
+<Work name="group" title="Main and quiet" option={'variant="main"'}>
 
-<Example name="group" />
+A plain button is quiet. Use main for the one action that matters most in a group.
 
-### Hover line
+</Work>
 
-Hovering underlines the words. With `hover="line"`, a line draws across the bottom instead.
+<Work name="hover-line" title="Hover line" option={'hover="line"'}>
 
-<Example name="hover-line" />
+Hovering underlines the words. With this option, a line draws across the bottom instead.
 
-### Selected
+</Work>
 
-For something people switch on and off, such as Saved, set `aria-pressed`. A selected button is filled with ink.
+<Work name="selected" title="Selected" option="aria-pressed">
 
-<Example name="selected" />
+For something people switch on and off. A selected button is filled with ink.
 
-### Loading
+</Work>
 
-Set `loading` to true while an action runs, and false when it is done. The words change to `loadingText`. The button keeps its
-size and its focus, and ignores more clicks.
+<Work name="loading" title="Loading" option="loading, loadingText">
 
-Pass `loading={false}` from the start, instead of adding the option later. The button then has room for both texts, and
-screen readers are ready to hear the change.
+The words change, and nothing moves. The button keeps its size and focus, and ignores more clicks. Pass `loading={false}` from
+the start, so that there is room for both texts and screen readers hear the change.
 
-<Example name="loading" />
+</Work>
 
-### Disabled
+<Work name="disabled" title="Disabled" option="disabled">
 
-For an action that is not possible now. It cannot be reached with the keyboard, so use it rarely.
+For an action that is not possible now. The keyboard skips it, so use it rarely.
 
-<Example name="disabled" />
+</Work>
 
-### A link that looks like a button
+<Work name="link" title="A link that looks like a button" option="buttonClass()">
 
-Something that goes to another page is a link, not a button. `buttonClass()` gives any link the same look, including the
-`Link` of Next.js and React Router. It takes `variant`, `hover` and `className`.
+Something that goes to another page is a link. This gives any link the same look, including the `Link` of Next.js and React
+Router. If your own CSS sets a colour on every link, leave these out of it with `a:not(.np-button)`, or the words can disappear.
 
-If your own CSS sets a colour on every link, it also changes these, and the words can disappear. Leave them out of that rule:
-`a:not(.np-button)`.
+</Work>
 
-<Example name="link" />
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
 
-### On a block of colour
+Inside a block, buttons change to colours that work on it.
 
-Inside an element with `data-np-block`, buttons change to colours that work on the block.
+</Work>
 
-<Example name="on-a-block" />
+</Gallery>
 
 ## Themes
 
-<ButtonSeries />
+<Themes />
 
-<PullQuote>One main button in a group. The rest stay quiet.</PullQuote>
-
-## When to use it
+<Section title="When to use it">
 
 - Use it when something happens on this page: save, send, open, play.
 - Use one main button in a group. If two actions matter equally, make both quiet.
 - For going to another page, use a link.
 - For more than about four choices, use a list.
-- Avoid disabled buttons where you can. Keyboard users skip them, and nobody learns why they are off. Leave the button on, and
-  say what is missing after the click.
+- Avoid disabled buttons where you can. Leave the button on, and say what is missing after the click.
 
-## Writing
+</Section>
+
+<Section title="Writing">
 
 - Start with a verb and name the thing: "Save this story", not "OK".
 - Use sentence case, and keep it to about four words.
 - While loading, say what is happening: "Saving…", not "Please wait".
 
-## Accessibility
+</Section>
+
+<Section title="Accessibility">
 
 - It is the browser's own button. Enter and Space both work.
 - It is at least 44px high and wide, and grows when the reader makes text larger.
@@ -85,18 +86,24 @@ Inside an element with `data-np-block`, buttons change to colours that work on t
 - `type` is `button`, so a button in a form does not send it by accident. Set `type="submit"` on the one that should.
 - Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
 
-## Props
+</Section>
+
+<Section title="Props">
 
 All attributes of a normal `<button>` also work, including `ref`, `className`, `style` and `onClick`.
 
 <Props />
 
-## Your own CSS
+</Section>
+
+<Section title="Your own CSS">
 
 The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
 versions: `np-button`, `np-button-main` and `np-button-hover-line`.
 
-A theme can also set these variables. Without them, a button uses the theme's page colours.
+A theme can also set variables for buttons only. Without them, a button uses the theme's page colours.
+
+<More title="All button variables">
 
 | Variable | Changes |
 |---|---|
@@ -110,7 +117,13 @@ A theme can also set these variables. Without them, a button uses the theme's pa
 | `--np-light-button-main-pressed`, `--np-dark-button-main-pressed` | Its fill while pressed |
 | `--np-light-button-disabled`, `--np-dark-button-disabled` | Fill of a disabled button |
 
-## Source
+</More>
+
+</Section>
+
+<Section title="Source">
 
 The component is in `packages/react/src/button`. To see every state in Storybook, run `pnpm storybook` and open Button, Every
 State.
+
+</Section>

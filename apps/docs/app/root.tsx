@@ -9,14 +9,14 @@ import "newsprint-ui/styles.css";
 import "newsprint-ui/categories.css";
 import "newsprint-ui/themes/bevy.css";
 import "./docs.css";
-import type { ReactNode } from "react";
+import { Button } from "newsprint-ui";
+import { type ReactNode, useState } from "react";
 import { Link, Links, Meta, NavLink, Outlet, Scripts, ScrollRestoration } from "react-router";
-import { usePageColour } from "./page-colour.ts";
 
 export function Layout({ children }: { children: ReactNode }) {
-  const colour = usePageColour();
+  const [scheme, setScheme] = useState<"light" | "dark">();
   return (
-    <html lang="en">
+    <html lang="en" data-np-scheme={scheme}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -27,7 +27,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <a className="skip" href="#content">
           Skip to content
         </a>
-        <header className="top" data-np-block={colour}>
+        <header className="top">
           <Link className="name" to="/">
             Newsprint UI
           </Link>
@@ -37,6 +37,14 @@ export function Layout({ children }: { children: ReactNode }) {
             </NavLink>
             <NavLink to="/components/button">Button</NavLink>
           </nav>
+          <div className="scheme">
+            <Button aria-pressed={scheme === "light"} onClick={() => setScheme("light")}>
+              Light
+            </Button>
+            <Button aria-pressed={scheme === "dark"} onClick={() => setScheme("dark")}>
+              Dark
+            </Button>
+          </div>
         </header>
         <main id="content" tabIndex={-1}>
           {children}
