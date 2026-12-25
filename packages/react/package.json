@@ -32,14 +32,17 @@
   "scripts": {
     "build": "tsdown && node scripts/build-css.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "check-package": "publint . && attw --pack . --profile esm-only"
+    "test": "vitest run --project '!pictures'",
+    "check-package": "publint . && attw --pack . --profile esm-only",
+    "test:pictures": "vitest run --project pictures"
   },
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@fontsource/archivo": "5.3.1",
+    "@fontsource/libre-franklin": "5.3.1",
     "@newsprint-ui/tokens": "workspace:*",
     "@storybook/react-vite": "11.1.0",
     "@types/react": "19.3.4",

@@ -4,3 +4,5 @@ packages:
 savePrefix: ""
 allowBuilds:
   esbuild: false
+minimumReleaseAgeExclude:
+  - isbot@5.2.7

@@ -1,0 +1,103 @@
+# Button
+
+<Summary>Starts an action, such as saving a story or subscribing.</Summary>
+
+<Example name="group" />
+
+## Options
+
+A plain `Button` is quiet. Use `variant="main"` for the one action that matters most in a group.
+
+### Hover line
+
+Hovering underlines the words. With `hover="line"`, a line draws across the bottom instead.
+
+<Example name="hover-line" />
+
+### Selected
+
+For something people switch on and off, such as Saved, set `aria-pressed`. A selected button is filled with ink.
+
+<Example name="selected" />
+
+### Loading
+
+Set `loading` to true while an action runs, and false when it is done. The words change to `loadingText`. The button keeps its
+size and its focus, and ignores more clicks.
+
+Pass `loading={false}` from the start, instead of adding the option later. The button then has room for both texts, and
+screen readers are ready to hear the change.
+
+<Example name="loading" />
+
+### Disabled
+
+<Example name="disabled" />
+
+### A link that looks like a button
+
+Something that goes to another page is a link, not a button. `buttonClass()` gives any link the same look, including the
+`Link` of Next.js and React Router. It takes `variant`, `hover` and `className`.
+
+<Example name="link" />
+
+### On a block of colour
+
+Inside an element with `data-np-block`, buttons change to colours that work on the block.
+
+<Example name="on-a-block" />
+
+## When to use it
+
+- Use it when something happens on this page: save, send, open, play.
+- Use one main button in a group. If two actions matter equally, make both quiet.
+- For going to another page, use a link.
+- For more than about four choices, use a list.
+- Avoid disabled buttons where you can. Keyboard users skip them, and nobody learns why they are off. Leave the button on, and
+  say what is missing after the click.
+
+## Writing
+
+- Start with a verb and name the thing: "Save this story", not "OK".
+- Use sentence case, and keep it to about four words.
+- While loading, say what is happening: "Saving…", not "Please wait".
+
+## Accessibility
+
+- It is the browser's own button. Enter and Space both work.
+- It is at least 44px high and wide, and grows when the reader makes text larger.
+- Focus shows a 3px outline.
+- In Safari on a Mac, Tab skips buttons unless the reader holds Option or has turned on Tab for all items. This is the same on
+  every site.
+- `type` is `button`, so a button in a form does not send it by accident. Set `type="submit"` on the one that should.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+## Props
+
+All attributes of a normal `<button>` also work, including `ref`, `className`, `style` and `onClick`.
+
+<Props />
+
+## Your own CSS
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-button`, `np-button-main` and `np-button-hover-line`.
+
+A theme can also set these variables. Without them, a button uses the theme's page colours.
+
+| Variable | Changes |
+|---|---|
+| `--np-button-font-size` | Text size |
+| `--np-button-hover-decoration` | `none` removes the underline on hover |
+| `--np-light-button-quiet`, `--np-dark-button-quiet` | Fill of a quiet button |
+| `--np-light-button-quiet-line`, `--np-dark-button-quiet-line` | Border of a quiet button |
+| `--np-light-button-quiet-line-hover`, `--np-dark-button-quiet-line-hover` | Its border on hover |
+| `--np-light-button-quiet-pressed`, `--np-dark-button-quiet-pressed` | Its fill while pressed |
+| `--np-light-button-main-hover`, `--np-dark-button-main-hover` | Fill of a main button on hover |
+| `--np-light-button-main-pressed`, `--np-dark-button-main-pressed` | Its fill while pressed |
+| `--np-light-button-disabled`, `--np-dark-button-disabled` | Fill of a disabled button |
+
+## Source
+
+The component is in `packages/react/src/button`. To see every state in Storybook, run `pnpm storybook` and open Button, Every
+State.

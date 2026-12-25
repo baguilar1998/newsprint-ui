@@ -2,4 +2,4 @@ allowBuilds:
   esbuild: false
   sharp: false
 minimumReleaseAgeExclude:
-  - isbot@5.2.8
+  - isbot@5.2.7 || 5.2.8

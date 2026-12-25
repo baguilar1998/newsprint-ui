@@ -3,7 +3,7 @@ import { defineConfig } from "vitest/config";
 
 type BrowserName = "chromium" | "firefox" | "webkit";
 
-const special = "src/**/*.{touch,high-contrast}.test.tsx";
+const special = "src/**/*.{touch,high-contrast,pictures}.test.tsx";
 
 const project = (
   name: string,
@@ -37,6 +37,7 @@ export default defineConfig({
         reducedMotion: "reduce",
       }),
       project("high-contrast", "src/**/*.high-contrast.test.tsx", ["chromium"], { forcedColors: "active" }),
+      project("pictures", "src/**/*.pictures.test.tsx", ["chromium"], { reducedMotion: "reduce" }),
     ],
   },
 });

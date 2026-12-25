@@ -1,6 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
-import { Button, type ButtonProps, buttonClass } from "./index.ts";
+import type { CSSProperties } from "react";
+import DisabledExample from "./examples/disabled.tsx";
+import GroupExample from "./examples/group.tsx";
+import HoverLineExample from "./examples/hover-line.tsx";
+import LinkExample from "./examples/link.tsx";
+import LoadingExample from "./examples/loading.tsx";
+import OnABlockExample from "./examples/on-a-block.tsx";
+import SelectedExample from "./examples/selected.tsx";
+import { Button, type ButtonProps } from "./index.ts";
+
+const row: CSSProperties = { display: "flex", flexWrap: "wrap", gap: "var(--np-space-2)" };
 
 const meta = {
   title: "Components/Button",
@@ -10,107 +19,124 @@ const meta = {
     variant: { control: "inline-radio", options: ["quiet", "main"] },
     hover: { control: "inline-radio", options: ["underline", "line"] },
   },
+  decorators: [
+    (Story) => (
+      <div style={row}>
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Button>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const row = { display: "flex", flexWrap: "wrap", gap: "var(--np-space-2)" } as const;
-
 export const Quiet: Story = {};
-
 export const Main: Story = { args: { variant: "main", children: "Subscribe" } };
-
-export const Group: Story = {
-  render: () => (
-    <div style={row}>
-      <Button variant="main">Subscribe</Button>
-      <Button>Give a subscription</Button>
-    </div>
-  ),
-};
-
-export const HoverLine: Story = {
-  args: { hover: "line" },
-  render: (args) => (
-    <div style={row}>
-      <Button {...args} variant="main">
-        Subscribe
-      </Button>
-      <Button {...args}>Give a subscription</Button>
-    </div>
-  ),
-};
-
-function SaveToggle(props: ButtonProps) {
-  const [saved, setSaved] = useState(false);
-  return (
-    <Button {...props} aria-pressed={saved} onClick={() => setSaved(!saved)}>
-      Save
-    </Button>
-  );
-}
-
-export const Selected: Story = { render: () => <SaveToggle /> };
-
-export const Disabled: Story = {
-  render: () => (
-    <div style={row}>
-      <Button variant="main" disabled>
-        Subscribe
-      </Button>
-      <Button disabled>Give a subscription</Button>
-    </div>
-  ),
-};
-
-function Subscribe({ variant }: ButtonProps) {
-  const [loading, setLoading] = useState(false);
-  const start = () => {
-    setLoading(true);
-    setTimeout(() => setLoading(false), 3000);
-  };
-  return (
-    <Button variant={variant} loading={loading} loadingText="Subscribing…" onClick={start}>
-      Subscribe
-    </Button>
-  );
-}
-
-export const Loading: Story = {
-  render: () => (
-    <div style={row}>
-      <Subscribe variant="main" />
-      <Subscribe />
-    </div>
-  ),
-};
-
-export const LinkThatLooksLikeAButton: Story = {
-  render: () => (
-    <a className={buttonClass({ variant: "main" })} href="#visit">
-      Plan your visit
-    </a>
-  ),
-};
+export const Group: Story = { render: () => <GroupExample /> };
+export const HoverLine: Story = { render: () => <HoverLineExample /> };
+export const Selected: Story = { render: () => <SelectedExample /> };
+export const Loading: Story = { render: () => <LoadingExample /> };
+export const Disabled: Story = { render: () => <DisabledExample /> };
+export const LinkThatLooksLikeAButton: Story = { render: () => <LinkExample /> };
+export const OnABlock: Story = { render: () => <OnABlockExample /> };
 
 export const LongWords: Story = {
-  render: () => (
-    <div style={{ width: 280 }}>
-      <Button>Read the whole interview with the printmakers of the Sumida river</Button>
-    </div>
-  ),
+  args: { children: "Read the whole interview with the printmakers of the Sumida river" },
+  decorators: [
+    (Story) => (
+      <div style={{ width: 280 }}>
+        <Story />
+      </div>
+    ),
+  ],
 };
 
-export const OnABlock: Story = {
+const states: { name: string; props: ButtonProps }[] = [
+  { name: "At rest", props: {} },
+  { name: "Hover", props: { className: "is-hover" } },
+  { name: "Hover line", props: { className: "is-hover", hover: "line" } },
+  { name: "Focus", props: { className: "is-focus" } },
+  { name: "Pressed", props: { className: "is-pressed" } },
+  { name: "Selected", props: { "aria-pressed": true } },
+  { name: "Disabled", props: { disabled: true } },
+  { name: "Loading", props: { loading: true, loadingText: "Saving…" } },
+];
+
+const cell: CSSProperties = { padding: "var(--np-space-3) var(--np-space-3) var(--np-space-3) 0", textAlign: "left" };
+
+function States({ block }: { block?: string }) {
+  return (
+    <div data-np-block={block} style={{ padding: "var(--np-space-6) var(--np-layout-margin)" }}>
+      <table
+        style={{ borderCollapse: "collapse", fontFamily: "var(--np-font-control)", fontSize: "var(--np-text-base)" }}
+      >
+        <thead>
+          <tr>
+            <th style={cell}>{block ? "On a block" : "On the page"}</th>
+            <th style={cell}>Main</th>
+            <th style={cell}>Quiet</th>
+          </tr>
+        </thead>
+        <tbody>
+          {states.map(({ name, props }) => (
+            <tr key={name} style={{ borderTop: "1px solid var(--np-color-line)" }}>
+              <th scope="row" style={{ ...cell, width: "7rem", fontWeight: 400 }}>
+                {name}
+              </th>
+              <td style={cell}>
+                <Button {...props} variant="main">
+                  Save
+                </Button>
+              </td>
+              <td style={cell}>
+                <Button {...props}>Save</Button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+const looks = [
+  { theme: "default", scheme: "light", block: "blue" },
+  { theme: "default", scheme: "dark", block: "blue" },
+  { theme: "bevy", scheme: "light", block: "gin" },
+  { theme: "bevy", scheme: "dark", block: "gin" },
+];
+
+export const EveryState: Story = {
+  parameters: {
+    layout: "fullscreen",
+    pseudo: { hover: ".is-hover", focusVisible: ".is-focus", active: ".is-pressed" },
+  },
+  decorators: [],
   render: () => (
-    <div style={{ display: "grid", gap: "var(--np-space-4)" }}>
-      {["blue", "pink", "orange", "yellow"].map((category) => (
-        <div key={category} data-np-block={category} style={{ ...row, padding: "var(--np-space-8)" }}>
-          <Button variant="main">Subscribe</Button>
-          <Button>Give a subscription</Button>
-          <Button disabled>Sold out</Button>
-        </div>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, max(24rem, 40%)), 1fr))",
+        width: "100%",
+      }}
+    >
+      {looks.map(({ theme, scheme, block }) => (
+        <section key={theme + scheme} data-np-theme={theme} data-np-scheme={scheme}>
+          <h2
+            style={{
+              margin: 0,
+              padding: "var(--np-space-8) var(--np-layout-margin) 0",
+              fontFamily: "var(--np-font-headline)",
+              fontSize: "var(--np-text-heading)",
+              letterSpacing: "var(--np-letter-spacing-heading)",
+            }}
+          >
+            {theme === "default" ? "Newsprint" : "Bevy"}, {scheme}
+          </h2>
+          <States />
+          <States block={block} />
+        </section>
       ))}
     </div>
   ),

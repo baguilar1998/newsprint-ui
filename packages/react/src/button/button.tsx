@@ -2,9 +2,9 @@ import type { ComponentProps, MouseEvent } from "react";
 import { type ButtonHover, type ButtonVariant, buttonClass } from "./button-class.ts";
 
 export interface ButtonProps extends ComponentProps<"button"> {
-  /** `main` is the one most important action in a group. */
+  /** Use main for the most important action in a group. Without it, the button is quiet. */
   variant?: ButtonVariant;
-  /** `line` draws a line along the bottom instead of underlining the words. */
+  /** Use line to draw a line along the bottom instead of underlining the words. */
   hover?: ButtonHover;
   /** Set it to true while an action runs. The button keeps its focus and ignores clicks. */
   loading?: boolean;

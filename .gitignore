@@ -9,6 +9,7 @@ storybook-static
 *.log
 .DS_Store
 __traces__
-.vitest-attachments
+.vitest
 examples/*/pnpm-lock.yaml
 examples/next/next-env.d.ts
+*-darwin.png

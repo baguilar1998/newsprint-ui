@@ -3,7 +3,10 @@
   "compilerOptions": {
     "jsx": "react-jsx",
     "lib": ["es2023", "dom", "dom.iterable"],
-    "types": ["node", "vitest/browser", "vite/client"]
+    "types": ["node", "vitest/browser", "vite/client"],
+    "paths": {
+      "newsprint-ui": ["./src/index.ts"]
+    }
   },
   "include": ["src", "scripts", "test", "*.ts"]
 }
