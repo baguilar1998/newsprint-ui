@@ -18,7 +18,7 @@ pnpm exec playwright install chromium firefox webkit
 | -------------------------------- | ------------------------------------------------------------------------------------------ |
 | `pnpm storybook`                 | Every component in every state, on port 6006                                               |
 | `pnpm docs`                      | The docs site, on port 6007                                                                |
-| `pnpm test`                      | Colours, behaviour in Chromium, Firefox and WebKit, and accessibility rules on every story |
+| `pnpm test`                      | Colours, behaviour in Chromium, Firefox and WebKit, accessibility rules on every story, and the docs pages |
 | `pnpm test:pictures`             | Compares screenshots with the approved ones                                                |
 | `pnpm test:examples`             | Installs the packed library in the four example apps and tests them                        |
 | `pnpm lint` and `pnpm typecheck` | Code style and types                                                                       |

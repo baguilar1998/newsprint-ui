@@ -221,6 +221,9 @@ importers:
       '@fontsource/besley':
         specifier: 5.3.1
         version: 5.3.1
+      '@fontsource/libre-franklin':
+        specifier: 5.3.1
+        version: 5.3.1
       '@fontsource/source-serif-4':
         specifier: 5.3.2
         version: 5.3.2
@@ -245,12 +248,18 @@ importers:
       '@types/react-dom':
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.4)
+      axe-core:
+        specifier: 4.14.1
+        version: 4.14.1
       isbot:
-        specifier: 5.2.8
-        version: 5.2.8
+        specifier: 5.2.6
+        version: 5.2.6
       newsprint-ui:
         specifier: workspace:*
         version: link:../../packages/react
+      playwright:
+        specifier: 1.66.1
+        version: 1.66.1
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -2150,10 +2159,6 @@ packages:
 
   isbot@5.2.6:
     resolution: {integrity: sha512-o2QvNgpEkbUBUiFaQ0rJyFV4ZArNNFalAFqbK0fKMLAs4icBnDYZQGpwF1jg4IkwlTE6DVcFSJBg9SnXS4fNWw==}
-    engines: {node: '>=18'}
-
-  isbot@5.2.8:
-    resolution: {integrity: sha512-OxkunC2Zmya5ekzp7kfIw+R33Nr7FZYkOrflPJpstgqUoW4ASZzN8fZnaWlEoW08w0rVq31NApzVugmEsZjVpA==}
     engines: {node: '>=18'}
 
   jju@1.4.0:
@@ -4559,8 +4564,6 @@ snapshots:
   is-what@4.1.16: {}
 
   isbot@5.2.6: {}
-
-  isbot@5.2.8: {}
 
   jju@1.4.0: {}
 

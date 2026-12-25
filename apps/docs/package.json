@@ -6,11 +6,13 @@
   "scripts": {
     "dev": "react-router dev --port 6007",
     "build": "react-router build",
-    "typecheck": "react-router typegen && tsc --noEmit"
+    "typecheck": "react-router typegen && tsc --noEmit",
+    "test": "react-router build && node test/pages.ts"
   },
   "devDependencies": {
     "@fontsource/archivo": "5.3.1",
     "@fontsource/besley": "5.3.1",
+    "@fontsource/libre-franklin": "5.3.1",
     "@fontsource/source-serif-4": "5.3.2",
     "@mdx-js/rollup": "3.1.1",
     "@react-router/dev": "8.5.5",
@@ -19,8 +21,10 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "isbot": "5.2.7",
+    "axe-core": "4.14.1",
+    "isbot": "5.2.6",
     "newsprint-ui": "workspace:*",
+    "playwright": "1.66.1",
     "react": "19.3.1",
     "react-docgen": "8.0.5",
     "react-dom": "19.3.1",

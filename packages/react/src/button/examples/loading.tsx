@@ -1,7 +1,8 @@
 import { Button } from "newsprint-ui";
 import { useState } from "react";
 
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const wait = (ms: number) =>
+  new Promise((resolve) => setTimeout(resolve, ms));
 
 export default function Loading() {
   const [loading, setLoading] = useState(false);
@@ -11,7 +12,12 @@ export default function Loading() {
     setLoading(false);
   };
   return (
-    <Button variant="main" loading={loading} loadingText="Subscribing…" onClick={subscribe}>
+    <Button
+      variant="main"
+      loading={loading}
+      loadingText="Subscribing…"
+      onClick={subscribe}
+    >
       Subscribe
     </Button>
   );

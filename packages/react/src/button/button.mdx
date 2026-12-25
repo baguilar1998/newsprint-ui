@@ -1,12 +1,14 @@
-# Button
+<Title summary="Starts an action, such as saving a story or subscribing.">Button</Title>
 
-<Summary>Starts an action, such as saving a story or subscribing.</Summary>
-
-<Example name="group" />
+<ButtonExhibit />
 
 ## Options
 
+### Main and quiet
+
 A plain `Button` is quiet. Use `variant="main"` for the one action that matters most in a group.
+
+<Example name="group" />
 
 ### Hover line
 
@@ -32,12 +34,17 @@ screen readers are ready to hear the change.
 
 ### Disabled
 
+For an action that is not possible now. It cannot be reached with the keyboard, so use it rarely.
+
 <Example name="disabled" />
 
 ### A link that looks like a button
 
 Something that goes to another page is a link, not a button. `buttonClass()` gives any link the same look, including the
 `Link` of Next.js and React Router. It takes `variant`, `hover` and `className`.
+
+If your own CSS sets a colour on every link, it also changes these, and the words can disappear. Leave them out of that rule:
+`a:not(.np-button)`.
 
 <Example name="link" />
 
@@ -46,6 +53,12 @@ Something that goes to another page is a link, not a button. `buttonClass()` giv
 Inside an element with `data-np-block`, buttons change to colours that work on the block.
 
 <Example name="on-a-block" />
+
+## Themes
+
+<ButtonSeries />
+
+<PullQuote>One main button in a group. The rest stay quiet.</PullQuote>
 
 ## When to use it
 

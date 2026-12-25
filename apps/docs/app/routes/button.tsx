@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import ButtonDocs from "../../../../packages/react/src/button/button.mdx";
 import props from "../../../../packages/react/src/button/button.tsx?props";
+import { ButtonExhibit, ButtonSeries } from "../button-exhibit.tsx";
 import { CodeBlock, mdxComponents } from "../mdx.tsx";
 
 const folder = "../../../../packages/react/src/button/examples";
@@ -64,7 +65,7 @@ export const meta = () => [{ title: "Button, Newsprint UI" }];
 export default function ButtonPage() {
   return (
     <article className="page">
-      <ButtonDocs components={{ ...mdxComponents, Example, Props }} />
+      <ButtonDocs components={{ ...mdxComponents, ButtonExhibit, ButtonSeries, Example, Props }} />
     </article>
   );
 }
