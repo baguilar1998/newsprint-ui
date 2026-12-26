@@ -264,27 +264,54 @@ test("runs from right to left, also when two names beside each other are in Engl
   }
 });
 
-test("focus moves nothing, also in a link of two lines", async () => {
+test("focus moves nothing, wherever the lines break", async () => {
   await render(
-    <div style={{ width: 260 }}>
+    <div data-testid="space">
       <LongPath />
     </div>,
   );
+  const space = page.getByTestId("space").element() as HTMLElement;
+  const links = page.getByRole("link").elements() as HTMLElement[];
   const places = () =>
     page
       .getByRole("listitem")
       .elements()
       .flatMap(textRects)
-      .map(({ left, top }) => [left, top]);
-  const before = places();
-  for (const each of page.getByRole("link").elements()) {
-    await pressTab();
-    await expect.element(each).toHaveFocus();
-    expect(getComputedStyle(each).outlineStyle).toBe("solid");
-    for (const [index, place] of places().entries()) {
-      expect(place[0]).toBeCloseTo(before[index]![0]!, 0);
-      expect(place[1]).toBeCloseTo(before[index]![1]!, 0);
+      .map(({ left, top }) => `${Math.round(left)} ${Math.round(top)}`)
+      .join();
+  await pressTab();
+  const moved: number[] = [];
+  for (let width = 150; width <= 420; width += 2) {
+    space.style.width = `${width}px`;
+    (document.activeElement as HTMLElement).blur();
+    const before = places();
+    for (const each of links) {
+      each.focus();
+      expect(getComputedStyle(each).outlineStyle).toBe("solid");
+      if (places() !== before) moved.push(width);
     }
+  }
+  expect(moved).toEqual([]);
+});
+
+test("the focus outline does not cross the words of a link on several lines", async () => {
+  await render(
+    <div style={{ width: 170 }}>
+      <LongPath />
+    </div>,
+  );
+  const long = link("Thirty-six Views of Mount Fuji").element() as HTMLElement;
+  await pressTab();
+  long.focus();
+  const { outlineStyle, outlineOffset } = getComputedStyle(long);
+  expect(outlineStyle).toBe("solid");
+  const offset = Number.parseFloat(outlineOffset);
+  const words = textRects(long);
+  const lines = [...long.getClientRects()];
+  expect(lines.length).toBeGreaterThan(1);
+  for (const [index, line] of lines.entries()) {
+    expect(line.left - offset).toBeLessThanOrEqual(words[index]!.left + 0.5);
+    expect(line.right + offset).toBeGreaterThanOrEqual(words[index]!.right - 0.5);
   }
 });
 
