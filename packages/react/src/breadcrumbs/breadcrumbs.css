@@ -1,0 +1,82 @@
+@layer newsprint.components {
+  .np-breadcrumbs {
+    padding-block: var(--np-space-1);
+    color: var(--np-color-ink);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-base);
+    font-weight: var(--np-weight-text);
+    line-height: calc(var(--np-control-size) - 2 * var(--np-space-1));
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* The end leaves room for the space around a link, so that a narrow page never scrolls sideways. */
+  .np-breadcrumbs > ol {
+    margin: 0;
+    padding-block: 0;
+    padding-inline: 0 calc(var(--np-space-2) + var(--np-focus-gap));
+    list-style: none;
+  }
+
+  /* Isolated, so that two English names in an Arabic path keep their order. */
+  .np-breadcrumbs li {
+    display: inline;
+    unicode-bidi: isolate;
+  }
+
+  /* The space lets the line break after the slash, never before it. */
+  .np-breadcrumbs li:not(:last-child)::after {
+    content: "/ ";
+    margin-inline: var(--np-space-2) var(--np-space-1);
+    color: var(--np-color-soft);
+  }
+
+  .np-breadcrumbs li[aria-current] {
+    color: var(--np-color-soft);
+  }
+
+  @supports (content: "/" / "") {
+    .np-breadcrumbs li:not(:last-child)::after {
+      content: "/ " / "";
+    }
+  }
+
+  /* The space around the words is part of the link, so that Art is 44px wide and high to touch, in rows of 36px. */
+  .np-breadcrumbs li a {
+    margin-inline: calc(-1 * (var(--np-space-2) + var(--np-focus-gap)));
+    padding: calc((var(--np-control-size) - 1em) / 2 - var(--np-space-2)) var(--np-focus-gap);
+    border: var(--np-space-2) solid transparent;
+    box-decoration-break: clone;
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--np-link-line-color, currentColor);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    .np-breadcrumbs li a:hover {
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .np-breadcrumbs li a:active {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: var(--np-line-current-width);
+  }
+
+  /* The outline stays close to the words. A smaller margin fills the place of the border, so nothing moves. */
+  .np-breadcrumbs li a:focus-visible {
+    margin-inline: calc(-1 * var(--np-focus-gap));
+    border-width: 0;
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+    box-shadow: inset 0 0 0 var(--np-focus-gap) var(--np-color-focus-ring, transparent);
+  }
+
+  @media (forced-colors: active) {
+    .np-breadcrumbs li a {
+      border-color: Canvas;
+    }
+  }
+}

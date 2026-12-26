@@ -1,0 +1,110 @@
+<Title summary="The bottom of every page: the site’s name, its links and a small note.">Site footer</Title>
+
+<Poster art="poster" caption="A working site footer. It is the ground that every page stands on." scale={0.35}>
+  <LargeSiteFooter />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="links" title="Name and links" option="name, children">
+
+Put your own links inside. The name can be words, a link to the front page, or a logo. In a wide place the links start at the
+fifth of twelve columns, like the text of a page. In a narrow one they go under the name.
+
+</Work>
+
+<Work name="note" title="Note" option="note">
+
+One or two small lines under the links, such as an address, opening hours or a copyright line. It can hold links too.
+
+</Work>
+
+<Work name="many-links" title="Many links" option="more than six links">
+
+Up to six links stand in a row. From seven, they line up in columns by themselves: two on a phone, and up to four on a desktop. Put
+long lists in a `<ul>`, so that a screen reader can say how many there are.
+
+</Work>
+
+<Work name="only-links" title="Only links" option="no name, no note">
+
+A part that you leave out takes no space.
+
+</Work>
+
+<Work name="current-page" title="The page you are on" option={'aria-current="page"'}>
+
+Set this on a link, as in the site header. React Router's `NavLink` does it for you. Here `label` is in French too.
+
+</Work>
+
+<Work name="on-a-block" title="As a block of colour" option="data-np-block">
+
+The footer takes the colour, and its words stay dark in both schemes. Leave white space above it if the page ends with another block.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it once, at the end of every page, after `<main>`.
+- It has no space of its own above it. Leave 96px on a desktop and 64px on a phone, for example with a margin on `<main>`.
+- Do not put it inside a column that already has a margin. It brings the page's side margin with it.
+- Keep it short. What people look for most belongs in the site header.
+- For a few groups of links, put two or more `<ul>` inside. They stand beside each other. Give each one an `aria-label`.
+- Headings above those groups are not part of it. If you need them, bring your own markup and CSS.
+
+</Section>
+
+<Section title="Writing">
+
+- Name each link after its page, in one or two words: "Opening hours", not "Find out when we are open".
+- Use sentence case.
+- Put the links that people look for first, and the legal ones last.
+- Keep the note to facts: where you are, when you are open, who owns the words.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is a `<footer>`. Straight on the page, screen readers list it as a place to jump to.
+- The links are a `<nav>` called "Footer". Change that word with `label`, for example for another language.
+- Every link is at least 44px high and wide. Links inside the note are as high as their line.
+- The current page has a 3px underline, so it does not depend on colour.
+- It works without JavaScript.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<footer>` also work, including `ref`, `className`, `style` and `id`. The links go inside it.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-site-footer`, `np-site-name` for the name, and `np-site-footer-note`.
+
+Links with a class that starts with `np-`, such as a TextLink or a Button, keep their own look.
+
+On phones with a bar at the bottom of the screen, the footer adds space for it when your page uses `viewport-fit=cover`.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/site-footer`. To see every state in Storybook, run `pnpm storybook` and open Site footer,
+Every State.
+
+</Section>

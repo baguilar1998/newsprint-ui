@@ -1,0 +1,133 @@
+<Title summary="Says who wrote a story, and when.">Byline</Title>
+
+<Poster art="poster" caption="A working Byline, shown larger than life. The second name is a link." scale={0.7}>
+  <LargeByline />
+</Poster>
+
+<h2 id="options">Options</h2>
+
+<Gallery>
+
+<Work name="basic" title="Name and date" option="authors, date">
+
+The name is bold and the date is soft. Leave one out, and no gap stays behind.
+
+</Work>
+
+<Work name="several-authors" title="Several authors" option="authors={[…]}">
+
+Give a list of names. The commas and the last "and" are added for you.
+
+</Work>
+
+<Work name="with-links" title="Links" option="a link as a name">
+
+Each name can be your site's own link, such as the `Link` of Next.js or React Router. The date can be a `<time>` element.
+
+</Work>
+
+<Work name="with-more-lines" title="More lines" option="children">
+
+Everything you put inside comes under the date, one line for each element. Put buttons together in one `<div>`, and they stand in
+a row with more space above them.
+
+</Work>
+
+<Work name="other-language" title="Another language" option="byText, andText">
+
+Replace the word before the names and the word before the last one.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+Inside a block, all of the words use the block's dark text.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it once for each story. In an article it goes in the `aside` of ArticleText, or inside ArticleHeader.
+- It also works alone, such as above a review.
+- For the short line under a headline in a list of stories, use StoryTeaser.
+- For a painter or a printmaker, use ArtworkLabel. A byline is for the people who wrote the words.
+
+```tsx
+<ArticleText aside={<Byline authors="Ines Calloway" date="18 December 2026" />}>
+  <p>…</p>
+</ArticleText>
+```
+
+</Section>
+
+<Section title="Names">
+
+- An array is a list of names. Empty places in it are left out.
+- Anything else is one name. If a name has more than one part, put the parts in a fragment, not in an array.
+- If `byText` is empty, the line starts with the name. If `andText` is empty, a comma takes its place.
+- Some languages use another comma, or put the word after the name. Then write the whole line yourself as one name, with an empty
+  `byText`.
+
+```tsx
+<Byline
+  authors={[<>Ines Calloway <i>in Berlin</i></>, "Marc Oyelaran"]}
+/>
+
+<Byline
+  byText=""
+  authors={new Intl.ListFormat("ja").format(names)}
+/>
+```
+
+</Section>
+
+<Section title="Writing">
+
+- Write names the way the authors do.
+- Write the month as a word: "18 December 2026". "12/18" and "18/12" are easy to mix up.
+- If a story changed later, say so on its own line: "Changed on 20 December 2026".
+- Keep other lines short: "6 minute read".
+
+</Section>
+
+<Section title="Accessibility">
+
+- Links are always underlined, so colour is not the only sign.
+- One linked name can be pressed in an area 44px high. When links stand close together, such as several names, each gets at least
+  24px, so that they don't cover each other.
+- Buttons inside keep their 44px.
+- Give a `<time>` element a `dateTime`, so that software can read the date.
+- Set `lang` when the byline is in another language than the page.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<div>` also work, including `ref`, `className` and `style`. It needs no JavaScript in the browser.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-byline`, `np-byline-authors` and `np-byline-date`.
+
+Lines are 4px apart, and a row of buttons gets 12px above it. To change the space between all lines, set `row-gap` on `np-byline`.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/byline`. To see every state in Storybook, run `pnpm storybook` and open Byline, Every
+State.
+
+</Section>

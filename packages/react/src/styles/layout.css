@@ -1,0 +1,20 @@
+@layer newsprint.components {
+  .np-layout {
+    container: np-layout / inline-size;
+    /* A size container has no width of its own, so without this it would disappear in a flex row. */
+    contain-intrinsic-inline-size: min(16rem, 50vw);
+  }
+
+  .np-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--np-grid-columns), minmax(0, 1fr));
+    column-gap: var(--np-layout-gutter);
+    padding-inline: max(var(--np-layout-margin), (100cqi - var(--np-layout-max-width)) / 2);
+  }
+
+  @container np-layout (max-width: 53.75rem) {
+    .np-grid {
+      column-gap: min(var(--np-layout-gutter), 2cqi);
+    }
+  }
+}

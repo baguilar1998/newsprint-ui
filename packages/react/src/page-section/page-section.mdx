@@ -1,0 +1,88 @@
+<Title summary="One part of a page, with its heading beside the content or above it.">Page section</Title>
+
+<Poster art="poster" caption="A working section. Its heading keeps to the left, and the content starts further in." scale={0.35}>
+  <LargeSection />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="beside" title="Beside" option="title">
+
+The heading stands to the left, and the content starts at the fifth of twelve columns. This empty left side makes a page look like a
+gallery wall. In a narrow place, the heading goes above.
+
+</Work>
+
+<Work name="above" title="Above" option={'layout="above"'}>
+
+For a row of pictures, which needs the whole width of the page.
+
+</Work>
+
+<Work name="level" title="Level" option="level">
+
+The heading is an `h2`. Change the level when the section is part of another one. It looks the same.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+The colour runs to both edges of the page, with less space above than on a white page.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it for the parts of a front page, an artwork page or an exhibition page: shows, details, opening hours, more stories.
+- Put sections under each other, straight on the page. Each one brings its own side margin and the space above it.
+- Do not put one inside a column that already has a margin.
+- For the text of an article, use ArticleText. It has the same columns.
+
+</Section>
+
+<Section title="Writing">
+
+- Name what is in it, in one to three words: "Shows", "Details", "More stories".
+- Use sentence case and no full stop.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is a `section` with a real heading, so people can jump to it.
+- Keep the levels in order: `h1` for the page, `h2` for its sections.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<section>` also work, including `ref`, `className`, `style` and `id`.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-page-section`, `np-page-section-above` and `np-page-section-content`.
+
+The side margin is `--np-layout-margin`, and the widest page is `--np-layout-max-width`. Both belong to the theme.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/page-section`. To see every state in Storybook, run `pnpm storybook` and open Page section,
+Every State.
+
+</Section>

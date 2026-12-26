@@ -1,0 +1,154 @@
+<Title summary="Shows a story, artwork, show or recipe on another page.">Story teaser</Title>
+
+<Poster art="poster" scale={0.25} caption="A working lead. Press the picture or the headline.">
+  <LargeTeaser />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="lead" title="Lead" option={'variant="lead", block="orange"'}>
+
+The largest story on a front page. It runs to the edges of the page, with the picture on the left and the words on a block of
+colour. In a narrow place, the picture goes on top. The picture may be cropped.
+
+</Work>
+
+<Work name="picture" title="Picture" option="picture">
+
+The picture hangs above the words, in its own shape. In a StoryGrid, all pictures share one height.
+
+</Work>
+
+<Work name="opinion" title="Opinion" option={'variant="opinion"'}>
+
+For a piece where the words matter most. The headline is larger than in a lead, and comes first. The picture may be cropped.
+
+</Work>
+
+<Work name="row" title="Row" option={'variant="row"'}>
+
+For lists of short reads, shows and recipes. A thin line keeps the rows apart.
+
+</Work>
+
+<Work name="row-with-a-picture" title="Row with a picture" option={'variant="row", picture'}>
+
+A small picture at the end of the row, for a list where the picture helps people choose.
+
+</Work>
+
+<Work name="artwork-or-show" title="An artwork or a show" option="details">
+
+Not only for stories. Put the artist and date, or the place and last day, in the details. Links there have their own press area.
+
+</Work>
+
+<Work name="with-a-button" title="With a button" option="children">
+
+Anything extra goes below the details, such as Save.
+
+</Work>
+
+<Work name="missing-picture" title="When the picture is missing" option="picture">
+
+If a picture does not load, its place closes and the words move up. A lead or an opinion becomes one block across the page.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it for every link to a story that needs more than a headline.
+- Put several in a StoryGrid. It makes the list, the columns, and the row of pictures.
+- Use one lead on a front page, and at most one opinion. Keep other content between them, so the two blocks never touch.
+- Put a lead or an opinion straight in the page, not in a column, so that it reaches both edges.
+- For the top of the story's own page, use an ArticleHeader.
+
+</Section>
+
+<Section title="The link">
+
+Give `title` your own link: an `<a>`, or the `Link` of Next.js or React Router. When there is a picture, the link covers it too. So
+people can press the picture, and there is still only one link and one stop for the keyboard. The summary, the details and
+anything extra stay on top. Their links work, and their words can be selected.
+
+```tsx
+import Link from "next/link";
+import Image from "next/image";
+
+<StoryTeaser
+  title={<Link href="/tide">High tide</Link>}
+  picture={<Image src={tide} alt="" />}
+  details="Printmaking, by Ines Calloway"
+/>
+```
+
+</Section>
+
+<Section title="The picture">
+
+- Give it a `width` and a `height`, in pixels. They keep its place free while it loads. An imported file in Next.js has them
+  already. Without them, the shape is measured after it loads, and the page can move.
+- It can be an `<img>`, a `<picture>`, or the `Image` of Next.js.
+- A lead and an opinion crop around the middle. If a face is cut off, set `objectPosition` in the `style` of the image, such as
+  `"top"`.
+
+</Section>
+
+<Section title="Writing">
+
+- **Headline:** say what the story is about, in sentence case and without a full stop. About 45 characters at most for an opinion.
+- **Summary:** one or two sentences that add something to the headline. Leave it out in a row of pictures.
+- **Details:** what it is and who made it: "Printmaking, by Ines Calloway".
+- Always write the category's name. The colour of the block does not say it.
+
+</Section>
+
+<Section title="Accessibility">
+
+- The headline is a real heading. Its level is 2 in a lead and an opinion, and 3 in the others. Set `level` when the page needs
+  another one. The size stays the same.
+- The picture sits beside a headline that says the same, so its `alt` is usually empty: `alt=""`. Describe it only when it tells
+  something that the words do not. Never leave `alt` out.
+- Give a repeated button its own name, such as `aria-label="Save High tide"`.
+- Focus shows a 3px outline around the headline.
+- Without JavaScript, everything is there and works. Only the place of a picture that did not load stays open.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<article>` also work, including `ref`, `className`, `style` and `id`.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-story-teaser`, the same name with a variant, such as `np-story-teaser-lead`, and the parts
+`np-story-teaser-frame` for the picture, `np-story-teaser-words`, `np-story-teaser-summary`, `np-story-teaser-details` and
+`np-story-teaser-more`.
+
+The attribute `data-picture` is there while a picture shows. The variable `--np-story-ratio` holds its width divided by its
+height, and StoryGrid reads it.
+
+If your own CSS sets a colour on every link, leave out links in a heading, or the headline changes too.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/story-teaser`. To see every state in Storybook, run `pnpm storybook` and open Story
+teaser, Every State. For whole pages, open Together, Pages.
+
+</Section>

@@ -1,0 +1,154 @@
+<Title summary="Shows a question, a form or a note on top of the page.">Dialog</Title>
+
+<Poster art="poster" caption="A working Dialog. Press the button to hang it on top of this page.">
+  <LargeDialog />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="basic" title="With your own state" option="open, onClose">
+
+Your code says when it is open. `onClose` runs once each time it closes, however that happens, so set your state there.
+
+</Work>
+
+<Work name="own-ref" title="Without your own state" option="ref">
+
+Give it a ref, and call the browser's own `showModal()` and `close()`. This is the shortest way.
+
+</Work>
+
+<Work name="with-form" title="With a form" option="DialogActions">
+
+Put your form inside, and the buttons in `DialogActions` at the end of it. Enter sends the form. Typed words are still there
+after closing it by accident.
+
+</Work>
+
+<Work name="question" title="A question" option={'role="alertdialog"'}>
+
+For something that cannot be undone. Give the text an id and name it in `aria-describedby`, so it is read out with the title.
+
+</Work>
+
+<Work name="long-content" title="Long content" option="children">
+
+The words scroll, and the title and buttons stay where they are. In a very short window, everything scrolls.
+
+</Work>
+
+<Work name="not-by-click-outside" title="Keep it open after a click outside" option={'closedby="closerequest"'}>
+
+For a long form. Escape and the close button still work.
+
+</Work>
+
+<Work name="close-text" title="Other languages" option="closeText">
+
+The close button has no visible word, but its name is read out, and shown when the mouse rests on it.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+A dialog written inside a block has the colours of the page, not of the block. To colour the dialog itself, give it its own
+`data-np-block`.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it for one short task or question that belongs to this page: share a story, write a letter, delete a draft.
+- Open it only when the reader asks for it. A dialog that opens by itself gets in the way of reading.
+- For a page's own content, such as a whole article or a sign-up with several steps, make a page.
+- For a message that needs no answer, use a Notice.
+- For more detail in the same place, use an Accordion.
+- Don't open a second dialog on top of the first if you can avoid it. It works, but people lose their way.
+- Put it anywhere in your page, but not inside another form.
+
+</Section>
+
+<Section title="Refusing to close">
+
+`onCancel` runs before Escape, the close button or a click outside closes the dialog. Stop it there when work would be lost.
+
+```tsx
+<Dialog
+  title="Your review"
+  onCancel={(event) => {
+    if (!confirm("Leave without saving?")) event.preventDefault();
+  }}
+>
+```
+
+Some browsers let a second Escape through, so that no page can trap its reader. Your own buttons that call `close()` don't ask.
+
+</Section>
+
+<Section title="Writing">
+
+- **Title:** say what the reader can do or must decide: "Write to the editor", "Delete this draft?".
+- **Text:** say what will happen, in one or two sentences.
+- **Buttons:** repeat the verb from the title: "Delete the draft" and "Keep it", not "Yes" and "No".
+- Put Cancel first as a text button, and the main button last.
+- Use sentence case.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is the browser's own `<dialog>`. The page behind it cannot be reached or scrolled while it is open.
+- Focus starts on the title, so screen readers begin there. After closing, it goes back to the button that opened it.
+- If that button is gone, for example because its row was deleted, move focus yourself in `onClose`.
+- Tab moves through the dialog only. Escape closes it.
+- There is always a close button with a name, because Escape and a click outside are not possible for everyone.
+- The title is a second level heading.
+- Nothing moves when it opens or closes.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<dialog>` also work, including `ref`, `className`, `onClose` and `onCancel`.
+
+<Props />
+
+</Section>
+
+<Section title="Props of DialogActions">
+
+It has no props of its own. All attributes of a normal `<div>` work. Put it last, inside the form if there is one.
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-dialog`, `np-dialog-top`, `np-dialog-title`, `np-dialog-close`, `np-dialog-content` and `np-dialog-actions`.
+
+| Variable | Changes |
+|---|---|
+| `--np-dialog-width` | Its width, 35rem at the start. It never gets wider than the window |
+| `--np-dialog-background` | Its colour, also behind the title and buttons while the words scroll |
+
+The flat grey over the page is `.np-dialog::backdrop`.
+
+If your own CSS gives `<html>` an `overflow`, it wins too, and then the page behind can scroll.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/dialog`. To see every state in Storybook, run `pnpm storybook` and open Dialog, Every
+State.
+
+</Section>

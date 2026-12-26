@@ -1,0 +1,90 @@
+@layer newsprint.components {
+  .np-accordion-item {
+    border-block-start: var(--np-line-width) solid var(--np-color-line);
+    color: var(--np-color-ink);
+  }
+
+  .np-accordion-title {
+    display: flex;
+    gap: var(--np-space-4);
+    box-sizing: border-box;
+    width: auto;
+    min-height: var(--np-control-size);
+    padding-block: var(--np-space-3);
+    font-family: var(--np-font-headline);
+    font-size: var(--np-text-large);
+    line-height: var(--np-line-height-heading);
+    text-decoration: none;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .np-accordion-title::-webkit-details-marker {
+    display: none;
+  }
+
+  .np-accordion-title > .np-heading {
+    flex: 1;
+    min-width: 0;
+    text-underline-offset: 0.12em;
+  }
+
+  .np-accordion-title > .np-icon {
+    inline-size: calc(1em * 16 / 24);
+    block-size: 1lh;
+  }
+
+  .np-accordion-item[open] > .np-accordion-title > .np-icon {
+    scale: 1 -1;
+  }
+
+  @media (hover: hover) {
+    .np-accordion-title:hover > .np-heading {
+      text-decoration: underline;
+      text-decoration-thickness: var(--np-line-headline-hover-width);
+    }
+  }
+
+  .np-accordion-title:active > .np-heading {
+    text-decoration: underline;
+    text-decoration-thickness: var(--np-line-current-width);
+  }
+
+  .np-accordion-title:focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+    outline-offset: var(--np-focus-gap);
+    box-shadow: 0 0 0 var(--np-focus-gap) var(--np-color-focus-ring, transparent);
+  }
+
+  .np-accordion-content {
+    max-width: var(--np-layout-article-width);
+    padding-block: var(--np-space-2) var(--np-space-6);
+    font-family: var(--np-font-reading);
+    font-size: var(--np-text-reading);
+    font-weight: var(--np-weight-text);
+    line-height: var(--np-line-height-reading);
+    letter-spacing: normal;
+    overflow-wrap: break-word;
+  }
+
+  :where(.np-accordion-content > p) {
+    margin-block: var(--np-space-6);
+  }
+
+  :where(.np-accordion-content > :first-child) {
+    margin-block-start: 0;
+  }
+
+  :where(.np-accordion-content > :last-child) {
+    margin-block-end: 0;
+  }
+
+  :where(.np-accordion-content a:not([class^="np-"])) {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+
+  :where(.np-accordion-content a:not([class^="np-"]):focus-visible) {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+  }
+}

@@ -1,0 +1,61 @@
+@layer newsprint.components {
+  .np-page-section {
+    padding-block-start: var(--np-space-24);
+    color: var(--np-color-ink);
+  }
+
+  .np-page-section-above {
+    padding-block-start: var(--np-space-16);
+  }
+
+  .np-page-section[data-np-block] {
+    padding-block: var(--np-space-12);
+  }
+
+  .np-page-section-title {
+    row-gap: var(--np-space-4);
+  }
+
+  .np-page-section-title > .np-heading {
+    grid-column: 1 / span 4;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .np-page-section-content {
+    grid-column: 5 / -1;
+    min-width: 0;
+    font-family: var(--np-font-reading);
+    font-size: var(--np-text-reading);
+    line-height: var(--np-line-height-reading);
+  }
+
+  .np-page-section-above > .np-page-section-title {
+    margin-block-end: var(--np-space-6);
+  }
+
+  .np-page-section-above > .np-page-section-title > .np-heading {
+    grid-column: 1 / -1;
+  }
+
+  @container np-layout (max-width: 53.75rem) {
+    .np-page-section-title > .np-heading,
+    .np-page-section-content {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 53.75rem) {
+    .np-page-section {
+      padding-block-start: var(--np-space-16);
+    }
+
+    .np-page-section-above {
+      padding-block-start: var(--np-space-12);
+    }
+
+    .np-page-section[data-np-block] {
+      padding-block: var(--np-space-8);
+    }
+  }
+}

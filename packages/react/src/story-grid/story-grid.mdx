@@ -1,0 +1,113 @@
+<Title summary="Several stories or works together, in a row of pictures or in a list.">Story grid</Title>
+
+<Poster art="poster" caption="Four pictures at one height, above a working list of three stories." scale={0.4}>
+  <LargeStoryGrid />
+</Poster>
+
+<h2 id="options">Options</h2>
+
+<Gallery>
+
+<Work name="pictures" title="Pictures" option={'layout="pictures"'}>
+
+The pictures hang at one height and keep their own shapes. On a phone, and in a narrow place like this one, the row scrolls
+sideways, with the next picture partly showing.
+
+</Work>
+
+<Work name="many" title="Many" option="five or more inside">
+
+Up to four stories share the width of the page. From five, the pictures are 250px high and go on to the next row. On a phone they
+stay in one row.
+
+</Work>
+
+<Work name="without-pictures" title="Without a picture" option="no picture">
+
+A story without a picture starts at the top of the row. If a picture does not load, its place closes in the same way.
+
+</Work>
+
+<Work name="list" title="List" option={'layout="list"'}>
+
+For stories that need no picture. Two columns, with a line above each row, and one column on a phone.
+
+</Work>
+
+<Work name="three-in-a-list" title="Three in a list" option="three inside">
+
+Exactly three get three columns. Anything can go inside, such as these shows, made of Heading and Text.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use pictures for new stories, more stories, or works that hang nearby. Put it in a `PageSection` with `layout="above"`.
+- Use a list for short reads, shows and reviews. Put it in a normal `PageSection`.
+- Three or four pictures look best. For more than about eight, link to a page with all of them.
+- For the one most important story, use a `StoryTeaser` on its own, with the lead variant.
+
+</Section>
+
+<Section title="Writing">
+
+- Keep headlines about as long as each other, so the row ends evenly.
+- Give every story the same kind of details: a category and an author, or an artist and a year.
+
+</Section>
+
+<Section title="Pictures">
+
+- Give each image its own `width` and `height`. The row is then right before the pictures load.
+- One or two pictures are at most 500px high, so they do not fill the screen.
+- Pictures are never cropped here. A very tall, thin one leaves little room for words in a row that fills the page.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is a real list, so screen readers can say how many stories there are.
+- On a phone, Tab moves from story to story, and the row scrolls to show the whole headline. In Firefox, Tab stops at the row first.
+- If nothing inside is a link or a button, give the row `tabIndex={0}` and an `aria-label`, so people can scroll it with the
+  arrow keys.
+- There are no arrows, and nothing moves by itself.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<ul>` also work, including `aria-label`, `ref`, `className` and `style`. Everything you put inside
+becomes one item of the list, and empty places are left out.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-story-grid`, `np-story-grid-pictures` and `np-story-grid-list`.
+
+| Variable | Changes |
+|---|---|
+| `--np-story-grid-height` | Largest height of the pictures in a row |
+| `--np-story-ratio` | On your own element in a row of pictures: its width divided by its height |
+| `--np-layout-picture-row-height` | In a theme: the 250px. Up to four pictures can be twice as high |
+
+The page's side margin is part of a row of pictures, because the row scrolls to the edges of the screen. A list has no margin.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/story-grid`. To see every state in Storybook, run `pnpm storybook` and open Story grid,
+Every State.
+
+</Section>

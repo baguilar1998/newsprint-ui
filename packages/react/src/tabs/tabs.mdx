@@ -1,0 +1,130 @@
+<Title summary="Shows one part of a page at a time, such as an artist’s works, shows and life.">Tabs</Title>
+
+<Poster art="poster" caption="Working Tabs, shown larger than life. Press Paper." scale={0.6}>
+  <LargeTabs />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="start" title="Tabs and panels" option="value, defaultValue">
+
+A tab and its panel have the same `value`. `defaultValue` says which one shows first. Without it, none does.
+
+</Work>
+
+<Work name="your-own-state" title="Your own state" option="value, onValueChange">
+
+Hold the choice yourself to change it from somewhere else, or to keep it in the page's address. `onValueChange` gives you the new
+value.
+
+</Work>
+
+<Work name="only-the-chosen-panel" title="Only the chosen panel" option="value, onValueChange">
+
+For panels that are slow or large, draw only the chosen one. The browser's search and links then cannot find the others.
+
+</Work>
+
+<Work name="many-tabs" title="More tabs than fit" option="Tab">
+
+They go on to a new line, so that all of them stay in view. A number is part of the tab's words.
+
+</Work>
+
+<Work name="disabled" title="Not available" option="disabled">
+
+The mouse and the keyboard skip it, and its panel stays closed. Use it rarely. It is often better to leave the tab out.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+Inside a block, everything uses the block's dark text, also in the dark theme.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it for two to about seven parts about one thing, when people need only one of them at a time.
+- If people read all of it, or compare the parts, put them under each other with headings.
+- For questions and opening hours, use an accordion. It also works better for long titles.
+- For going to other pages, use links. For filters, use buttons with `aria-pressed`.
+
+</Section>
+
+<Section title="Writing">
+
+- Use one or two words for a tab, such as "Works" or "Press". Do not repeat what the page is about.
+- Put the most useful one first, and let it be the one that shows.
+- `label` says what the tabs are about, such as the name of the artist. It is read out, not shown.
+- Without JavaScript the row of tabs is gone, so each panel should make sense without its tab's words.
+
+</Section>
+
+<Section title="Accessibility">
+
+- The left and right arrow keys show the next tab at once, and go round at the ends. Home and End go to the first and the last.
+  From right to left, the arrows swap.
+- Tab goes from the chosen tab into its panel and skips the other tabs. Shift and Tab goes back.
+- A panel with nothing to focus inside takes the focus itself, so that people with a keyboard can reach and scroll it. Your own
+  `tabIndex` wins.
+- The browser's search finds words in closed panels and opens the right tab, in Chrome 102, Firefox 148, Safari 26.2 and newer.
+  Safari may not scroll to the words.
+- A normal link to an `id` in a closed panel, or to the panel's own `id`, opens it. A link from another page does too. The `Link`
+  of Next.js and React Router may not, so use a plain `<a>` or your own state there.
+- Before JavaScript loads, the chosen panel shows. If JavaScript is off, all panels show under each other.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+Tabs takes these, and all attributes of a normal `<div>`.
+
+<Props of="Tabs" />
+
+<More title="Props of TabList, Tab and TabPanel">
+
+TabList takes all attributes of a normal `<div>`. If a heading on the page already says what the tabs are about, its `id` in
+`aria-labelledby` wins over `label`.
+
+<Props of="TabList" />
+
+Tab takes all attributes of a normal `<button>`, including `disabled`. If your `onClick` calls `preventDefault()`, the tab does not
+change.
+
+<Props of="Tab" />
+
+TabPanel takes all attributes of a normal `<div>`, apart from `hidden`.
+
+<Props of="TabPanel" />
+
+</More>
+
+In Astro, put all the parts in one `.tsx` file. Astro draws each component in an `.astro` file by itself, so a Tab there cannot
+find its Tabs.
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-tabs`, `np-tab-list`, `np-tab` and `np-tab-panel`.
+
+For the chosen tab, use `.np-tab[aria-selected="true"]`. A closed panel never takes any space, whatever your CSS says.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/tabs`. To see every state in Storybook, run `pnpm storybook` and open Tabs, Every State.
+
+</Section>

@@ -1,0 +1,126 @@
+<Title summary="Parts of a page that open and close, such as opening hours, questions or a transcript.">Accordion</Title>
+
+<Poster art="poster" caption="A working part, shown larger than life. Press it to open." scale={0.6}>
+  <LargeAccordion />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="several" title="Several" option="Accordion, AccordionItem">
+
+Each part opens and closes by itself, so people can compare two of them.
+
+</Work>
+
+<Work name="one-at-a-time" title="One at a time" option="oneAtATime">
+
+Opening one part closes the others. The title that was pressed stays where it was on the screen.
+
+</Work>
+
+<Work name="alone" title="Alone" option="AccordionItem">
+
+One part works without an Accordion around it, for a transcript or the rest of a long list.
+
+</Work>
+
+<Work name="open-at-the-start" title="Open at the start" option="open">
+
+For the part that most people come for. After that, the reader decides. With one at a time, open only one.
+
+</Work>
+
+<Work name="your-own-state" title="Your own state" option="open, onToggle">
+
+Your code can open a part, and hear when the reader does.
+
+</Work>
+
+<Work name="link-to-a-part" title="A link to a part" option="id">
+
+Give a part an `id`, and a link to it opens it. A link to something inside it works too, from this page or from another one.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+Inside a block, the words, lines and focus use the block's dark text.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it when people need one or two parts of a page, and can tell from the titles which ones.
+- Do not hide what everyone needs. If most people open every part, show the text.
+- Do not put an article in it. People scroll faster than they press.
+- Let several be open. Use one at a time only when the parts are long and nobody compares them.
+- For a few views of one thing, such as an artist's works and shows, use tabs.
+
+</Section>
+
+<Section title="Writing">
+
+- Name what is inside, in one to five words: "Opening hours", not "More information".
+- A question is fine when readers really ask it: "Can I write for you?"
+- Use sentence case, with no full stop.
+- Put the answer in the first sentence.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is the browser's own `<details>` and `<summary>`. Enter and Space both work, and so does everything before JavaScript loads.
+- The title is a heading. It starts at level 3. Set `level` to fit the page, one below the heading above it.
+- The whole row can be pressed, and is at least 44px high.
+- The browser's search on a page also opens closed parts, in Chrome, in Firefox from version 148 and in Safari from version 26.2.
+- Do not put a link or a button in the title. The title is already something to press.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<div>` also work, including `ref`, `className` and `style`.
+
+<Props />
+
+</Section>
+
+<Section title="Props of AccordionItem">
+
+All attributes of a normal `<details>` also work, on the `<details>` itself. These three matter most:
+
+| Prop | What it does |
+|---|---|
+| `open` | Whether it is open. Alone it is only the start. With `onToggle`, your own state decides. |
+| `onToggle` | Called after it opens or closes. Read `event.currentTarget.open`. |
+| `name` | Parts with the same name close each other, also in different places on the page. |
+
+<Props of="AccordionItem" />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-accordion`, `np-accordion-item`, `np-accordion-title` and `np-accordion-content`. An open part matches
+`.np-accordion-item[open]`.
+
+If your site has its own CSS for every `summary`, leave these out of it with `summary:not([class^="np-"])`.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/accordion`. To see every state in Storybook, run `pnpm storybook` and open Accordion,
+Every State.
+
+</Section>

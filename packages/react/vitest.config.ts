@@ -15,6 +15,7 @@ const project = (
   resolve: {
     alias: [{ find: /^newsprint-ui$/, replacement: fileURLToPath(new URL("src/index.ts", import.meta.url)) }],
   },
+  optimizeDeps: { include: ["react-dom"] },
   test: {
     name,
     include: [include],

@@ -1,0 +1,132 @@
+<Title summary="Shows where a page sits on the site, with a link to each step above it.">Bread&shy;crumbs</Title>
+
+<Poster art="poster" caption="A working path, shown larger than life. The last step is where you stand." scale={0.45}>
+  <LargeBreadcrumbs />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="basic" title="Path to this page" option="current">
+
+Put your own links inside, from the top of the site down. `current` is the name of this page. It comes last and is not a link.
+
+</Work>
+
+<Work name="without-current" title="Only the way up" option="no current">
+
+Leave `current` out when the page's title comes straight after, so that nobody reads the same words twice.
+
+</Work>
+
+<Work name="other-language" title="Another language" option="label">
+
+`label` is the name that screen readers say. Write it in the language of the page.
+
+</Work>
+
+<Work name="long-path" title="Long path" option="more links inside">
+
+A long path wraps like a sentence, also in the middle of a long name. Nothing is hidden, and a slash never starts a line.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+Inside a block, the words and the focus outline change to colours that work on it.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it on sites with three or more levels, such as a collection: works, prints, one print.
+- Put it at the top of the page, above the title. It has no margin of its own.
+- Leave it out on the front page, and on a small site where the menu says enough.
+- It shows the place of a page on the site, not the pages that the reader visited before.
+
+</Section>
+
+<Section title="Writing">
+
+- Use the same names as the pages and the menu: "Prints", not "Back to prints".
+- Keep each name to one to three words where you can.
+- Start with the first useful section. A link to the front page is already in the site's name.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is a named area with a real list inside, so screen readers can jump to it and count the steps.
+- Screen readers get `current` as the current page. The slashes are not read out in browsers that support it.
+- Links are always underlined, so they do not depend on colour.
+- Each link is at least 44px high to touch. Where a path wraps, rows are 36px apart, so the areas of two rows overlap a little.
+- Names in another language need their own `lang`, and `dir` if they are written the other way.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<nav>` also work, including `ref`, `className` and `style`. Everything you put inside becomes one step,
+and empty places are left out. Put the links in directly or as an array, not in a fragment. The `Link` of Next.js and React Router
+works too.
+
+<Props />
+
+</Section>
+
+<Section title="For search engines">
+
+This component adds no data for search engines. If you want your path in search results, add it yourself with the same names and full
+addresses. The last step needs no address.
+
+<More title="Example data">
+
+```html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Works",
+      "item": "https://example.com/works"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Apples"
+    }
+  ]
+}
+</script>
+```
+
+</More>
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class name stays the same between
+versions: `np-breadcrumbs`. A theme can change the colour of the underline with `--np-link-line-color`.
+
+If your own CSS styles every link on the site, it also changes these.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/breadcrumbs`. To see every state in Storybook, run `pnpm storybook` and open Breadcrumbs,
+Every State.
+
+</Section>

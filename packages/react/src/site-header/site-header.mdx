@@ -1,0 +1,153 @@
+<Title summary="The top of every page: the name of the site, its main links, and room for a button.">Site header</Title>
+
+<Poster art="poster" caption="The top of a front page. Below 860px, the links move under the name." scale={0.35}>
+  <LargeSiteHeader />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="basic" title="Name and links" option="name, children">
+
+Give the name as a link to your front page, and put your own links inside. Both can be the `Link` of Next.js or React Router.
+The page someone is on has a 3px line.
+
+</Work>
+
+<Work name="actions" title="Buttons at the end" option="actions">
+
+For search, sign in or subscribe. On a phone they stay beside the name. A link works here too. Here, Works is the section
+someone is in.
+
+</Work>
+
+<Work name="many-links" title="Many links" option="no options">
+
+Links that do not fit go on in the next row. There is no hidden menu, so everything stays in sight.
+
+</Work>
+
+<Work name="logo" title="A logo" option="name">
+
+Put a picture or an svg inside the link. It keeps its shape, and is 44px high at most. Its description is the name of the site.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+The whole header gets the colour, and its buttons and focus change with it.
+
+</Work>
+
+<Work name="dark" title="Dark on a light page" option={'data-np-scheme="dark"'}>
+
+A header can be dark while the page is light, or the other way round.
+
+</Work>
+
+<Work name="skip-link" title="After a skip link" option="SkipLink">
+
+Put a [skip link](/components/skip-link) before the header, not inside it. It is always visible here. On a real page, it shows
+only when the keyboard reaches it.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use one, at the top of every page, with the same links in the same order.
+- Keep it to about six links. Put the rest in the site footer, or on a page of their own, such as "All topics".
+- There is no menu button. A hidden menu saves room, but readers use links less when they cannot see them.
+- It scrolls away with the page, so that the story has the whole screen. If you want it to stay, `position: sticky` in your own CSS
+  works.
+- For the path to the page someone is on, use breadcrumbs below it.
+
+</Section>
+
+<Section title="Show where someone is">
+
+Set `aria-current` on the link. The header draws the line, and screen readers say it.
+
+- `aria-current="page"` is for the page itself.
+- `aria-current="true"` is for the section it is in. A story in Printmaking can mark Stories this way.
+
+React Router's `NavLink` sets it by itself, also on pages below the link. Add `end` if you do not want that. In Next.js, set it by
+hand:
+
+```tsx
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
+
+export function MainLink({ href, children }: { href: string; children: ReactNode }) {
+  const path = usePathname();
+  const isInside = path.startsWith(`${href}/`);
+  return (
+    <Link href={href} aria-current={path === href ? "page" : isInside}>
+      {children}
+    </Link>
+  );
+}
+```
+
+The name of the site never gets a line.
+
+</Section>
+
+<Section title="Writing">
+
+- Use one or two words for a link: "Stories", "Works", "Shows".
+- Name what is there, not who made it: "Interviews", not "Editorial".
+- Use sentence case.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is a `<header>` with the links in a `<nav>`, so screen readers can jump to both. With no links there is no `<nav>`.
+- `label` names the links. It starts as "Main". Change it for another language, but leave out the word "menu" or "navigation",
+  because screen readers add that.
+- The name and every link are at least 44px high and wide.
+- The current link keeps its line under the mouse and with focus. Focus adds an outline around it.
+- On a phone, Tab goes from the name to the links, and then to the buttons above them.
+- Nothing needs JavaScript.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<header>` also work, including `ref`, `className`, `style` and `data-np-block`.
+
+<Props />
+
+`children` are the links. Links in a `<ul>` look the same, and screen readers then say how many there are. You can also put a
+button between them, such as `<Button variant="text">Sign out</Button>`.
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-site-header`, `np-site-name`, `np-site-header-end` and `np-site-header-actions`.
+
+- `np-site-name` works anywhere, so you can give the name the same look outside the header.
+- A link with a class that starts with `np-`, such as `buttonClass()`, keeps its own look.
+- If your own CSS changes `text-underline-offset` on every link, it also moves the line here.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/site-header`. To see every state in Storybook, run `pnpm storybook` and open Site header,
+Every State.
+
+</Section>

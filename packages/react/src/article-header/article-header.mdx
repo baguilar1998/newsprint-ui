@@ -1,0 +1,112 @@
+<Title summary="The title at the top of an article, an essay about an artwork, or a recipe.">Article header</Title>
+
+<Poster art="poster" caption="A working header, filled with the colour of its category." scale={0.25}>
+  <LargeHeader />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="block" title="Block" option={'block="blue"'}>
+
+Fills the header with a colour, from edge to edge. Use the colour of the story's category. An empty name, `block=""`, gives the
+theme's own block colour. Without the option, the header stays on the page.
+
+</Work>
+
+<Work name="label" title="Label" option="label">
+
+The category above the title, as a story label.
+
+</Work>
+
+<Work name="work-title" title="The title of a work" option="title">
+
+The title can hold more than plain words. Put the name of a work in italics.
+
+</Work>
+
+<Work name="details" title="Details" option="children">
+
+A byline and buttons go under the summary. Buttons share a row, and paragraphs get their own.
+
+</Work>
+
+<Work name="long-title" title="A long title" option="title">
+
+A title of more than 45 characters is set smaller. The header counts them by itself, also around italics.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it once, at the top of a page about one thing. Put it inside `main` or `article`.
+- Place it straight on the page, without a margin around it. It brings its own.
+- The picture is not part of it. Put a full-width Figure right after it.
+- For a page that is a list, such as search results, a Heading is enough.
+- For an artwork on its own page, use ArtworkLabel beside the picture.
+
+</Section>
+
+<Section title="Writing">
+
+- Keep the title under 45 characters if you can, in sentence case and without a full stop.
+- In the summary, say in one or two sentences what the title leaves open. Do not repeat it.
+- Use words, links and italics in the summary, not whole paragraphs.
+- Always write the name of the category somewhere on the page. The colour alone does not say it.
+
+</Section>
+
+<Section title="Accessibility">
+
+- The title is the `h1` of the page, so do not add another one.
+- Inside `main` or `article` it is a plain part of the page. Outside of them, screen readers take it for the header of the whole
+  site.
+- The order on screen is the order that is read out: label, title, summary, details.
+- Text on a block has a contrast of at least 8.7:1 with the colours of this library. Check your own colours.
+- Long words break instead of leaving a narrow screen. In Chrome and Firefox they get a hyphen, if the page has the right `lang`. To
+  choose the place yourself in every browser, put a soft hyphen, `&shy;`, in the word.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<header>` also work, including `ref`, `className`, `style` and `id`. What you put inside it goes under
+the summary.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-article-header`, `np-article-header-label`, `np-article-header-summary` and `np-article-header-details`.
+
+When the title is a component of your own, the header cannot count its characters, and it keeps the large size. This makes it
+smaller:
+
+```css
+.long-title h1 {
+  font-size: var(--np-text-lead);
+}
+```
+
+The side margin is `--np-layout-margin`, and the widest page is `--np-layout-max-width`. Both belong to the theme.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/article-header`. To see every state in Storybook, run `pnpm storybook` and open Article
+Header, Every State.
+
+</Section>

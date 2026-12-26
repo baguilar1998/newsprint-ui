@@ -1,0 +1,127 @@
+<Title summary="A picture with its caption and credit.">Figure</Title>
+
+<Poster art="poster" caption="A drawing with its caption and credit, as it stands in an article." scale={0.4}>
+  <LargeFigure />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="caption" title="Caption and credit" option="caption, credit">
+
+First what it is, then who made it, in one line of small text. Leave out either one, or both.
+
+</Work>
+
+<Work name="full" title="Edge to edge" option={'width="full"'}>
+
+For the picture that opens a story. It fills the page from side to side, and is cropped when it gets higher than 780px. On a
+wide screen its caption starts where the article text starts.
+
+</Work>
+
+<Work name="missing-picture" title="A missing picture" option="built in">
+
+When a picture does not load, the figure closes with its caption, and the text moves up. Press the button to try it.
+
+</Work>
+
+<Work name="link" title="A picture that is a link" option="<a>">
+
+Put your own link around the picture, such as the `Link` of Next.js. Links in the caption are underlined.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+Inside a block, the caption uses the block's dark text.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it for pictures that belong to a story: photographs, artworks, drawings and films.
+- Use the full width once on a page, at the top. The picture may be cropped there, so use a column for a whole artwork.
+- For the page of one artwork, use Artwork label.
+- For a picture that only decorates, use a plain `<img alt="">`.
+- Figure has no space around it. Article text puts the space there, and so can your own layout.
+
+</Section>
+
+<Section title="Your own picture">
+
+Put any picture inside: `<img>`, `<picture>`, `<video>`, `<svg>`, or the `Image` of Next.js or Astro.
+
+```tsx
+<Figure caption="The great wave, about 1831." credit="Katsushika Hokusai">
+  <img src="/wave.jpg" alt="A tall blue wave over three boats." width={1600} height={1075} />
+</Figure>
+```
+
+- Always give `width` and `height`. The browser then keeps the right space, and the text does not jump when the picture arrives.
+- In a column, a picture shrinks to fit but is never made larger than it is, because that makes it blurred. Use a file that is at
+  least 800px wide, or twice that for sharp screens.
+- To choose which part stays when a full picture is cropped, set `object-position` on it. An `<svg>` needs
+  `preserveAspectRatio="xMidYMid slice"` to be cropped too.
+- In Next.js, the `fill` option of `Image` does not work here, because the picture then has no height.
+
+</Section>
+
+<Section title="Writing">
+
+- **Caption:** say what it is, and when it was made if that matters. End it with a full stop, because the credit comes right
+  after it.
+- Put the titles of works in italics, with `<i>`.
+- **Credit:** the name of the maker, then the owner: "Rosa Bonheur, The Metropolitan Museum of Art".
+- **Description (`alt`):** say what can be seen, for people who cannot see it. Do not repeat the caption.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is the browser's own `<figure>`, and the caption is its name. Screen readers can say both.
+- The caption does not replace the description. Give each picture an `alt`, and each `<svg>` a `role="img"` and an `aria-label`.
+- When a picture is a link, its `alt` is the name of the link, so say where it goes.
+- A figure that closed is not read out either.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<figure>` also work, including `ref`, `className` and `style`.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-figure`, `np-figure-column`, `np-figure-full` and `np-figure-credit`.
+
+To put the credit on its own line:
+
+```css
+.np-figure-credit {
+  display: block;
+}
+```
+
+A rule for every picture on your site, such as `img { width: 100% }`, also changes the pictures in here.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/figure`. To see every state in Storybook, run `pnpm storybook` and open Figure, Every
+State.
+
+</Section>

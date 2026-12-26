@@ -1,0 +1,224 @@
+@layer newsprint.components {
+  .np-story-teaser {
+    position: relative;
+    min-width: 0;
+    color: var(--np-color-ink);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-base);
+    line-height: var(--np-line-height-base);
+  }
+
+  .np-story-teaser-frame img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+  }
+
+  .np-story-teaser-summary,
+  .np-story-teaser-details,
+  .np-story-teaser-more {
+    position: relative;
+  }
+
+  .np-story-teaser-summary > p,
+  .np-story-teaser-details > p {
+    margin: 0;
+  }
+
+  .np-story-teaser-details {
+    margin-block-start: var(--np-space-1);
+  }
+
+  .np-story-teaser-summary,
+  .np-story-teaser-summary + .np-story-teaser-details {
+    margin-block-start: var(--np-space-2);
+  }
+
+  .np-story-teaser-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--np-space-2);
+    margin-block-start: var(--np-space-3);
+  }
+
+  :where(.np-story-teaser-summary, .np-story-teaser-details) a:where(:not([class^="np-"])) {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--np-link-line-color, currentColor);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    :where(.np-story-teaser-summary, .np-story-teaser-details) a:where(:not([class^="np-"])):hover {
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  :where(.np-story-teaser-summary, .np-story-teaser-details) a:where(:not([class^="np-"])):active {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: var(--np-line-current-width);
+  }
+
+  :where(.np-story-teaser-summary, .np-story-teaser-details) a:where(:not([class^="np-"])):focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+  }
+
+  .np-story-teaser-picture > .np-story-teaser-frame {
+    margin-block-end: var(--np-space-4);
+  }
+
+  .np-story-teaser-picture .np-heading {
+    max-width: 15em;
+  }
+
+  .np-story-teaser-row {
+    padding-block-start: var(--np-space-3);
+    border-block-start: var(--np-line-width) solid var(--np-color-line);
+  }
+
+  .np-story-teaser-row[data-picture] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(var(--np-space-24), 30%);
+    column-gap: var(--np-layout-gutter);
+    align-items: start;
+  }
+
+  .np-story-teaser-row > .np-story-teaser-frame {
+    grid-area: 1 / 2;
+  }
+
+  .np-story-teaser-row > .np-story-teaser-words {
+    grid-area: 1 / 1;
+  }
+
+  .np-story-teaser-columns {
+    display: grid;
+    grid-template: "words" / minmax(0, 1fr);
+  }
+
+  .np-story-teaser-columns > .np-story-teaser-frame {
+    position: relative;
+    grid-area: picture;
+    overflow: hidden;
+  }
+
+  .np-story-teaser-columns > .np-story-teaser-frame img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .np-story-teaser-columns > .np-story-teaser-words {
+    --np-story-teaser-margin: max(var(--np-layout-margin), (100cqi - var(--np-layout-max-width)) / 2);
+    display: flex;
+    flex-direction: column;
+    grid-area: words;
+    padding: var(--np-space-12) var(--np-story-teaser-margin) var(--np-space-8);
+  }
+
+  .np-story-teaser-lead[data-picture] > .np-story-teaser-columns {
+    grid-template: "picture words" / minmax(0, 7fr) minmax(0, 5fr);
+    min-height: min(46.25rem, 100cqi * 7 / 12 / var(--np-story-ratio));
+  }
+
+  .np-story-teaser-opinion[data-picture] > .np-story-teaser-columns {
+    grid-template: "words picture" / minmax(0, 7fr) minmax(0, 5fr);
+    min-height: 30rem;
+  }
+
+  .np-story-teaser-lead .np-heading {
+    margin-block-start: auto;
+  }
+
+  .np-story-teaser-lead .np-story-teaser-summary {
+    margin-block-start: var(--np-space-4);
+  }
+
+  .np-story-teaser-columns .np-story-teaser-details {
+    margin-block-start: var(--np-space-3);
+  }
+
+  .np-story-teaser-opinion .np-story-teaser-words {
+    padding-block-end: var(--np-space-12);
+  }
+
+  .np-story-teaser-opinion .np-heading + * {
+    margin-block-start: auto;
+    padding-block-start: var(--np-space-8);
+  }
+
+  @container np-layout (min-width: 53.76rem) {
+    .np-story-teaser-lead[data-picture] > .np-story-teaser-columns > .np-story-teaser-words {
+      padding-inline-start: var(--np-space-8);
+    }
+
+    .np-story-teaser-opinion[data-picture] > .np-story-teaser-columns > .np-story-teaser-words {
+      padding-inline-end: var(--np-space-8);
+    }
+  }
+
+  @container np-layout (max-width: 53.75rem) {
+    .np-story-teaser-lead[data-picture] > .np-story-teaser-columns {
+      grid-template: "picture" "words" / minmax(0, 1fr);
+      min-height: 0;
+    }
+
+    .np-story-teaser-lead > .np-story-teaser-columns > .np-story-teaser-words {
+      padding-block: var(--np-space-6);
+    }
+
+    .np-story-teaser-lead .np-story-teaser-frame {
+      aspect-ratio: max(var(--np-story-ratio), 1);
+    }
+
+    .np-story-teaser-opinion[data-picture] > .np-story-teaser-columns {
+      grid-template: "words" "picture" / minmax(0, 1fr);
+      min-height: 0;
+    }
+
+    .np-story-teaser-opinion > .np-story-teaser-columns > .np-story-teaser-words {
+      padding-block: var(--np-space-8);
+    }
+
+    .np-story-teaser-opinion .np-story-teaser-frame {
+      height: max(15rem, 46cqi);
+    }
+  }
+
+  /* These sizes follow the window, so a narrow place in a wide window gets the phone sizes. */
+  @media (min-width: 53.75rem) {
+    @container np-layout (max-width: 53.75rem) {
+      .np-story-teaser-lead .np-heading {
+        font-size: min(var(--np-text-lead), 2.5rem);
+      }
+
+      .np-story-teaser-opinion .np-heading {
+        font-size: min(var(--np-text-display), 2.625rem);
+      }
+    }
+  }
+
+  /* No gap, so the outline does not touch the words below. */
+  .np-story-teaser .np-heading a:not(.np-link):focus-visible {
+    outline-offset: 0;
+  }
+
+  .np-story-teaser:not([data-picture]) .np-story-teaser-frame {
+    display: none;
+  }
+
+  /* The headline's link also covers the picture. What comes after it lies on top, so its words and links still work. */
+  .np-story-teaser[data-picture] .np-heading:has(> a:not(.np-link):only-child) {
+    position: static;
+  }
+
+  .np-story-teaser[data-picture] .np-heading > a:not(.np-link):only-child::after {
+    inset: 0;
+    height: auto;
+    translate: none;
+  }
+}

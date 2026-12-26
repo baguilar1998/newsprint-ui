@@ -1,0 +1,124 @@
+<Title summary="The card beside a work on a museum wall, with the work hanging next to it.">Artwork label</Title>
+
+<Poster art="poster" caption="A working label, at its real size. On a wide page the work takes eight of twelve columns." scale={0.25}>
+  <LargeLabel />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="picture" title="With a picture" option="picture">
+
+The work hangs on wall grey, from one edge of the page to the other. It is shown whole, at most 800px high, and never larger than
+it is. On a wide page the label hangs beside it. Here, and on a phone, it goes under it.
+
+</Work>
+
+<Work name="unknown-artist" title="Unknown artist" option="artistDetails">
+
+Leave out what you do not know. Nothing empty is drawn.
+
+</Work>
+
+<Work name="no-picture" title="Without a picture" option="title, artist, artistDetails, children">
+
+Only the words, straight on the page, with no box around them. On a wide page they start at the fifth column, above the facts. If a
+picture does not load, the label looks like this too.
+
+</Work>
+
+<Work name="another-language" title="Another language" option="title">
+
+Mark the words with `lang`, so that a screen reader says them right.
+
+</Work>
+
+<Work name="picture-link" title="A picture that opens" option="picture">
+
+Put your own link or button around the picture. It has no look of its own, only a focus outline.
+
+</Work>
+
+<Work name="actions" title="Buttons" option="actions">
+
+For a few buttons under the text, such as Save.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it at the top of the page about one work. Its title is the heading of the page.
+- For several works on one page, use one for each, and give them `level={2}`.
+- For the date, size and collection, use ArtworkFacts under it.
+- For a picture inside an article, use Figure.
+- Put it straight on the page. It brings its own side margin.
+- **It never wears a category colour,** so nothing competes with the work. Do not put it in a block. If a block is around it, it
+  keeps its own white page and grey wall.
+
+</Section>
+
+<Section title="The picture">
+
+- Give the `<img>` its `width` and `height`. They keep its place while it loads, so the page does not jump.
+- `srcSet`, `<picture>`, the `Image` of Next.js and a drawn `<svg>` all work.
+- If a picture does not load, its place closes and the wall goes away. This needs JavaScript. Everything else works without it.
+
+</Section>
+
+<Section title="Writing">
+
+- **Title:** as the museum writes it, without quotation marks.
+- **Artist:** the full name. Leave it out when nobody knows it.
+- **Details:** where they are from and when they lived: "French, 1839–1906".
+- **Text:** one or two short paragraphs. Say what to look at, not how important it is.
+
+</Section>
+
+<Section title="Accessibility">
+
+- The title is a real heading. The page needs one `h1`, so change `level` when the label is not the subject of the page.
+- Describe the picture in `alt`. If it is inside a link or button, say what that does as well: "View larger: red apples".
+- The artist's link can be touched in an area 44px high.
+- If the picture does not load, its description goes too. Say what matters most about the work in the text.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<section>` also work, including `ref`, `className`, `style` and `id`.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-artwork-label`, `np-artwork-label-wall`, `np-artwork-label-picture`, `np-artwork-label-card`,
+`np-artwork-label-artist`, `np-artwork-label-artist-details`, `np-artwork-label-text` and `np-artwork-label-actions`.
+
+To use the label in a column that has its own margin, take the margin away:
+
+```tsx
+<ArtworkLabel style={{ "--np-layout-margin": "0px" }} title="Apples" />
+```
+
+For another wall colour, set `--np-light-wall` and `--np-dark-wall` on it or on the theme. `--np-color-wall` does not work here,
+because the label brings back the colours of the page.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/artwork-label`. To see every state in Storybook, run `pnpm storybook` and open
+ArtworkLabel, Every State.
+
+</Section>

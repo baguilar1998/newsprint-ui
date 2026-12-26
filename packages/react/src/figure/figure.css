@@ -1,0 +1,93 @@
+@layer newsprint.components {
+  .np-figure {
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .np-figure[hidden] {
+    display: none;
+  }
+
+  .np-figure :is(img, video):not(figcaption *),
+  .np-figure svg:not(figcaption *, button *, .np-icon) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .np-figure-full :is(img, video):not(figcaption *),
+  .np-figure-full svg:not(figcaption *, button *, .np-icon) {
+    width: 100%;
+    max-height: 780px;
+    object-fit: cover;
+  }
+
+  .np-figure a:has(img, svg):not(figcaption *) {
+    display: block;
+  }
+
+  .np-figure > figcaption {
+    max-width: var(--np-layout-article-width);
+    margin-block-start: var(--np-space-3);
+    color: var(--np-color-soft);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-small);
+    font-weight: var(--np-weight-text);
+    line-height: var(--np-line-height-small);
+    letter-spacing: normal;
+    text-align: start;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+
+  .np-figure-full > figcaption {
+    max-width: none;
+  }
+
+  .np-figure-full > figcaption > * {
+    grid-column: var(--np-grid-text-column) / span 6;
+    max-width: var(--np-layout-article-width);
+  }
+
+  @container np-layout (max-width: 53.75rem) {
+    .np-figure-full > figcaption > * {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .np-figure figcaption a:not([class^="np-"]) {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--np-link-line-color, currentColor);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .np-figure a:has(img, svg):not(figcaption *):focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+    outline-offset: var(--np-focus-gap);
+    box-shadow: 0 0 0 var(--np-focus-gap) var(--np-color-focus-ring, transparent);
+  }
+
+  .np-figure-full a:has(img, svg):not(figcaption *):focus-visible {
+    outline-offset: calc(-1 * var(--np-focus-width));
+    box-shadow: none;
+  }
+
+  .np-figure-full a:focus-visible :is(img, svg):not(figcaption *) {
+    outline: var(--np-focus-width) solid var(--np-color-page);
+    outline-offset: calc(-2 * var(--np-focus-width));
+  }
+
+  @media (hover: hover) {
+    .np-figure figcaption a:not([class^="np-"]):hover {
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .np-figure figcaption a:not([class^="np-"]):focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+  }
+}

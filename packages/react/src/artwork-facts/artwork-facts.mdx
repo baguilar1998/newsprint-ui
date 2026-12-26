@@ -1,0 +1,133 @@
+<Title summary="Short facts about a work, a recipe or a show, with the name on the left and the value on the right.">Artwork facts</Title>
+
+<Poster art="poster" caption="A list of facts, shown larger than life. Each one gets a line." scale={0.5}>
+  <LargeFacts />
+</Poster>
+
+<h2 id="options">Options</h2>
+
+<Gallery>
+
+<Work name="basic" title="Names and values" option="Fact, name">
+
+Put a `Fact` in it for each thing worth knowing. The lines come by themselves.
+
+</Work>
+
+<Work name="missing-facts" title="Missing facts" option="Fact with nothing in it">
+
+A fact without a value leaves no row and no line, so you need no check of your own. The number 0 is a value.
+
+</Work>
+
+<Work name="several-values" title="Several values" option="ul or br inside">
+
+Use one Fact for each name. Put several values in a `<ul>`, and break one value over two lines with `<br />`.
+
+</Work>
+
+<Work name="with-links" title="Links" option="a or Link inside">
+
+Put your own link in the value. A link that is alone can be pressed across the height of its row.
+
+</Work>
+
+<Work name="a-recipe" title="A recipe" option="any facts">
+
+The names are yours, so it suits a recipe, a book or a show too.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+Inside a block, the words and lines change to colours that work on it.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it for short facts that people look up: date, medium, size, collection, credit and number.
+- Put a heading above it, such as "Details". `PageSection` puts one beside it.
+- For numbers that people compare, in rows and columns, use a table.
+- For the words on the wall beside a picture, use `ArtworkLabel`.
+- It has no space around it. It fills its place, up to the width of an article.
+
+```tsx
+<PageSection title="Details">
+  <ArtworkFacts>
+    <Fact name="Date">1893</Fact>
+  </ArtworkFacts>
+</PageSection>
+```
+
+If every fact is missing, nothing is drawn. The heading above it is yours to leave out.
+
+</Section>
+
+<Section title="Missing facts">
+
+A Fact draws nothing for `null`, `undefined`, `true`, `false`, an empty string, only spaces, or an empty array.
+
+It cannot look inside a component or a fragment. If `<Price />` returns `null`, the row is still there with an empty value. Decide
+outside it:
+
+```tsx
+<Fact name="Price">{price && <Price value={price} />}</Fact>
+```
+
+</Section>
+
+<Section title="Writing">
+
+- Keep a name to one or two words, in sentence case, with no colon: "Medium".
+- Put the fact that most people look for first, and keep the same order on every page.
+- Write the unit with the number: "138 × 99 cm".
+- A value is not a sentence, so it needs no full stop.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is the browser's own list of names and values, a `<dl>`, so each value belongs to its name.
+- It needs no JavaScript in the browser.
+- When the reader makes text much larger, or the space is very narrow, each value goes under its name.
+- Copied facts keep each name and value on its own line.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+ArtworkFacts has no options of its own. All attributes of a normal `<dl>` work, including `ref`, `className` and `style`.
+
+</Section>
+
+<Section title="Props of Fact">
+
+What you put inside is the value. All attributes of a normal `<div>` also work.
+
+<Props of="Fact" />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-artwork-facts` and `np-fact`.
+
+To let the list fill a wider place, set `max-width: none` on it.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/artwork-facts`. To see every state in Storybook, run `pnpm storybook` and open Artwork
+facts, Every State.
+
+</Section>

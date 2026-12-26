@@ -1,0 +1,106 @@
+@layer newsprint.components {
+  .np-artwork-facts {
+    display: grid;
+    grid-template-columns: minmax(min-content, 1fr) minmax(0, 3fr);
+    align-content: start;
+    column-gap: var(--np-layout-gutter);
+    max-inline-size: var(--np-layout-article-width);
+    min-inline-size: 0;
+    margin: 0;
+    color: var(--np-color-ink);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-base);
+    font-weight: var(--np-weight-text);
+    line-height: var(--np-line-height-base);
+    letter-spacing: normal;
+  }
+
+  .np-artwork-facts:empty {
+    display: none;
+  }
+
+  .np-fact {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    padding-block: var(--np-space-3);
+    border-block-start: var(--np-line-width) solid var(--np-color-line);
+  }
+
+  .np-fact:last-child {
+    border-block-end: var(--np-line-width) solid var(--np-color-line);
+  }
+
+  .np-fact > dt {
+    max-inline-size: 40cqi;
+    color: var(--np-color-soft);
+    overflow-wrap: break-word;
+  }
+
+  .np-fact > dd {
+    min-inline-size: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .np-fact > dd > :is(p, ul):not([class^="np-"]) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .np-fact > dd > p + p:not([class^="np-"]) {
+    margin-block-start: var(--np-space-3);
+  }
+
+  .np-fact a:not([class^="np-"]) {
+    position: relative;
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--np-link-line-color, currentColor);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .np-fact :is(dd, li) > a:only-child:not([class^="np-"])::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--np-space-3)) 0;
+  }
+
+  .np-fact li:has(> a:only-child:not([class^="np-"])) + li,
+  .np-fact li + li:has(> a:only-child:not([class^="np-"])) {
+    margin-block-start: var(--np-space-6);
+  }
+
+  @media (hover: hover) {
+    .np-fact a:not([class^="np-"]):hover {
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .np-fact a:not([class^="np-"]):active {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 3px;
+  }
+
+  .np-fact a:not([class^="np-"]):focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+  }
+
+  @container np-layout (max-width: 16rem) {
+    .np-fact {
+      display: block;
+    }
+
+    .np-fact > dt {
+      max-inline-size: none;
+      overflow-wrap: anywhere;
+    }
+
+    .np-fact > dd {
+      margin-block-start: var(--np-space-1);
+    }
+  }
+}

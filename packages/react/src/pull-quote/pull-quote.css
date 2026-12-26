@@ -1,0 +1,98 @@
+@layer newsprint.components {
+  .np-pull-quote,
+  .np-pull-quote > .np-grid {
+    margin: 0;
+  }
+
+  .np-pull-quote > :first-child {
+    padding-block-start: var(--np-space-16);
+  }
+
+  .np-pull-quote > :last-child {
+    padding-block-end: var(--np-space-16);
+  }
+
+  .np-pull-quote-words,
+  .np-pull-quote-source {
+    grid-column: 1 / -2;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .np-pull-quote-words {
+    font-family: var(--np-font-headline);
+    font-size: var(--np-text-display);
+    font-weight: var(--np-weight-display);
+    line-height: var(--np-line-height-display);
+    letter-spacing: var(--np-letter-spacing-display);
+    text-wrap: balance;
+  }
+
+  .np-pull-quote-words > p {
+    margin: 0;
+  }
+
+  .np-pull-quote-long .np-pull-quote-words {
+    font-size: var(--np-text-lead);
+    line-height: var(--np-line-height-lead);
+  }
+
+  .np-pull-quote-source {
+    margin-block-start: var(--np-space-6);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-base);
+    font-weight: var(--np-weight-text);
+    line-height: var(--np-line-height-base);
+    letter-spacing: normal;
+  }
+
+  .np-pull-quote a:not([class^="np-"]) {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    .np-pull-quote a:not([class^="np-"]):hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .np-pull-quote a:not([class^="np-"]):active {
+    text-decoration-thickness: var(--np-line-current-width);
+  }
+
+  .np-pull-quote a:not([class^="np-"]):focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+  }
+
+  @container np-layout (max-width: 53.75rem) {
+    .np-pull-quote > :first-child {
+      padding-block-start: var(--np-space-12);
+    }
+
+    .np-pull-quote > :last-child {
+      padding-block-end: var(--np-space-12);
+    }
+
+    .np-pull-quote-words,
+    .np-pull-quote-source {
+      grid-column: 1 / -1;
+    }
+
+    /* The display size follows the window, so a narrow column on a wide screen needs its own limit: 42px. */
+    .np-pull-quote-words {
+      font-size: min(var(--np-text-display), 1.3125 * var(--np-text-heading));
+    }
+
+    .np-pull-quote-long .np-pull-quote-words {
+      font-size: var(--np-text-heading);
+      line-height: var(--np-line-height-heading);
+    }
+
+    .np-pull-quote-source {
+      margin-block-start: var(--np-space-4);
+    }
+  }
+}

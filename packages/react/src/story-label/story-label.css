@@ -1,0 +1,77 @@
+@layer newsprint.components {
+  .np-story-label {
+    overflow-wrap: anywhere;
+  }
+
+  .np-story-label:has(> .np-link-standalone) {
+    display: inline-flex;
+    align-items: baseline;
+    max-width: 100%;
+  }
+
+  .np-story-label > .np-link-standalone {
+    flex-shrink: 1;
+  }
+
+  .np-story-label-square + .np-link-standalone:focus-visible {
+    outline-offset: 0;
+    box-shadow: none;
+  }
+
+  .np-story-label-square {
+    position: relative;
+    padding-inline-start: 1.15em;
+    background-color: transparent;
+  }
+
+  /* Not an inline-block: browsers would end a line between it and the name. */
+  .np-story-label-square::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 0.75em;
+    block-size: 0.75em;
+    margin-block: auto;
+    background-color: var(--np-color-block);
+    print-color-adjust: exact;
+  }
+
+  .np-story-label-square::after {
+    content: "\2060";
+  }
+
+  [data-np-block] .np-story-label-square {
+    display: none;
+  }
+
+  .np-story-label a:not([class^="np-"]) {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--np-link-line-color, currentColor);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    .np-story-label a:not([class^="np-"]):hover {
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .np-story-label a:not([class^="np-"]):active {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 3px;
+  }
+
+  .np-story-label a:not([class^="np-"]):focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+  }
+
+  @media (forced-colors: active) {
+    .np-story-label-square {
+      display: none;
+    }
+  }
+}

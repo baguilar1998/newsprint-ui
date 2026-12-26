@@ -1,0 +1,171 @@
+@layer newsprint.components {
+  .np-artwork-label-wall {
+    row-gap: var(--np-space-4);
+    align-items: end;
+    padding-block: var(--np-space-12);
+    color: var(--np-color-ink);
+  }
+
+  .np-artwork-label-wall:has(> .np-artwork-label-picture:not([hidden])) {
+    background-color: var(--np-color-wall);
+  }
+
+  .np-artwork-label-picture {
+    grid-column: 1 / 9;
+    min-width: 0;
+  }
+
+  .np-artwork-label-picture[hidden] {
+    display: none;
+  }
+
+  .np-artwork-label-picture img,
+  .np-artwork-label-picture > svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    max-height: 50rem;
+    margin-inline: auto;
+    object-fit: contain;
+  }
+
+  .np-artwork-label-picture > :is(a, button):not([class^="np-"]) {
+    display: block;
+    box-sizing: border-box;
+    width: fit-content;
+    min-width: var(--np-control-size);
+    max-width: 100%;
+    min-height: var(--np-control-size);
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .np-artwork-label-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-column: 5 / 12;
+    gap: var(--np-space-3);
+    max-width: var(--np-layout-article-width);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-base);
+    font-weight: var(--np-weight-text);
+    line-height: var(--np-line-height-base);
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .np-artwork-label-picture:not([hidden]) + .np-artwork-label-card {
+    grid-column: 9 / -1;
+    max-width: none;
+    padding: var(--np-space-6);
+    background-color: var(--np-color-page);
+  }
+
+  .np-artwork-label-artist,
+  .np-artwork-label-artist-details {
+    margin: 0;
+  }
+
+  .np-artwork-label-artist {
+    font-weight: var(--np-weight-control);
+  }
+
+  .np-artwork-label-artist-details {
+    color: var(--np-color-soft);
+  }
+
+  .np-artwork-label-artist + .np-artwork-label-artist-details {
+    margin-block-start: calc(-1 * var(--np-space-2));
+  }
+
+  .np-artwork-label-artist-details:not(:last-child) {
+    margin-block-end: var(--np-space-1);
+  }
+
+  .np-artwork-label-text {
+    font-family: var(--np-font-reading);
+    font-size: var(--np-text-reading);
+    line-height: var(--np-line-height-reading);
+    text-wrap: pretty;
+  }
+
+  .np-artwork-label-text > * {
+    margin-block: 0;
+  }
+
+  .np-artwork-label-text > * + * {
+    margin-block-start: var(--np-space-3);
+  }
+
+  .np-artwork-label-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--np-space-2);
+  }
+
+  .np-artwork-label :is(.np-artwork-label-text, .np-artwork-label-actions):empty {
+    display: none;
+  }
+
+  .np-artwork-label-artist > a:only-child {
+    position: relative;
+    display: inline-block;
+    min-width: var(--np-control-size);
+    max-width: 100%;
+  }
+
+  .np-artwork-label-artist > a:only-child::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: max(100%, var(--np-control-size));
+    translate: 0 -50%;
+  }
+
+  .np-artwork-label-card > :is(p, .np-artwork-label-text) a:not([class^="np-"]) {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--np-link-line-color, currentColor);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    .np-artwork-label-card > :is(p, .np-artwork-label-text) a:not([class^="np-"]):hover {
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .np-artwork-label-card > :is(p, .np-artwork-label-text) a:not([class^="np-"]):active {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 3px;
+  }
+
+  .np-artwork-label-card > :is(p, .np-artwork-label-text) a:not([class^="np-"]):focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+  }
+
+  .np-artwork-label-picture > :is(a, button):not([class^="np-"]):focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+    outline-offset: var(--np-focus-gap);
+    box-shadow: 0 0 0 var(--np-focus-gap) var(--np-color-focus-ring, transparent);
+  }
+
+  @container np-layout (max-width: 53.75rem) {
+    .np-artwork-label-wall {
+      padding-block: var(--np-space-6) var(--np-space-4);
+    }
+
+    .np-artwork-label-picture,
+    .np-artwork-label-card,
+    .np-artwork-label-picture:not([hidden]) + .np-artwork-label-card {
+      grid-column: 1 / -1;
+    }
+  }
+}

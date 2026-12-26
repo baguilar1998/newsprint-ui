@@ -41,6 +41,98 @@ interface SharedProps {
 }
 
 const components: Record<ComponentName, (props: SharedProps) => ReactElement> = {
+  Accordion: (props) => (
+    <library.Accordion {...props}>
+      <library.AccordionItem title="Tickets">Free on Sundays.</library.AccordionItem>
+    </library.Accordion>
+  ),
+  AccordionItem: (props) => (
+    <library.AccordionItem title="Tickets" {...props}>
+      Free on Sundays.
+    </library.AccordionItem>
+  ),
+  ArticleHeader: (props) => <library.ArticleHeader title="After the wave" {...props} />,
+  ArticleText: (props) => (
+    <library.ArticleText {...props}>
+      <p>A deep blue.</p>
+    </library.ArticleText>
+  ),
+  ArtworkFacts: (props) => (
+    <library.ArtworkFacts {...props}>
+      <library.Fact name="Date">1893</library.Fact>
+    </library.ArtworkFacts>
+  ),
+  ArtworkLabel: (props) => <library.ArtworkLabel title="Apples" {...props} />,
+  Breadcrumbs: (props) => (
+    <library.Breadcrumbs current="Apples" {...props}>
+      <a href="#works">Works</a>
+    </library.Breadcrumbs>
+  ),
+  Byline: (props) => <library.Byline authors="Ines Calloway" {...props} />,
+  Dialog: (props) => (
+    <library.Dialog title="Share" {...props}>
+      Copy the link.
+    </library.Dialog>
+  ),
+  DialogActions: (props) => <library.DialogActions {...props}>Buttons</library.DialogActions>,
+  Fact: (props) => (
+    <library.ArtworkFacts>
+      <library.Fact name="Date" {...props}>
+        1893
+      </library.Fact>
+    </library.ArtworkFacts>
+  ),
+  Figure: (props) => (
+    <library.Figure caption="A deep blue wave." {...props}>
+      <svg aria-hidden="true" />
+    </library.Figure>
+  ),
+  PageSection: (props) => <library.PageSection title="More stories" {...props} />,
+  PullQuote: (props) => <library.PullQuote {...props}>The blue made the distance possible.</library.PullQuote>,
+  SiteFooter: (props) => <library.SiteFooter name="Proof" {...props} />,
+  SiteHeader: (props) => (
+    <library.SiteHeader name={<a href="#front">Proof</a>} {...props}>
+      <a href="#stories">Stories</a>
+    </library.SiteHeader>
+  ),
+  StoryGrid: (props) => (
+    <library.StoryGrid {...props}>
+      <library.StoryTeaser title={<a href="#story">After the wave</a>} />
+    </library.StoryGrid>
+  ),
+  StoryLabel: (props) => <library.StoryLabel {...props}>Printmaking</library.StoryLabel>,
+  StoryTeaser: (props) => <library.StoryTeaser title={<a href="#story">After the wave</a>} {...props} />,
+  Tab: (props) => (
+    <library.Tabs defaultValue="works">
+      <library.TabList label="The artist">
+        <library.Tab value="works" {...props}>
+          Works
+        </library.Tab>
+      </library.TabList>
+    </library.Tabs>
+  ),
+  TabList: (props) => (
+    <library.Tabs defaultValue="works">
+      <library.TabList label="The artist" {...props}>
+        <library.Tab value="works">Works</library.Tab>
+      </library.TabList>
+    </library.Tabs>
+  ),
+  TabPanel: (props) => (
+    <library.Tabs defaultValue="works">
+      <library.TabPanel value="works" {...props}>
+        Forty prints.
+      </library.TabPanel>
+    </library.Tabs>
+  ),
+  Tabs: (props) => (
+    <library.Tabs defaultValue="works" {...props}>
+      <library.TabList label="The artist">
+        <library.Tab value="works">Works</library.Tab>
+      </library.TabList>
+      <library.TabPanel value="works">Forty prints.</library.TabPanel>
+    </library.Tabs>
+  ),
   AlertIcon: (props) => <library.AlertIcon {...props} />,
   Button: (props) => <Button {...props}>Save</Button>,
   Checkbox: (props) => <Checkbox {...props}>Send me the newsletter</Checkbox>,

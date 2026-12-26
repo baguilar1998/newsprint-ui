@@ -1,0 +1,86 @@
+@layer newsprint.components {
+  .np-byline {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--np-space-1);
+    align-content: start;
+    color: var(--np-color-soft);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-base);
+    font-weight: var(--np-weight-text);
+    line-height: var(--np-line-height-base);
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .np-byline:empty {
+    display: none;
+  }
+
+  .np-byline > * {
+    margin: 0;
+  }
+
+  .np-byline-authors {
+    color: var(--np-color-ink);
+    font-weight: var(--np-weight-control);
+  }
+
+  .np-byline a:not(.np-button, .np-link-standalone) {
+    margin-block: calc(-1 * var(--np-space-1));
+    padding-block: var(--np-space-1);
+  }
+
+  .np-byline a:not([class^="np-"]) {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--np-link-line-color, currentColor);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    .np-byline a:not([class^="np-"]):hover {
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .np-byline a:not([class^="np-"]):active {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: var(--np-line-current-width);
+  }
+
+  .np-byline a:not([class^="np-"]):focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+    outline-offset: 0;
+  }
+
+  .np-byline-authors:not(:has(+ a:not(.np-button), + * a:not(.np-button))) > a:only-child {
+    position: relative;
+  }
+
+  .np-byline-authors:not(:has(+ a:not(.np-button), + * a:not(.np-button))) > a:only-child::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    inline-size: max(100%, var(--np-control-size));
+    block-size: max(100%, var(--np-control-size));
+    translate: 0 -50%;
+  }
+
+  .np-byline > :has(> .np-button) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--np-space-2);
+  }
+
+  .np-byline > .np-button {
+    justify-self: start;
+  }
+
+  .np-byline > * + :is(.np-button, :has(> .np-button)) {
+    margin-block-start: calc(var(--np-space-3) - var(--np-space-1));
+  }
+}

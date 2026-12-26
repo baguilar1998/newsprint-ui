@@ -1,0 +1,122 @@
+<Title summary="The body of an article. It gives plain HTML the right type, space and width.">Article text</Title>
+
+<Poster art="poster" scale={0.3} caption="A working ArticleText, with a byline beside it. Everything in it is plain HTML.">
+  <LargeArticle />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="words" title="Plain HTML" option="children">
+
+Write normal paragraphs, headings, lists, links, quotations, tables and code, or let MDX write them. They need no class names and no
+components.
+
+</Work>
+
+<Work name="aside" title="Something beside the text" option="aside">
+
+A byline, a date or buttons. On a wide page it stands to the left of the first lines. In a narrow space, such as this one, it comes
+first.
+
+</Work>
+
+<Work name="break" title="A break" option="<hr>">
+
+Three small squares, where the story changes its subject. In Markdown, write three dashes.
+
+</Work>
+
+<Work name="from-a-cms" title="From a CMS" option="dangerouslySetInnerHTML">
+
+For a site that gets its article as one piece of HTML. Clean that HTML first, because React does not. You can also put it in one
+element of your own, inside ArticleText.
+
+</Work>
+
+<Work name="picture-and-quote" title="Pictures and pull quotes" option="<Figure>, <PullQuote>">
+
+They find their own place. A picture is wider than the text. A full picture and a pull quote run from edge to edge.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it once in an article, below the article header. Give it the full width of the page, because it has its own side margin.
+- For one paragraph or a caption somewhere else, use `Text`.
+- For words that should stand out, use a pull quote. A `<blockquote>` is quiet, and belongs to the text.
+- For facts in rows, use `ArtworkFacts`. A `<dl>` here is a short list of terms.
+- For parts that open and close, use an accordion.
+
+</Section>
+
+<Section title="Writing">
+
+- Keep paragraphs short, with one idea in each.
+- Use headings for parts of the article, and breaks only where a heading would say too much.
+- Use italics only for titles of works and real emphasis.
+- Say where a link goes: "the Great Wave", not "click here".
+
+</Section>
+
+<Section title="Accessibility">
+
+- Start with `<h2>`, because the title of the article is the `<h1>`. Do not skip a level.
+- Lines are at most 640px wide, and paragraphs keep their line height with notes and code in them.
+- Links are always underlined. Focus shows a 3px outline.
+- Wide tables and long code scroll inside their own box. Give them `tabIndex={0}`, or `tabindex="0"` in HTML, so that people without
+  a mouse can scroll them in every browser.
+- The aside is read out before the text, as on a phone.
+- A break is read out as a separator.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<div>` also work, including `ref`, `className`, `style` and `lang`. `dangerouslySetInnerHTML` fills the
+text, and cannot be used together with children.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. That is also true for a reset that is not in
+a layer: `p { margin: 0 }` removes the space between paragraphs here too.
+
+The class names stay the same between versions: `np-article-text`, `np-article-text-aside` and `np-article-text-content`. Elements with a
+class name that starts with `np-` keep their own look. Your own classes add to the look of a plain element.
+
+Load the bold and the italic of your reading font too. Without them, the browser makes its own, which is less clear.
+
+<More title="Variables that change article text">
+
+| Variable | Changes |
+|---|---|
+| `--np-font-reading`, `--np-font-headline`, `--np-font-control` | Text, headings, and captions and tables |
+| `--np-text-reading`, `--np-line-height-article` | Text size and line height |
+| `--np-text-heading`, `--np-text-large` | Size of `<h2>` and `<h3>` |
+| `--np-layout-article-width` | The widest line |
+| `--np-layout-margin`, `--np-layout-max-width`, `--np-layout-gutter` | The grid of the page |
+| `--np-link-line-color` | Underline of links |
+| `--np-color-block`, `--np-color-on-block` | Marked words |
+
+</More>
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/article-text`. To see every state in Storybook, run `pnpm storybook` and open ArticleText, Every
+State.
+
+</Section>

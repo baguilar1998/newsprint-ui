@@ -1,0 +1,96 @@
+@layer newsprint.components {
+  .np-article-header {
+    color: var(--np-color-ink);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-base);
+    line-height: var(--np-line-height-base);
+  }
+
+  .np-article-header > .np-grid {
+    row-gap: var(--np-space-6);
+    padding-block: var(--np-space-12) var(--np-space-8);
+  }
+
+  .np-article-header > .np-grid > * {
+    grid-column: 1 / 12;
+    min-width: 0;
+  }
+
+  .np-article-header > .np-grid > :is(.np-article-header-summary, .np-article-header-details) {
+    grid-column: 5 / 11;
+  }
+
+  .np-article-header-details {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--np-space-4) var(--np-space-2);
+    max-width: var(--np-layout-article-width);
+    overflow-wrap: anywhere;
+  }
+
+  .np-article-header-details > :where(p, div, ul, ol, dl) {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  .np-article-header > .np-grid > :empty {
+    display: none;
+  }
+
+  :where(.np-article-header > .np-grid > :not(.np-heading)) a:where(:not([class^="np-"])) {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--np-link-line-color, currentColor);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    :where(.np-article-header > .np-grid > :not(.np-heading)) a:where(:not([class^="np-"])):hover {
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  :where(.np-article-header > .np-grid > :not(.np-heading)) a:where(:not([class^="np-"])):active {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 3px;
+  }
+
+  :where(.np-article-header > .np-grid > :not(.np-heading)) a:where(:not([class^="np-"])):focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+  }
+
+  @container np-layout (max-width: 53.75rem) {
+    .np-article-header > .np-grid {
+      row-gap: var(--np-space-4);
+      padding-block: var(--np-space-6);
+    }
+
+    .np-article-header > .np-grid > :is(*, .np-article-header-summary, .np-article-header-details) {
+      grid-column: 1 / -1;
+    }
+
+    /* Not in Safari, the only one with its own limits: there, a word sticks out when no hyphen fits. */
+    @supports (hyphenate-limit-chars: 12 4 4) and (not (-webkit-hyphenate-limit-before: 4)) {
+      .np-article-header :is(.np-heading, .np-article-header-summary) {
+        hyphens: auto;
+        hyphenate-limit-chars: 12 4 4;
+      }
+    }
+  }
+
+  /* Title sizes follow the window, so a narrow place in a wide window gets the phone sizes. */
+  @media (min-width: 53.75rem) {
+    @container np-layout (max-width: 53.75rem) {
+      .np-article-header .np-heading-title {
+        font-size: min(var(--np-text-title), 2.75rem);
+      }
+
+      .np-article-header .np-heading-lead {
+        font-size: min(var(--np-text-lead), 2.5rem);
+      }
+    }
+  }
+}

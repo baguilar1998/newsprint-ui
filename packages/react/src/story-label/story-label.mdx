@@ -1,0 +1,125 @@
+<Title summary="Names a story's category, with a small square of its colour.">Story label</Title>
+
+<Poster art="poster" caption="A working label, shown much larger than life. The square belongs to the name.">
+  <LargeLabel />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="basic" title="With its colour" option={'block="blue"'}>
+
+Names one of the block colours. The square is as large as a capital letter, and never sits at the end of a line without its word.
+
+</Work>
+
+<Work name="no-colour" title="Without a colour" option="StoryLabel">
+
+For a category that has no colour, or a site that uses none. There is only the word, and no gap before it.
+
+</Work>
+
+<Work name="link" title="A link on its own" option="<TextLink>">
+
+Put a standalone `TextLink` inside for a label above a headline. The word is at least 44px high, so it is easy to press.
+
+</Work>
+
+<Work name="in-a-line" title="In a line" option="<a>">
+
+The label takes the font, size and colour of the words around it. A plain link inside is underlined, like any link in a sentence.
+
+</Work>
+
+<Work name="every-colour" title="Every colour" option="block">
+
+These ten come with `newsprint-ui/categories.css`. Your site decides what each one stands for.
+
+</Work>
+
+<Work name="your-own-colour" title="Your own colour" option="--np-color-block">
+
+Name a colour once in your CSS. It then works here, and on every block. Check that dark text is readable on it.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+The square goes away. On its own colour nobody would see it, and on another it would be a second bright colour. The name stays.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it to say what kind of story this is: above a headline, or in the small line under one.
+- Give each category one colour, and use the same one on every page.
+- One label per story. For several topics, use a `TagList`.
+- For news such as "Sold out" or "New", write a word in the text. The colours here stand for categories only.
+
+</Section>
+
+<Section title="With a router">
+
+Put the router's own link inside. Alone, give it `linkClass({ variant: "standalone" })`. In a line, it needs nothing.
+
+```tsx
+import { linkClass, StoryLabel } from "newsprint-ui";
+import { Link } from "react-router";
+
+<StoryLabel block="orange">
+  <Link className={linkClass({ variant: "standalone" })} to="/painting">Painting</Link>
+</StoryLabel>
+```
+
+</Section>
+
+<Section title="Writing">
+
+- Use the category's name and nothing else: "Printmaking", not "Category: Printmaking".
+- One or two words, in sentence case.
+- Write it the same way everywhere, also in your menu.
+
+</Section>
+
+<Section title="Accessibility">
+
+- The name is always there. The square is decoration, too pale to be the only sign, and it is not read out.
+- Without a name, nothing is shown at all, so a square never stands alone.
+- A plain link in a line is as high as the line. WCAG allows that. Alone, use a standalone link, which is at least 44px high.
+- In high contrast mode there is no square, and no gap in its place.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<span>` also work, including `ref`, `className`, `style` and `onClick`.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-story-label` and `np-story-label-square`.
+
+The label has no font or size of its own, so set those on the text around it. The square grows with the text.
+
+The square's colour is `--np-color-block`. An unknown name, or a page without `categories.css`, gives the theme's plain block colour.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/story-label`. To see every state in Storybook, run `pnpm storybook` and open Story label,
+Every State.
+
+</Section>

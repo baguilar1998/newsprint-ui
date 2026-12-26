@@ -1,0 +1,125 @@
+<Title summary="One strong sentence from an article, very large on a block of colour.">Pull quote</Title>
+
+<Poster art="poster" scale={0.25} caption="A working PullQuote, in its largest size, display.">
+  <LargePullQuote />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="basic" title="A sentence" option="<PullQuote>">
+
+Without options, it wears the theme's own block colour. It fills the width that it is given.
+
+</Work>
+
+<Work name="block" title="Colour" option={'block="pink"'}>
+
+The colour of the article's category. Use the same one as at the top of the article.
+
+</Work>
+
+<Work name="source" title="Source" option="source">
+
+For a quotation by somebody. Say who, and where it comes from. A link works here too.
+
+</Work>
+
+<Work name="long" title="A long quote" option="children">
+
+A quote of more than 70 characters is set smaller by itself, so that it does not fill the screen.
+
+</Work>
+
+<Work name="repeated" title="Words from the article" option={'aria-hidden="true"'}>
+
+When the same words are in the text beside it, this keeps a screen reader from reading them twice.
+
+</Work>
+
+</Gallery>
+
+## Themes
+
+<Themes />
+
+<Section title="When to use it">
+
+- Use it to give a long article a pause. One is enough for most articles.
+- Put it near the place where the words are said, but not directly before or after them.
+- For a longer quotation that belongs to the text, use a normal `<blockquote>`.
+- For a new part of the article, use a heading. A pull quote is not one.
+- Several work as a wall, such as what readers said. Put them in your own grid, with space between them.
+- It has no space around it. The page or `ArticleText` decides that.
+
+</Section>
+
+<Section title="Writing">
+
+- Choose one sentence that makes sense on its own.
+- Keep it under 70 characters if you can.
+- Do not change the words. If you shorten them, check that they still mean the same.
+- Add quotation marks yourself when somebody said it. The component adds none, because they differ between languages.
+- In the source, write the name first: "Ruth Abara, in Letters".
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is a real quotation in a figure, and the source is the figure's caption.
+- **It is read out unless you hide it.** Set `aria-hidden="true"` when its words are also in the article. Leave it out when they are
+  only here, or some readers never get them.
+- Do not hide one with a link inside. The keyboard would still stop there. Its source is hidden too.
+- The words grow with the reader's own text size on a phone. On a wide screen they follow the width of the screen, so they grow
+  later than the rest when someone zooms in.
+- It works without JavaScript.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<figure>` also work, including `ref`, `className`, `style` and `aria-hidden`. The words go inside.
+Without words, nothing is shown.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-pull-quote`, `np-pull-quote-words`, `np-pull-quote-source` and `np-pull-quote-long`.
+
+The smaller size is chosen only for plain text. If there is an element inside, such as the italic title of a work, ask for it
+yourself:
+
+```tsx
+<PullQuote className="np-pull-quote-long">
+  <i>Slow Looms</i> is the first show in years that
+  asks you to sit down and stay for an hour.
+</PullQuote>
+```
+
+It needs a parent that gives it a width. In a flex row, set `flex: 1` on it yourself.
+
+<More title="Variables that change pull quotes">
+
+| Variable | Changes |
+|---|---|
+| `--np-color-block`, `--np-color-on-block` | Block and text colour |
+| `--np-font-headline`, `--np-weight-display`, `--np-letter-spacing-display` | The words |
+| `--np-text-display`, `--np-text-lead`, `--np-text-heading` | Size of the words: normal, long, and long on a phone |
+| `--np-font-control`, `--np-text-base` | The source |
+
+</More>
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/pull-quote`. To see every state in Storybook, run `pnpm storybook` and open PullQuote,
+Every State.
+
+</Section>
