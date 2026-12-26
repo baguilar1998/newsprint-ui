@@ -1,70 +1,65 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+  <img src="docs/logo.svg" alt="" width="72" height="72">
+</picture>
+
 # Newsprint UI
 
-Styled React components for art, journalism and blogging sites. Plain CSS, with no other component library underneath.
+Styled React components for art, journalism and blogging sites.
+
+[![npm version](https://img.shields.io/npm/v/newsprint-ui?label=npm&color=171717)](https://www.npmjs.com/package/newsprint-ui)
+[![Latest tag](https://img.shields.io/github/v/tag/baguilar1998/newsprint-ui?label=tag&color=171717)](https://github.com/baguilar1998/newsprint-ui/tags)
+[![CI](https://github.com/baguilar1998/newsprint-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/baguilar1998/newsprint-ui/actions/workflows/ci.yml)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-171717)](LICENSE)
+
+</div>
 
 ![A magazine's front page made with Newsprint UI: a slab headline on a blue block beside Hokusai's wave, and three pictures hung at one height.](docs/front-page.jpg)
 
-**Early work.** It is not on npm yet.
+## What it is
 
-- **Made for pages with words and pictures.** Article headers, bylines, pull quotes, captions with credits, artwork labels and story
-  grids, beside buttons, forms, dialogs, tabs and accordions.
-- **Its own code.** Built on the browser's own elements, with only React underneath.
-- **Yours to change.** A theme is a short CSS file. Every word a component shows or reads out can be replaced.
-- **Checked.** Every component is tested in Chromium, Firefox and WebKit. What was checked, and what was not, is written down for each.
+Newsprint UI is for pages with words and pictures. It has article headers, bylines, pull quotes, captions and artwork labels, beside
+the buttons, forms, dialogs and tabs every site needs. It is plain CSS on the browser's own elements, with only React underneath, and
+a theme is one short CSS file.
 
 ## Use it
 
-Until it is on npm, make the package yourself with `pnpm --filter newsprint-ui... build` and `pnpm --filter newsprint-ui pack`, and
-install the file. Then load the styles once, and use a component:
+It is early work and not on npm yet. Once the first version is out:
+
+```bash
+npm install newsprint-ui
+```
 
 ```tsx
 import "newsprint-ui/styles.css";
-import { ArticleHeader, ArticleText, Byline } from "newsprint-ui";
+import { ArticleHeader } from "newsprint-ui";
 
-export default function Article() {
-  return (
-    <article>
-      <ArticleHeader title="The blue that came from Berlin" summary="Its colour began as an accident." />
-      <ArticleText aside={<Byline authors="Ines Calloway" date="18 December 2026" />}>
-        <p>Look at the wave for long enough and you stop seeing water.</p>
-      </ArticleText>
-    </article>
-  );
-}
+<ArticleHeader
+  title="The blue that came from Berlin"
+  summary="Its colour began as an accident."
+/>;
 ```
 
-It needs React 19. It names its fonts but does not include them: Besley, Source Serif 4 and Archivo, all free under the SIL Open
-Font License. The docs show how to load them, and how to use others. Run `pnpm docs` to read them.
+It needs React 19. The fonts are not included; the docs show how to load them.
 
-## Work on it
+## Contribute
 
-[CONTRIBUTING.md](CONTRIBUTING.md) says how to help. You need Node 24.11 or later, and pnpm 12.
+Bug reports, better words and small fixes are all welcome. For a new component, open an issue first.
+[CONTRIBUTING.md](CONTRIBUTING.md) shows how to set it up, and how to run the docs.
 
-```bash
-pnpm install
-pnpm build
-pnpm exec playwright install chromium firefox webkit
-```
+## Contributors
 
-| Command                          | What it does                                                                               |
-| -------------------------------- | ------------------------------------------------------------------------------------------ |
-| `pnpm storybook`                 | Every component in every state, on port 6006                                               |
-| `pnpm docs`                      | The docs site, on port 6007                                                                |
-| `pnpm test`                      | Colours, behaviour in Chromium, Firefox and WebKit, accessibility rules on every story, and the docs pages |
-| `pnpm test:pictures`             | Compares screenshots with the approved ones                                                |
-| `pnpm test:examples`             | Installs the packed library in the four example apps and tests them                        |
-| `pnpm lint` and `pnpm typecheck` | Code style and types                                                                       |
-| `pnpm changeset`                 | Describes a change for the next release                                                    |
+<a href="https://github.com/baguilar1998/newsprint-ui/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=baguilar1998/newsprint-ui" alt="Everyone who has contributed to Newsprint UI">
+</a>
 
-## Where things are
+## Support
 
-| Folder                     | What is in it                                                                         |
-| -------------------------- | ------------------------------------------------------------------------------------- |
-| `packages/tokens`          | Colours, type and spacing as design token files. The source for the CSS and for Figma |
-| `packages/react`           | The published package, `newsprint-ui`. One folder for each component                  |
-| `apps`                     | Storybook and the docs site                                                           |
-| `examples`                 | Next.js, React Router, Vite and Astro                                                 |
-| `docs/design-direction.md` | The approved design                                                                   |
-| `mockups`                  | Pictures of the design. Not code to build on                                          |
+If Newsprint UI helps you, you can [buy me a coffee](https://buymeacoffee.com/YOUR-USERNAME).
 
-The code is under the MIT licence. The pictures come from [museums and photographers](mockups/SOURCES.md) that share them freely.
+## Licence
+
+The code is under the [MIT licence](LICENSE). The pictures come from [museums and photographers](mockups/SOURCES.md) that share them
+freely.

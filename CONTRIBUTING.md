@@ -19,6 +19,30 @@ pnpm exec playwright install chromium firefox webkit
 pnpm storybook
 ```
 
+| Command                          | What it does                                                                                               |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `pnpm storybook`                 | Every component in every state, on port 6006                                                               |
+| `pnpm run docs`                  | The docs site, on port 6007                                                                                |
+| `pnpm test`                      | Colours, behaviour in Chromium, Firefox and WebKit, accessibility rules on every story, and the docs pages |
+| `pnpm test:pictures`             | Compares screenshots with the approved ones                                                                |
+| `pnpm test:examples`             | Installs the packed library in the four example apps and tests them                                        |
+| `pnpm lint` and `pnpm typecheck` | Code style and types                                                                                       |
+| `pnpm changeset`                 | Describes a change for the next release                                                                    |
+
+To try the library in your own site before it is on npm, run `pnpm --filter newsprint-ui... build` and
+`pnpm --filter newsprint-ui pack`, and install the file.
+
+## Where things are
+
+| Folder                     | What is in it                                                                         |
+| -------------------------- | ------------------------------------------------------------------------------------- |
+| `packages/tokens`          | Colours, type and spacing as design token files. The source for the CSS and for Figma |
+| `packages/react`           | The published package, `newsprint-ui`. One folder for each component                  |
+| `apps`                     | Storybook and the docs site                                                           |
+| `examples`                 | Next.js, React Router, Vite and Astro                                                 |
+| `docs/design-direction.md` | The approved design                                                                   |
+| `mockups`                  | Pictures of the design. Not code to build on                                          |
+
 ## What we agree on
 
 - Components are styled, and built on the browser's own elements. No other component library underneath.
