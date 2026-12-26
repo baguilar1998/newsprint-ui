@@ -1,0 +1,90 @@
+<Title summary="A new React Router site with its first article, in five steps.">React Router</Title>
+
+<Section title="1. Start a project">
+
+If you already have a project, go to step 2.
+
+<Commands
+  npm={`npx create-react-router@latest magazine --yes
+cd magazine`}
+  pnpm={`pnpm create react-router@latest magazine --yes
+cd magazine`}
+/>
+
+</Section>
+
+<Section title="2. Add Newsprint UI">
+
+<AddLibrary />
+
+</Section>
+
+<Section title="3. Add the styles">
+
+The new project has styles of its own, and they would win. Replace everything in this file:
+
+<Styles file="app/app.css" />
+
+`app/root.tsx` loads that file already. It also loads a font from Google that you no longer need, so delete
+everything from `export const links` to the `];` that ends it.
+
+</Section>
+
+<Section title="4. Show a button">
+
+Start small, to see that it works. Replace everything in this file:
+
+```tsx app/routes/home.tsx
+import { Button } from "newsprint-ui";
+
+export default function Home() {
+  return <Button variant="main">Subscribe</Button>;
+}
+```
+
+<Commands npm="npm run dev" pnpm="pnpm dev" />
+
+Open `localhost:5173`. You should see this:
+
+<Result />
+
+If the button has square corners and heavy words, the styles and fonts work. If it is a small grey box, look at step 3 again.
+
+</Section>
+
+<Section title="5. Write your first article">
+
+Save <a href="/pictures/apples.jpg" download>this picture</a> in your project as `public/pictures/apples.jpg`. Then replace the
+page again:
+
+<Article file="app/routes/home.tsx" />
+
+This is the result, working. Change the words, the picture and the colour to your own.
+
+<FirstArticleFrame />
+
+</Section>
+
+<Section title="Links">
+
+The components do not make links. You give them yours, so use `Link` and `NavLink` from React Router. `NavLink` also marks the
+page that people are on, and the header shows it:
+
+```tsx
+import { SiteHeader, StoryTeaser } from "newsprint-ui";
+import { Link, NavLink } from "react-router";
+
+<SiteHeader name={<Link to="/">Proof</Link>}>
+  <NavLink to="/stories">Stories</NavLink>
+</SiteHeader>;
+
+<StoryTeaser title={<Link to="/stories/apples">Apples, and nothing else</Link>} />;
+```
+
+</Section>
+
+<Section title="What to do next">
+
+<NextSteps />
+
+</Section>

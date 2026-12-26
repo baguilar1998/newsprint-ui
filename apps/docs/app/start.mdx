@@ -1,125 +1,44 @@
-<Title summary="From an empty project to your first article page, in about ten minutes.">Get started</Title>
+<Title summary="Choose your framework, and make your first article page in about ten minutes.">Get started</Title>
 
-<Poster art="palette" caption="The ten category colours and one ink." />
+<Guides />
 
 <Section title="What it needs">
 
-It needs React 19. It works in Next.js, React Router, Vite and Astro, and each one has a short note below.
-
-**It is not on npm yet**, so `npm install newsprint-ui` does not work today. The next step shows how to try it before that.
+React 19, and a framework that can load CSS. **It is not on npm yet**, so each guide shows how to make the file yourself.
 
 </Section>
 
-<Section title="1. Install it">
+<Section title="The short version">
 
-Until it is on npm, build it from the code and add the packed file to your project. You need Node 24.11 and pnpm 12.
+For a project that you already have, and know well. Add the library and its fonts as in step 2 of a guide, then put this in the
+CSS file that your whole site loads:
 
-In the folder of Newsprint UI:
+<Styles />
 
-```bash
-pnpm install
-pnpm build
-cd packages/react
-pnpm pack
-```
-
-This makes a file called `newsprint-ui-0.0.0.tgz`. In the folder of your own project, add that file and the three fonts:
-
-```bash
-npm install ../newsprint-ui/packages/react/newsprint-ui-0.0.0.tgz
-npm install @fontsource/besley @fontsource/source-serif-4 @fontsource/archivo
-```
-
-Change the first path if your two folders are not next to each other.
-
-</Section>
-
-<Section title="2. Add the styles and fonts">
-
-Import them once, in the file that starts your app.
+Use a component anywhere:
 
 ```tsx
-import "@fontsource/besley/700.css";
-import "@fontsource/besley/800.css";
-import "@fontsource/besley/900.css";
-import "@fontsource/source-serif-4/400.css";
-import "@fontsource/source-serif-4/400-italic.css";
-import "@fontsource/source-serif-4/700.css";
-import "@fontsource/source-serif-4/700-italic.css";
-import "@fontsource/archivo/400.css";
-import "@fontsource/archivo/600.css";
-import "newsprint-ui/styles.css";
-import "newsprint-ui/categories.css";
-```
+import { Button } from "newsprint-ui";
 
-Then take away the browser's own space around the page, in your own CSS:
-
-```css
-body {
-  margin: 0;
-}
+<Button variant="main">Subscribe</Button>;
 ```
 
 The library names its fonts but does not include them. Without them, it uses Georgia and the device's own sans-serif.
-
 `categories.css` holds the ten colours. Leave it out if you want black, white and one colour.
 
 </Section>
 
-<Section title="3. Your first article">
+<Section title="With Tailwind">
 
-Copy this into a new file, `first-article.tsx`, and show `<FirstArticle />` on a page. Put your own words, links and picture in it.
+Put these two lines above the others in your CSS file. The first one says who wins: the library wins over Tailwind's reset, and
+your Tailwind classes win over the library.
 
-<FirstArticle />
-
-This is the result, working:
-
-<FirstArticleFrame />
-
-</Section>
-
-<Section title="Next.js">
-
-Import the styles and fonts in `app/layout.tsx`. The reading components work on the server. Give your own component
-`"use client"` when it holds state, such as an open dialog.
-
-Links in the components are yours, so use `Link` from Next.js where you would write `<a>`:
-
-```tsx
-<StoryTeaser title={<Link href="/stories/apples">Apples, and nothing else</Link>} />
+```css
+@layer theme, base, newsprint, components, utilities;
+@import "tailwindcss";
 ```
 
-</Section>
-
-<Section title="React Router">
-
-Import the styles and fonts in `app/root.tsx`. Use its `Link` wherever a component takes a link.
-
-</Section>
-
-<Section title="Vite">
-
-Import the styles and fonts in `src/main.tsx`.
-
-</Section>
-
-<Section title="Astro">
-
-Add React with `npx astro add react`, and import the styles and fonts in your layout.
-
-Astro draws each React component on its own. Parts that talk to each other must therefore stand together in one `.tsx` file: a
-`Field` and its input, `RadioGroup`, `Tabs`, and an `Accordion` with `oneAtATime`. `TagList`, `StoryGrid` and `Breadcrumbs`
-belong there too, with everything inside them. Then use that file on the page.
-
-```astro
----
-import { Visit } from "../components/visit";
----
-
-<Visit client:load />
-```
-
-Use `client:load` for anything that people press, type in or open. Reading components need no `client:` at all.
+Without the first line, either the reset takes away the look of the components, or your classes do nothing on them.
 
 </Section>
 

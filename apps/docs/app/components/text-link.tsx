@@ -54,7 +54,7 @@ const prints: Prints = {
     wide: "always",
     shapes: (
       <>
-        <path d="M410 0h410v400z" data-np-block="lime" />
+        <path d="M410 0h410v200H615z" data-np-block="lime" />
         <circle cx="560" cy="120" r="75" />
       </>
     ),

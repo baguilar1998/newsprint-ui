@@ -1,0 +1,123 @@
+<Title summary="A new Astro site with its first article, in five steps.">Astro</Title>
+
+<Section title="1. Start a project">
+
+If you already have a project, you only need the last command, which adds React.
+
+<Commands
+  npm={`npm create astro@latest magazine -- --template minimal --yes
+cd magazine
+npx astro add react --yes`}
+  pnpm={`pnpm create astro@latest magazine --template minimal --yes
+cd magazine
+pnpm astro add react --yes`}
+/>
+
+</Section>
+
+<Section title="2. Add Newsprint UI">
+
+<AddLibrary />
+
+</Section>
+
+<Section title="3. Add the styles">
+
+Make a new file:
+
+<Styles file="src/styles/global.css" />
+
+</Section>
+
+<Section title="4. Show a button">
+
+Start small, to see that it works. Replace everything in this file:
+
+```astro src/pages/index.astro
+---
+import { Button } from "newsprint-ui";
+import "../styles/global.css";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Magazine</title>
+  </head>
+  <body>
+    <Button variant="main">Subscribe</Button>
+  </body>
+</html>
+```
+
+<Commands npm="npm run dev" pnpm="pnpm dev" />
+
+Open `localhost:4321`. You should see this:
+
+<Result />
+
+If the button has square corners and heavy words, the styles and fonts work. If it is a small grey box, look at step 3 again.
+
+</Section>
+
+<Section title="5. Write your first article">
+
+Save <a href="/pictures/apples.jpg" download>this picture</a> in your project as `public/pictures/apples.jpg`. Then make a new
+file:
+
+<Article file="src/components/first-article.tsx" />
+
+Show it on the page, in place of the button:
+
+```astro src/pages/index.astro
+---
+import FirstArticle from "../components/first-article";
+import "../styles/global.css";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Magazine</title>
+  </head>
+  <body>
+    <FirstArticle />
+  </body>
+</html>
+```
+
+This is the result, working. Change the words, the picture and the colour to your own.
+
+<FirstArticleFrame />
+
+</Section>
+
+<Section title="Parts that people use">
+
+The article needs no JavaScript in the browser. Add `client:load` to anything that people press, type in or open:
+
+```astro
+---
+import { Visit } from "../components/visit";
+---
+
+<Visit client:load />
+```
+
+</Section>
+
+<Section title="Parts that belong together">
+
+Astro draws each React component on its own, so parts that talk to each other must stand in one `.tsx` file, as in the article
+above. This is true for a `Field` and its input, `RadioGroup`, `Tabs`, and an `Accordion` with `oneAtATime`. `TagList`,
+`StoryGrid` and `Breadcrumbs` belong there too, with everything inside them.
+
+</Section>
+
+<Section title="What to do next">
+
+<NextSteps />
+
+</Section>

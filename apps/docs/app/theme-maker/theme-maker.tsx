@@ -1,4 +1,4 @@
-import { Button, Field, FieldGroup, Notice, Select } from "newsprint-ui";
+import { Button, Field, Notice, Select } from "newsprint-ui";
 import { useState } from "react";
 import { Code } from "../mdx.tsx";
 import { ColourInput } from "./colour-input.tsx";
@@ -31,20 +31,18 @@ export function ThemeMaker() {
   return (
     <div className="maker">
       <form className="maker-form" onSubmit={(event) => event.preventDefault()}>
-        {schemes.map((scheme) => (
-          <FieldGroup key={scheme} label={scheme === "light" ? "Light" : "Dark"}>
-            <div className="maker-row">
-              {(["page", "ink"] as const).map((name) => (
-                <Field key={name} label={name === "page" ? "Page" : "Ink"}>
-                  <ColourInput
-                    value={choices[scheme][name]}
-                    onChange={(event) => change({ [scheme]: { ...choices[scheme], [name]: event.target.value } })}
-                  />
-                </Field>
-              ))}
-            </div>
-          </FieldGroup>
-        ))}
+        <div className="maker-row">
+          {schemes.flatMap((scheme) =>
+            (["page", "ink"] as const).map((name) => (
+              <Field key={scheme + name} label={`${scheme === "light" ? "Light" : "Dark"} ${name}`}>
+                <ColourInput
+                  value={choices[scheme][name]}
+                  onChange={(event) => change({ [scheme]: { ...choices[scheme], [name]: event.target.value } })}
+                />
+              </Field>
+            )),
+          )}
+        </div>
         <Field label="Block">
           <ColourInput value={choices.block} onChange={(event) => change({ block: event.target.value })} />
         </Field>
@@ -99,15 +97,14 @@ export function ThemeMaker() {
           ) : (
             <Notice variant="success" role="none">
               Every colour has enough contrast.
+              {!css && " Change something, and your CSS file appears here."}
             </Notice>
           )}
         </div>
-        {css ? (
-          <Code>
+        {css && (
+          <Code file="my-theme.css">
             <code>{css}</code>
           </Code>
-        ) : (
-          <p>Change something, and your CSS file appears here.</p>
         )}
         {css && missing.length > 0 && <p>Add these fonts to your site yourself: {missing.join(", ")}.</p>}
       </div>

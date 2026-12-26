@@ -6,6 +6,22 @@ import { defineConfig } from "vite";
 import { componentDocsPlugin } from "./component-docs-plugin.ts";
 import { siteDataPlugin } from "./site-data-plugin.ts";
 
+interface MarkdownNode {
+  type: string;
+  meta?: string | null;
+  data?: { hProperties?: Record<string, string> };
+  children?: MarkdownNode[];
+}
+
+/** Gives the words after a code block's language to the page, as the name of its file. */
+const remarkFileNames = () => {
+  const visit = (node: MarkdownNode) => {
+    if (node.type === "code" && node.meta) node.data = { hProperties: { "data-file": node.meta } };
+    node.children?.forEach(visit);
+  };
+  return visit;
+};
+
 const packages = (path: string) => fileURLToPath(new URL(`../../packages/${path}`, import.meta.url));
 
 export default defineConfig({
@@ -19,7 +35,7 @@ export default defineConfig({
   plugins: [
     componentDocsPlugin(),
     siteDataPlugin(),
-    { enforce: "pre", ...mdx({ remarkPlugins: [remarkGfm] }) },
+    { enforce: "pre", ...mdx({ remarkPlugins: [remarkGfm, remarkFileNames] }) },
     reactRouter(),
   ],
 });

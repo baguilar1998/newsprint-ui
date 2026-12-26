@@ -17,23 +17,25 @@ const prints: Prints = {
   },
   beside: {
     stacked: true,
-    wide: "always",
+    wide: "full",
     shapes: (
       <>
-        <rect x="32" y="28" width="236" height="90" data-np-block="green" />
-        <rect x="292" y="28" width="496" height="90" data-np-block="sand" />
+        <rect x="-396" width="369" height="150" data-np-block="green" />
+        <rect x="-3" width="799" height="60" data-np-block="sand" />
+        <circle cx="42" cy="105" r="45" />
+        <rect x="111" y="84" width="685" height="66" data-np-block="orange" />
       </>
     ),
   },
   above: {
     stacked: true,
-    wide: "always",
+    wide: "full",
     shapes: (
       <>
-        <rect x="32" y="20" width="756" height="24" data-np-block="yellow" />
-        <rect x="32" y="60" width="180" height="70" data-np-block="blue" />
-        <rect x="236" y="60" width="96" height="70" />
-        <rect x="356" y="60" width="432" height="70" data-np-block="pink" />
+        <rect x="-396" width="1192" height="16" data-np-block="yellow" />
+        <rect x="-396" y="28" width="280" height="32" data-np-block="blue" />
+        <rect x="-92" y="28" width="150" height="32" />
+        <rect x="82" y="28" width="714" height="32" data-np-block="pink" />
       </>
     ),
   },
@@ -49,10 +51,12 @@ const prints: Prints = {
   },
   "on-a-block": {
     stacked: true,
+    edge: true,
+    wide: "always",
     shapes: (
       <>
-        <circle cx="110" cy="80" r="50" data-np-block="teal" />
-        <path d="M200 30h170v100z" />
+        <circle cx="530" cy="70" r="50" data-np-block="teal" />
+        <path d="M620 20h170v100z" />
       </>
     ),
   },

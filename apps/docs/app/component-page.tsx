@@ -39,14 +39,19 @@ function Gallery({ children }: { children: ReactNode }) {
   return <ul className="gallery">{children}</ul>;
 }
 
+const widths = {
+  always: { name: "work-wide", sheet: "0 0 820 400" },
+  "on desktop": { name: "work-wide-on-desktop", sheet: "0 0 820 400" },
+  full: { name: "work-full", sheet: "-420 0 1240 400" },
+};
+
 function Work({ name, title, option, children }: { name: string; title: string; option: string; children: ReactNode }) {
   const example = useDocs().docs.examples[name];
   const print = usePrint(name);
   if (!example) throw new Error(`There is no example called ${name}`);
-  const width = print.wide && (print.wide === "always" ? "work-wide" : "work-wide-on-desktop");
   return (
-    <li id={`option-${name}`} className={["work", width].filter(Boolean).join(" ")}>
-      <Canvas print={print} viewBox={print.wide ? "0 0 820 400" : "0 0 400 400"}>
+    <li id={`option-${name}`} className={["work", print.wide && widths[print.wide].name].filter(Boolean).join(" ")}>
+      <Canvas print={print} viewBox={print.wide ? widths[print.wide].sheet : "0 0 400 400"}>
         <example.Live />
       </Canvas>
       <div className="caption">

@@ -68,7 +68,8 @@
 
 .top :is(nav a, summary) {
   display: block;
-  min-width: var(--np-control-size);
+  margin-inline: calc(-1 * var(--np-space-1));
+  padding-inline: var(--np-space-1);
   font-weight: var(--np-weight-control);
   line-height: var(--np-control-size);
   text-decoration: none;
@@ -364,6 +365,10 @@
   grid-column: span 2;
 }
 
+.work-full {
+  grid-column: 1 / -1;
+}
+
 .poster .canvas {
   min-height: 20rem;
 }
@@ -391,8 +396,18 @@
   aspect-ratio: 2.05;
 }
 
+.work-full .canvas > svg {
+  align-self: start;
+  height: auto;
+  aspect-ratio: 3.1;
+}
+
 .work .canvas-work {
   zoom: 1.5;
+}
+
+.work-full .canvas-work {
+  padding-top: var(--np-space-16);
 }
 
 .caption {
@@ -457,6 +472,7 @@
   gap: var(--np-space-2);
   place-content: center;
   aspect-ratio: 2;
+  padding-block: var(--np-space-4);
   outline: var(--np-line-width) solid var(--np-color-line);
   outline-offset: calc(-1 * var(--np-line-width));
 }
@@ -505,13 +521,93 @@
   font: var(--np-weight-text) var(--np-text-reading) / var(--np-line-height-reading) var(--np-font-reading);
 }
 
+.section > div > :is(table, .rows) + :is(p, ul, ol, table, .code) {
+  margin-top: var(--np-space-6);
+}
+
+/* Tables on a phone have no room for it. */
+:is(p, li) > .whole-word {
+  white-space: nowrap;
+}
+
 .code {
-  margin-bottom: var(--np-space-4);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6rem;
+  margin-bottom: var(--np-space-6);
+  background: var(--np-color-wall);
 }
 
 .code pre {
+  grid-column: 1;
   max-height: 40rem;
   margin: 0;
+  padding: var(--np-space-4);
+  overflow: auto;
+  font:
+    var(--np-text-small) / var(--np-line-height-base) ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+
+.code pre code {
+  font: inherit;
+  font-size: 0.9em;
+}
+
+.code-file {
+  grid-column: 1;
+  align-self: center;
+  padding: var(--np-space-1) 0 var(--np-space-1) var(--np-space-4);
+  font: var(--np-weight-control) var(--np-text-small) / var(--np-line-height-base) var(--np-font-control);
+  overflow-wrap: anywhere;
+}
+
+.code > .np-button {
+  grid-area: 1 / 2;
+  justify-self: end;
+  align-self: start;
+  margin-right: var(--np-space-4);
+}
+
+.code:has(.code-file) pre {
+  grid-column: 1 / -1;
+  border-top: var(--np-line-width) solid var(--np-color-line);
+}
+
+.commands {
+  margin-bottom: var(--np-space-6);
+}
+
+.commands .np-tab-list {
+  margin-bottom: var(--np-space-2);
+}
+
+.result {
+  margin-bottom: var(--np-space-4);
+  padding: var(--np-space-6);
+  outline: var(--np-line-width) solid var(--np-color-line);
+  outline-offset: calc(-1 * var(--np-line-width));
+}
+
+.more > summary {
+  display: flex;
+  gap: var(--np-space-1);
+  align-items: center;
+  list-style: none;
+}
+
+.more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.more > :is(summary svg) {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.more[open] > :is(summary svg) {
+  rotate: 180deg;
 }
 
 .links-row {
@@ -568,6 +664,7 @@
 }
 
 .section .rows p {
+  max-width: none;
   margin: 0;
   overflow-wrap: anywhere;
 }
@@ -660,6 +757,18 @@
   min-height: 9rem;
   margin: 0;
   padding: var(--np-space-3);
+}
+
+.section .changes > li:nth-child(2) {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* The thick line above a section is enough. */
+.section > div > table:first-child tr:first-child > *,
+.section > div > .rows:first-child > li:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .maker {
@@ -770,10 +879,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .schemes {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .work-wide-on-desktop {
     grid-column: auto;
   }
@@ -785,6 +890,10 @@
   .work .canvas-work {
     padding: var(--np-space-3);
     zoom: 1;
+  }
+
+  .work-full .canvas-work {
+    padding-top: var(--np-space-16);
   }
 
   .menu-columns {
@@ -820,13 +929,27 @@
     clip-path: inset(50%);
   }
 
+  .code pre {
+    grid-column: 1 / -1;
+  }
+
+  .code:not(:has(.code-file)) pre {
+    padding-top: 0;
+  }
+
   .gallery,
+  .schemes,
   .maker-samples {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .section .changes {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section .changes > li:nth-child(2) {
+    padding-top: var(--np-space-3);
+    border-top: var(--np-line-width) solid var(--np-color-line);
   }
 
   .section .step {
@@ -841,12 +964,16 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .maker-form .np-field-group {
+  .maker-row {
     grid-column: 1 / -1;
   }
 
   .work-wide {
     grid-column: auto;
+  }
+
+  .work-full .canvas > svg {
+    aspect-ratio: 1.6;
   }
 
   .poster .canvas-work > * {

@@ -1,52 +1,36 @@
 import { Button } from "newsprint-ui";
 import { useSyncExternalStore } from "react";
+import { savedChoice } from "./saved-choice.ts";
 
 export type Scheme = "light" | "dark";
 
 const key = "scheme";
-const listeners = new Set<() => void>();
-let chosen: Scheme | undefined;
+const { choose, useChoice } = savedChoice<Scheme>(key, ["light", "dark"]);
 
-function readScheme() {
-  try {
-    const saved = localStorage.getItem(key);
-    return saved === "light" || saved === "dark" ? saved : undefined;
-  } catch {
-    return chosen;
-  }
-}
-
-function chooseScheme(scheme: Scheme) {
-  chosen = scheme;
-  try {
-    localStorage.setItem(key, scheme);
-  } catch {}
-  for (const listener of listeners) listener();
-}
-
-/** Other tabs, and the pattern pages shown inside a page, hear the same choice. */
-function subscribe(listener: () => void) {
-  listeners.add(listener);
-  window.addEventListener("storage", listener);
-  return () => {
-    listeners.delete(listener);
-    window.removeEventListener("storage", listener);
-  };
-}
-
-export const useScheme = () => useSyncExternalStore(subscribe, readScheme, () => undefined);
+export const useScheme = useChoice;
 
 /** Runs before the first paint, so that a page does not start light and turn dark. */
 export const schemeScript = `try{const scheme=localStorage.getItem("${key}");if(scheme==="light"||scheme==="dark")document.documentElement.dataset.npScheme=scheme}catch{}`;
 
+const darkDevice = "(prefers-color-scheme: dark)";
+
+function subscribeToDevice(listener: () => void) {
+  const query = matchMedia(darkDevice);
+  query.addEventListener("change", listener);
+  return () => query.removeEventListener("change", listener);
+}
+
+const readDevice = (): Scheme => (matchMedia(darkDevice).matches ? "dark" : "light");
+
 export function SchemeSwitch() {
-  const scheme = useScheme();
+  const device = useSyncExternalStore(subscribeToDevice, readDevice, () => undefined);
+  const scheme = useScheme() ?? device;
   return (
     <>
-      <Button aria-pressed={scheme === "light"} onClick={() => chooseScheme("light")}>
+      <Button aria-pressed={scheme === "light"} onClick={() => choose("light")}>
         Light
       </Button>
-      <Button aria-pressed={scheme === "dark"} onClick={() => chooseScheme("dark")}>
+      <Button aria-pressed={scheme === "dark"} onClick={() => choose("dark")}>
         Dark
       </Button>
     </>

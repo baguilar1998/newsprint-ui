@@ -72,7 +72,7 @@ function PageContrast() {
         {pairs.map(({ name, text, background, least }) => (
           <tr key={name}>
             <th scope="row">{name}</th>
-            <td>{least} to 1</td>
+            <td>{least}&nbsp;to&nbsp;1</td>
             <td>{between("light", text, background)}</td>
             <td>{between("dark", text, background)}</td>
           </tr>

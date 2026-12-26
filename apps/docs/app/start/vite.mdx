@@ -1,0 +1,81 @@
+<Title summary="A small app with its first article, in five steps.">Vite</Title>
+
+<Section title="1. Start a project">
+
+If you already have a project, go to step 2.
+
+<Commands
+  npm={`npm create vite@latest magazine -- --template react-ts --no-interactive
+cd magazine
+npm install`}
+  pnpm={`pnpm create vite@latest magazine --template react-ts --no-interactive
+cd magazine
+pnpm install`}
+/>
+
+</Section>
+
+<Section title="2. Add Newsprint UI">
+
+<AddLibrary />
+
+</Section>
+
+<Section title="3. Add the styles">
+
+The new project has styles of its own, and they would win. Replace everything in this file:
+
+<Styles file="src/index.css" />
+
+`src/main.tsx` loads that file already. You can delete `src/App.css`.
+
+</Section>
+
+<Section title="4. Show a button">
+
+Start small, to see that it works. Replace everything in this file:
+
+```tsx src/App.tsx
+import { Button } from "newsprint-ui";
+
+export default function App() {
+  return <Button variant="main">Subscribe</Button>;
+}
+```
+
+<Commands npm="npm run dev" pnpm="pnpm dev" />
+
+Open `localhost:5173`. You should see this:
+
+<Result />
+
+If the button has square corners and heavy words, the styles and fonts work. If it is a small grey box, look at step 3 again.
+
+</Section>
+
+<Section title="5. Write your first article">
+
+Save <a href="/pictures/apples.jpg" download>this picture</a> in your project as `public/pictures/apples.jpg`. Then replace the
+page again:
+
+<Article file="src/App.tsx" />
+
+This is the result, working. Change the words, the picture and the colour to your own.
+
+<FirstArticleFrame />
+
+</Section>
+
+<Section title="More than one page">
+
+Vite alone makes one page, and shows nothing until its JavaScript has loaded. That suits a small app. For a magazine with many
+stories, [Next.js](/start/next), [React Router](/start/react-router) or [Astro](/start/astro) send whole pages, which open
+sooner and are easier to find in a search engine.
+
+</Section>
+
+<Section title="What to do next">
+
+<NextSteps />
+
+</Section>

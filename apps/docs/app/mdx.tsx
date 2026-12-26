@@ -1,5 +1,5 @@
-import { Button } from "newsprint-ui";
-import { type ComponentProps, type CSSProperties, type ReactNode, useRef, useState } from "react";
+import { Button, ChevronDownIcon } from "newsprint-ui";
+import { type ComponentProps, type CSSProperties, isValidElement, type ReactNode, useRef, useState } from "react";
 import { Link } from "react-router";
 import { idOf } from "./pages.ts";
 import { Canvas, usePrint } from "./print.tsx";
@@ -43,8 +43,11 @@ export function Section({ title, children }: { title: string; children: ReactNod
 
 export function More({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <details>
-      <summary>{title}</summary>
+    <details className="more">
+      <summary>
+        {title}
+        <ChevronDownIcon />
+      </summary>
       {children}
     </details>
   );
@@ -56,7 +59,12 @@ export function CodeBlock(props: ComponentProps<"pre">) {
   return <pre tabIndex={0} {...props} />;
 }
 
-export function Code(props: ComponentProps<"pre">) {
+interface CodeProps extends ComponentProps<"pre"> {
+  /** The file that this code belongs in. */
+  file?: string;
+}
+
+export function Code({ file, ...props }: CodeProps) {
   const block = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
   const copy = async () => {
@@ -66,9 +74,16 @@ export function Code(props: ComponentProps<"pre">) {
   };
   return (
     <div className="code" ref={block}>
+      {file && <div className="code-file">{file}</div>}
       <CodeBlock {...props} />
       <Button variant="text" onClick={copy}>
-        {copied ? "Copied" : "Copy the code"}
+        {copied ? (
+          "Copied"
+        ) : (
+          <>
+            Copy<span className="np-visually-hidden"> the code</span>
+          </>
+        )}
       </Button>
       <span role="status" className="np-visually-hidden">
         {copied && "Copied"}
@@ -77,7 +92,25 @@ export function Code(props: ComponentProps<"pre">) {
   );
 }
 
+/** The file is written after the language: ```tsx src/app.tsx */
+function MdxCode(props: ComponentProps<"pre">) {
+  const file = isValidElement<{ "data-file"?: string }>(props.children) ? props.children.props["data-file"] : undefined;
+  return <Code file={file} {...props} />;
+}
+
+const longestWholeWord = 24;
+
+/** A short name such as --np-text-base stays on one line. */
+function InlineCode({ children, ...props }: ComponentProps<"code">) {
+  const isShort = typeof children === "string" && children.length <= longestWholeWord && !children.includes("\n");
+  return (
+    <code className={isShort ? "whole-word" : undefined} {...props}>
+      {children}
+    </code>
+  );
+}
+
 const PageLink = ({ href = "", ...props }: ComponentProps<"a">) =>
   href.startsWith("/") ? <Link {...props} to={href} /> : <a {...props} href={href} />;
 
-export const mdxComponents = { Title, Poster, Section, More, pre: Code, a: PageLink };
+export const mdxComponents = { Title, Poster, Section, More, pre: MdxCode, code: InlineCode, a: PageLink };

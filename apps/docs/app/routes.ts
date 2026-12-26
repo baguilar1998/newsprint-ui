@@ -1,5 +1,5 @@
 import { index, layout, type RouteConfig, route } from "@react-router/dev/routes";
-import { componentPages, foundationPages, fullPathOf, pathOf, patternPages } from "./pages.ts";
+import { componentPages, foundationPages, fullPathOf, guidePages, pathOf, patternPages } from "./pages.ts";
 
 const fileOf = (path: string) => `routes${path}.tsx`;
 
@@ -7,6 +7,7 @@ export default [
   layout("site.tsx", [
     index("routes/home.tsx"),
     route("start", "routes/start.tsx"),
+    ...guidePages.map(({ path }) => route(path, "routes/guide.tsx", { id: path })),
     route("foundations", "routes/foundations.tsx"),
     ...foundationPages.map(({ path }) => route(path, fileOf(path))),
     ...componentPages.map(({ slug }) => route(pathOf(slug), `components/${slug}.tsx`)),

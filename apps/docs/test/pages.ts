@@ -5,6 +5,7 @@ import { findHomeProblems } from "./home.ts";
 import { findLookProblems, paths, readerCount } from "./looks.ts";
 import { checkSearch } from "./search.ts";
 import { serveSite } from "./site.ts";
+import { checkStart } from "./start.ts";
 import { checkThemeMaker } from "./theme-maker.ts";
 
 const { site, server } = await serveSite();
@@ -13,6 +14,7 @@ const problems = await Promise.all(
     ...(await findLookProblems(type, site)),
     ...(await findHomeProblems(type, site)),
     ...(await findProblems("Search", type, site, checkSearch)),
+    ...(await findProblems("Get started", type, site, checkStart)),
     ...(await findProblems("Theme maker", type, site, checkThemeMaker)),
     ...(await findProblems("The menu", type, site, checkMenu)),
     ...(await findProblems("The site", type, site, checkSite)),
