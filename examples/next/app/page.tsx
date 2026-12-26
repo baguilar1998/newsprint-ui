@@ -1,6 +1,7 @@
 import { Button, buttonClass } from "newsprint-ui";
 import Link from "next/link";
 import { LetterForm } from "./letter-form";
+import { Magazine } from "./magazine";
 import { SaveButton } from "./save-button";
 
 export default function Page() {
@@ -21,6 +22,7 @@ export default function Page() {
         <Button>Blue block</Button>
       </section>
       <LetterForm />
+      <Magazine />
     </main>
   );
 }

@@ -56,11 +56,48 @@ async function checkForm(page: Page) {
   expectEqual(await form.getByRole("list", { name: "Topics" }).getByRole("listitem").count(), 2, "Tags in the list");
 }
 
+async function checkMagazine(page: Page) {
+  const magazine = page.getByTestId("magazine");
+  const measure = (selector: string, property: string) =>
+    magazine
+      .locator(selector)
+      .first()
+      .evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property);
+  expectEqual(await measure(".np-article-header", "background-color"), "rgb(169, 200, 247)", "Header on blue");
+  expectEqual(await measure(".np-pull-quote", "background-color"), "rgb(169, 200, 247)", "Pull quote on blue");
+  expectEqual(await magazine.getByText("By Ines Calloway and Marc Oyelaran").count(), 1, "Two authors in the byline");
+  expectEqual(await magazine.getByRole("term").count(), 1, "Facts without the empty one");
+  await magazine.getByText("This picture does not load.").waitFor({ state: "hidden" });
+
+  await magazine.getByRole("tab", { name: "Works" }).focus();
+  await page.keyboard.press("ArrowRight");
+  expectEqual(await magazine.getByRole("tab", { selected: true }).textContent(), "Shows", "Tab after the right arrow");
+  expectEqual(await magazine.getByText("Three shows this year.").isVisible(), true, "Its panel");
+  expectEqual(await magazine.getByText("Forty prints.").isVisible(), false, "The first panel");
+
+  await magazine.getByText("Getting here", { exact: true }).click();
+  await magazine.getByText("Take tram 4.").waitFor();
+  await magazine.getByText("Free on Sundays.").waitFor({ state: "hidden" });
+
+  const write = magazine.getByRole("button", { name: "Write to us" });
+  await write.click();
+  const dialog = page.getByRole("dialog", { name: "Write to the gallery" });
+  await dialog.getByLabel("Your question").fill("Is there a lift?");
+  await page.keyboard.press("Escape");
+  await dialog.waitFor({ state: "hidden" });
+  expectEqual(await write.evaluate((element) => element === document.activeElement), true, "Focus after closing");
+  await write.click();
+  await dialog.getByRole("button", { name: "Send" }).click();
+  await dialog.waitFor({ state: "hidden" });
+  expectEqual(await magazine.getByTestId("sent").textContent(), "Is there a lift?", "What the dialog sent");
+}
+
 async function checkPage(page: Page, url: string) {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
-    if (message.type() === "error") errors.push(message.text());
+    const missingPicture = message.location().url.endsWith("/not-there.jpg");
+    if (message.type() === "error" && !missingPicture) errors.push(message.text());
   });
   await page.goto(url, { waitUntil: "networkidle" });
 
@@ -76,6 +113,7 @@ async function checkPage(page: Page, url: string) {
   await page.getByRole("button", { name: "Save", pressed: true }).waitFor();
 
   await checkForm(page);
+  await checkMagazine(page);
 
   await page.getByRole("link", { name: "Plan your visit" }).click();
   await page.waitForURL(/visit$/);
@@ -123,7 +161,8 @@ async function testApp(name: string, port: number) {
 
 await run(root, "--filter", "newsprint-ui...", "build");
 await run(new URL("packages/react/", root), "pack", "--pack-destination", "../../examples");
-await rename(new URL("newsprint-ui-0.0.0.tgz", examples), new URL("newsprint-ui.tgz", examples));
+const { version } = JSON.parse(await readFile(new URL("packages/react/package.json", root), "utf8"));
+await rename(new URL(`newsprint-ui-${version}.tgz`, examples), new URL("newsprint-ui.tgz", examples));
 
 const results = await Promise.allSettled(Object.entries(apps).map(([name, port]) => testApp(name, port)));
 for (const result of results) {

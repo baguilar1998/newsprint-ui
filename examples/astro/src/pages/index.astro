@@ -5,6 +5,7 @@ import "newsprint-ui/categories.css";
 import "newsprint-ui/themes/bevy.css";
 import { Button, buttonClass } from "newsprint-ui";
 import { LetterForm } from "../components/letter-form";
+import { Magazine } from "../components/magazine";
 import { SaveButton } from "../components/save-button";
 ---
 
@@ -23,6 +24,7 @@ import { SaveButton } from "../components/save-button";
       <section data-np-theme="bevy" style="padding: 32px"><Button>Bevy section</Button></section>
       <section data-np-block="blue" style="padding: 32px"><Button>Blue block</Button></section>
       <LetterForm />
+      <Magazine client:load />
     </main>
   </body>
 </html>

@@ -1,5 +1,6 @@
 import { Button, buttonClass } from "newsprint-ui";
 import { LetterForm } from "./letter-form";
+import { Magazine } from "./magazine";
 import { SaveButton } from "./save-button";
 
 export function App() {
@@ -20,6 +21,7 @@ export function App() {
         <Button>Blue block</Button>
       </section>
       <LetterForm />
+      <Magazine />
       <h2 id="visit">Plan your visit</h2>
     </main>
   );
