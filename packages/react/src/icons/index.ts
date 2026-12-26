@@ -1,5 +1,8 @@
 export {
   AlertIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  CalendarIcon,
   CheckIcon,
   ChevronDownIcon,
   CloseIcon,

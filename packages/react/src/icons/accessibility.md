@@ -27,7 +27,7 @@ High contrast mode is tested with an icon in an icon button, simulated, in Chrom
 ## Known limits
 
 - An icon with a name inside a button adds its name to the button's. Leave the name out there.
-- Icons are not mirrored in languages written from right to left.
+- Icons are not mirrored in languages written from right to left. Pagination and the calendar of a date turn their own arrows.
 
 ## To check with VoiceOver
 

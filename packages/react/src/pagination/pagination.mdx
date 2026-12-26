@@ -1,0 +1,163 @@
+<Title summary="Splits a long list into pages, with a number for each and an arrow at both ends.">Pagination</Title>
+
+<Poster art="poster" caption="A working list of pages, shown larger than life. You are on page 2 of 3." scale={0.45}>
+  <LargePagination />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="basic" title="Links to pages" option="current, total, linkTo">
+
+`linkTo` gives the address of each page. The first page, the last page and the pages beside this one always show. Dots stand for the
+rest.
+
+</Work>
+
+<Work name="few-pages" title="A few pages" option="total">
+
+Up to 7 pages all show, with no dots. On the first and the last page, one arrow is soft and leads nowhere. With one page, nothing
+shows.
+
+</Work>
+
+<Work name="in-place" title="In place" option="onPageChange">
+
+Without `linkTo`, the numbers are buttons. Use this for a list that changes without a new address, such as search results in a
+dialog.
+
+</Work>
+
+<Work name="other-language" title="Another language" option="label, previousText, nextText, pageText">
+
+Every word that screen readers say can be replaced.
+
+</Work>
+
+<Work name="in-the-middle" title="In the middle" option="style">
+
+It starts where the text starts. Set `justifyContent` to `center` to put it in the middle.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+Inside a block, the numbers, the line and the focus outline change to colours that work on it.
+
+</Work>
+
+</Gallery>
+
+## Light and dark
+
+<LightAndDark />
+
+<Section title="When to use it">
+
+- Use it for a long list that people come back to, such as an archive, a collection or search results.
+- Use a "load more" button instead for a list that people only skim, such as new stories. It is a normal Button.
+- Do not split one story into pages to make it look shorter. People can scroll.
+- For the parts of one thing, such as an artist's works and life, use tabs.
+- Put it below the list. It has no margin of its own.
+
+</Section>
+
+<Section title="Links or buttons">
+
+Use `linkTo` where you can. People can then open a page in a new tab, send it to a friend and go back to it, and search engines find
+every page. It also works before JavaScript loads.
+
+For the `Link` of Next.js or React Router, use `renderLink`. Pass on everything that it gets.
+
+```tsx
+import { Pagination } from "newsprint-ui";
+import { Link } from "react-router";
+
+<Pagination
+  current={page}
+  total={12}
+  linkTo={(page) => `/prints?page=${page}`}
+  renderLink={({ href, ...props }) => <Link to={href} {...props} />}
+/>;
+```
+
+For Next.js, write `<Link {...props} />`. Its `Link` takes `href` as it is.
+
+`onPageChange` needs JavaScript, so in Next.js use it in a file with `"use client"`. With `linkTo`, Pagination also works in a server
+component.
+
+</Section>
+
+<Section title="Writing">
+
+- When a page has two of them, or two lists, give each its own `label`, such as "Pages of prints".
+- Do not use the word navigation in `label`. Screen readers already say it.
+- Keep the number in `pageText`. People who speak to their computer say the number that they see.
+- Say how much there is above the list, such as "28 to 36 of 90 prints".
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is a named area with a real list inside, so screen readers can jump to it.
+- Each number is read out as "Page 3", and each arrow as "Previous page" or "Next page". The dots are not read out.
+- This page is marked as the current page. It is bold with a thick line under it, so it does not depend on colour.
+- This page is still a link. If it changed into plain text, people with a keyboard would lose their place when a page opens without a
+  full load.
+- As links, an arrow that leads nowhere is not a link and is not read out. As a button, it stays, so that nobody loses their place
+  on the last page.
+- Every number and arrow is at least 44px high and wide.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="What your site does">
+
+Pagination only shows the pages and says which one was chosen. The rest is up to your site.
+
+- **Keep the page in the address,** such as `?page=3`. Then the back button and a shared link work.
+- **Give each page its own title,** such as "Prints, page 3 of 12". Search engines and browser tabs show it.
+- **Let page 1 have one address.** Link to `/prints`, not to `/prints?page=1`.
+- **When only the list changes,** scroll to its top and move focus to its heading. The heading needs `tabIndex={-1}`.
+- **If you do not move focus,** say what changed in an element with `role="status"`, as in the example above.
+
+</Section>
+
+<Section title="On a phone">
+
+It looks at the space that it has, not at the screen. In less than 396px, it hides the numbers beside this one: 1 … 5 … 10. This fits
+on one row on the smallest phones, up to 999 pages. Longer numbers and very large text go on to a new line.
+
+Give it an element that is as wide as the page or the column. Inside an element that is only as wide as its content, such as an
+inline block, it can only guess how much space there is.
+
+From page to page, the arrows stay in the same place, so people can press one again and again.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<nav>` also work, including `ref`, `className` and `style`. Use `linkTo` or `onPageChange`, not both.
+
+<Props />
+
+A `current` that does not exist shows the nearest page that does. The type `PaginationLinkProps` has what `renderLink` gets.
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-pagination`, `np-pagination-list` and `np-pagination-link`.
+
+For this page, use `.np-pagination-link[aria-current]`.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/pagination`. To see every state in Storybook, run `pnpm storybook` and open Pagination, Every
+State.
+
+</Section>

@@ -44,7 +44,8 @@ For a small choice beside a list, such as its order. It is still 44px high. Give
 <Section title="Writing">
 
 - Make the first, empty choice an instruction: "Choose a section".
-- Keep each choice to a few words, and start with the word that differs. A long one is cut off with three dots.
+- Keep each choice to a few words, and start with the word that differs. Where a long one does not fit,
+  some browsers cut it off with three dots and others use a second line.
 - Use an order that people expect: the alphabet, a map or time.
 
 </Section>
@@ -53,6 +54,9 @@ For a small choice beside a list, such as its order. It is still 44px high. Give
 
 - It is the browser's own `<select>`. On a phone it opens the phone's own picker, and on a computer people can type the first
   letters of a choice.
+- In Chrome, Edge and Safari on a computer, the open list has the look of the library too. Firefox shows its own list, until it
+  can be styled. All of them work the same way.
+- Each choice in the list is at least 44px high. The chosen one is filled, and the one in focus has a 3px outline.
 - The arrow is only a picture. Screen readers skip it, and a click on it opens the list.
 - It is at least 44px high and shows a 3px outline on focus.
 - An empty first choice that is `disabled` cannot be chosen again. Leave out `disabled` if no answer is fine too.
@@ -75,7 +79,8 @@ The styles are in the cascade layer `newsprint`, so your own CSS wins without `!
 versions: `np-select`, `np-select-text`, `np-select-icon`, and `np-select-box` around them. It shares the look of its box,
 `np-input`, with the other fields.
 
-The list that opens belongs to the browser, so CSS changes little in it.
+In browsers that can style the open list, it is `.np-select::picker(select)`, and each choice is a normal `option`. For the
+browser's own list everywhere, set `appearance: none` on `.np-select`.
 
 </Section>
 

@@ -1,6 +1,6 @@
 # Accordion: accessibility
 
-Last checked on 25 December 2026. This covers Accordion and AccordionItem.
+Last checked on 26 December 2026. This covers Accordion and AccordionItem.
 
 ## What a screen reader gets
 
@@ -22,13 +22,15 @@ In Chromium, Firefox and WebKit, unless it says otherwise. The tests are in `acc
 | Tab reaches each title. Enter and Space open and close it                                    | Real key presses                   |
 | Tab skips a link in a closed part, and reaches it in an open one                             | Real key presses                   |
 | The title is a heading, level 3 or the one you set                                           | The HTML                           |
-| With one at a time, the pressed title stays in place when a long part above it closes        | Measured after every painted frame |
+| With one at a time, the pressed title stays in place while a long part above it closes       | Measured after every painted frame, to 1px |
 | The same in a box that scrolls by itself                                                     | Measured                           |
 | A link opens the part and shows its title, also when it is pressed again                     | Real clicks                        |
 | It opens and closes before JavaScript loads, and React keeps what the reader opened          | Server HTML, then hydrated         |
 | The whole row is at least 44px high, in both themes, and opens the part                      | Measured, and a real click         |
 | Focus has a 3px outline with a 3px gap, on the page and on a block                           | Measured after a key press         |
-| Nothing moves when it opens                                                                  | Measured                           |
+| A part grows and shrinks smoothly, and one that starts open does not move                    | Measured in every frame            |
+| Nothing moves for people who ask for less motion                                             | Simulated, in Chromium only        |
+| An open part does not cut off a focus outline inside it                                      | Computed style                     |
 | Long words wrap, also with text twice as large                                               | Measured in a 288px space          |
 | Every story passes the axe rules, including text contrast                                    | Storybook's accessibility check    |
 | The line, the arrow and focus are visible in high contrast mode                              | Simulated, in Chromium only        |
@@ -51,6 +53,8 @@ In Chromium, Firefox and WebKit, unless it says otherwise. The tests are in `acc
 - With your own state, a part that the reader opens before JavaScript loads is not reported to `onToggle`.
 - Browsers without `<details name>`, from before September 2024, let several parts be open with `oneAtATime`.
 - Printing leaves out closed parts.
+- For the quarter of a second in which a part closes, Tab can still reach a link inside it.
+- Browsers without `::details-content`, such as Safari before 18.4, open and close a part at once.
 
 ## To check the search by hand
 

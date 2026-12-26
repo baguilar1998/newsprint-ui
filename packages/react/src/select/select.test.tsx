@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { expect, test, vi } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { describe, expect, test, vi } from "vitest";
+import { page, server, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { Select } from "./index.ts";
 
@@ -136,4 +136,109 @@ test("a disabled select looks it, and the keyboard skips it", async () => {
   expect(styleOf("Section").color).not.toBe(styleOf("Last").color);
   expect(styleOf("Order").textDecorationLine).toBe("none");
   expect(styleOf("Order").borderTopColor).toBe("rgba(0, 0, 0, 0)");
+});
+
+// Firefox has no list that CSS can style, so it shows its own.
+describe.skipIf(server.browser === "firefox")("the open list", () => {
+  const option = (name: string) => page.getByRole("option", { name });
+  const styleOf = (name: string) => getComputedStyle(option(name).element());
+  const list = () => getComputedStyle(page.getByRole("combobox").element(), "::picker(select)");
+
+  test("has the box, the font and the filled choice of the library", async () => {
+    await render(
+      <Select aria-label="Section" defaultValue="Books">
+        {options}
+      </Select>,
+    );
+    await userEvent.click(page.getByRole("combobox"));
+    await expect.element(option("Art")).toBeVisible();
+    expect(list()).toMatchObject({
+      borderTopWidth: "1px",
+      borderTopLeftRadius: "0px",
+      backgroundColor: "rgb(255, 255, 255)",
+      boxShadow: "none",
+    });
+    expect(styleOf("Art").fontFamily).toContain("Archivo");
+    expect(styleOf("Art").color).toBe("rgb(23, 23, 23)");
+    expect(styleOf("Books")).toMatchObject({ backgroundColor: "rgb(23, 23, 23)", color: "rgb(255, 255, 255)" });
+    for (const element of page.getByRole("option").elements()) {
+      expect(element.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  test("the mouse underlines a choice, and a click chooses it", async () => {
+    const onChange = vi.fn();
+    await render(
+      <Select aria-label="Section" onChange={onChange}>
+        {options}
+      </Select>,
+    );
+    await userEvent.click(page.getByRole("combobox"));
+    await option("Photography").hover();
+    expect(styleOf("Photography").textDecorationLine).toBe("underline");
+    expect(styleOf("Books").textDecorationLine).toBe("none");
+    await option("Photography").click();
+    await expect.element(page.getByRole("combobox")).toHaveValue("Photography");
+    expect(onChange).toHaveBeenCalledOnce();
+    await expect.element(option("Books")).not.toBeVisible();
+  });
+
+  test("the keyboard opens it, moves with a visible outline and chooses", async () => {
+    await render(<Select aria-label="Section">{options}</Select>);
+    await userEvent.tab();
+    await userEvent.keyboard(" ");
+    await expect.element(option("Art")).toBeVisible();
+    await userEvent.keyboard("{ArrowDown}");
+    await expect.element(option("Books")).toHaveFocus();
+    expect(styleOf("Books")).toMatchObject({ outlineStyle: "solid", outlineWidth: "3px", outlineOffset: "-3px" });
+    await userEvent.keyboard("{Enter}");
+    await expect.element(page.getByRole("combobox")).toHaveValue("Books");
+    await expect.element(page.getByRole("combobox")).toHaveFocus();
+  });
+
+  test("a choice that is not possible looks soft and cannot be chosen", async () => {
+    await render(
+      <Select aria-label="Section" defaultValue="">
+        <option value="" disabled>
+          Choose a section
+        </option>
+        {options}
+      </Select>,
+    );
+    await userEvent.click(page.getByRole("combobox"));
+    await expect.element(option("Art")).toBeVisible();
+    expect(styleOf("Choose a section")).toMatchObject({
+      color: "rgb(91, 91, 88)",
+      backgroundColor: "rgba(0, 0, 0, 0)",
+      cursor: "not-allowed",
+    });
+  });
+
+  test("in a dark theme and on a block it has their colours", async () => {
+    await render(
+      <>
+        <div data-np-scheme="dark">
+          <Select aria-label="Dark">{options}</Select>
+        </div>
+        <div data-np-scheme="dark" data-np-block="blue">
+          <Select aria-label="Block">{options}</Select>
+        </div>
+      </>,
+    );
+    const colours = (name: string) => {
+      const style = getComputedStyle(page.getByRole("combobox", { name }).element(), "::picker(select)");
+      return [style.backgroundColor, style.color];
+    };
+    expect(colours("Dark")).toEqual(["rgb(18, 18, 18)", "rgb(242, 241, 238)"]);
+    expect(colours("Block")).toEqual(["rgb(255, 255, 255)", "rgb(23, 23, 23)"]);
+  });
+});
+
+test("a list of several choices keeps the browser's own look", async () => {
+  await render(
+    <Select multiple aria-label="Sections">
+      {options}
+    </Select>,
+  );
+  expect(getComputedStyle(page.getByRole("listbox").element()).appearance).toBe("none");
 });

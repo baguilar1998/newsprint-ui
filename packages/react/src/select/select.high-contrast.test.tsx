@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { Select } from "./index.ts";
 
@@ -47,4 +47,21 @@ test("the text look is still underlined in high contrast mode", async () => {
   );
   expect(styleOf("Order").textDecorationLine).toBe("underline");
   expect(styleOf("Order").textDecorationColor).not.toBe("rgba(0, 0, 0, 0)");
+});
+
+test("the chosen option of the open list stands out in high contrast mode", async () => {
+  await render(
+    <Select aria-label="Section">
+      {option}
+      <option>Film</option>
+    </Select>,
+  );
+  await userEvent.click(page.getByRole("combobox"));
+  await expect.element(page.getByRole("option", { name: "Film" })).toBeVisible();
+  const [books, film] = page
+    .getByRole("option")
+    .elements()
+    .map((element) => getComputedStyle(element));
+  expect(books?.backgroundColor).not.toBe(film?.backgroundColor);
+  expect(books?.color).not.toBe(books?.backgroundColor);
 });

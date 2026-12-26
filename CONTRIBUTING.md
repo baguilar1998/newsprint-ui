@@ -48,7 +48,8 @@ To try the library in your own site before it is on npm, run `pnpm --filter news
 - Components are styled, and built on the browser's own elements. No other component library underneath.
 - Good defaults first. An option needs a real page that asks for it.
 - Every word a component shows or reads out can be replaced.
-- No gradients, shadows, rounded cards or small all-caps labels. Components do not move.
+- No gradients, shadows, rounded cards or small all-caps labels. Components stand still, apart from
+  the few in "Movement" in the design.
 - Text and controls meet WCAG 2.2 AA. Focus is always visible, and controls are at least 44px high.
 - As few code comments as possible.
 

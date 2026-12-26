@@ -2,4 +2,4 @@
 "newsprint-ui": minor
 ---
 
-Add six icons: close, search, share, chevron down, check and alert.
+Add nine icons: close, search, share, chevron down, arrow left, arrow right, calendar, check and alert.

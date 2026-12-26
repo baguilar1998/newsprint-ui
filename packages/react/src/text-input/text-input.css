@@ -42,4 +42,226 @@
   :is(.np-text-input, .np-text-input-before):is(:disabled, :has(+ :disabled)) {
     cursor: not-allowed;
   }
+
+  .np-date-input {
+    anchor-scope: --np-date-input;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .np-date-input > .np-input {
+    anchor-name: --np-date-input;
+  }
+
+  .np-date-input-button.np-button {
+    display: none;
+    isolation: isolate;
+    margin-inline-start: calc(-1 * var(--np-control-size));
+  }
+
+  /* Phones and tablets keep their own calendar, and so does a page without scripts. */
+  @media (scripting: enabled) and (pointer: fine) {
+    .np-date-input-button.np-button {
+      display: inline-flex;
+    }
+
+    .np-date-input ::-webkit-calendar-picker-indicator {
+      display: none;
+    }
+  }
+
+  /* Chrome puts an English date in an Arabic page on the left, where the button is. */
+  .np-date-input:dir(rtl) ::-webkit-datetime-edit {
+    text-align: right;
+  }
+
+  .np-date-input-button::after {
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    max-inline-size: 100%;
+  }
+
+  .np-date-input-button::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    z-index: -1;
+  }
+
+  .np-date-input-button.np-button-text:active:not(:disabled) {
+    background-color: transparent;
+  }
+
+  /* Firefox has no name for its own button, so ours covers it. */
+  @supports (-moz-appearance: none) {
+    .np-date-input-button:not(:disabled)::before {
+      background-color: var(--np-color-page);
+    }
+  }
+
+  .np-date-input-button:active:not(:disabled)::before {
+    background-color: var(--np-color-wall);
+  }
+
+  .np-calendar {
+    --np-calendar-space: min(var(--np-space-3), 2.5vw);
+    box-sizing: border-box;
+    inline-size: calc(7 * var(--np-control-size) + 2 * (var(--np-calendar-space) + var(--np-line-width)));
+    max-inline-size: calc(100vw - 32px);
+    max-block-size: calc(100dvh - 2 * var(--np-space-2));
+    padding: var(--np-calendar-space);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: var(--np-line-width) solid var(--np-color-field);
+    border-radius: var(--np-corner);
+    background-color: var(--np-color-page);
+    color: var(--np-color-ink);
+    font-family: var(--np-font-control);
+    font-size: min(var(--np-text-base), 8vw);
+    font-weight: var(--np-weight-text);
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: var(--np-line-height-base);
+    letter-spacing: normal;
+    text-align: start;
+  }
+
+  .np-calendar:empty {
+    display: none;
+  }
+
+  /* Without this, the calendar opens in the middle of the screen. */
+  @supports (inset-block-start: anchor(self-end)) {
+    .np-calendar {
+      position-anchor: --np-date-input;
+      position-try-fallbacks:
+        flip-inline,
+        flip-block,
+        flip-block flip-inline,
+        --np-calendar-low,
+        --np-calendar-low flip-inline;
+      inset-block: anchor(self-end) auto;
+      inset-inline: auto anchor(self-end);
+      margin: var(--np-space-2) 0;
+    }
+  }
+
+  /* For a low window, with no room above or below the field. */
+  @position-try --np-calendar-low {
+    inset-block: auto 0;
+  }
+
+  .np-calendar-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-block-size: max(var(--np-control-size), 2 * var(--np-line-height-heading) * var(--np-text-large));
+    margin-block-end: var(--np-space-2);
+  }
+
+  .np-calendar-month {
+    flex: 1 1 min-content;
+    font-variant-numeric: normal;
+  }
+
+  .np-calendar-arrows {
+    display: flex;
+    flex: none;
+  }
+
+  .np-calendar-arrow:dir(rtl) svg {
+    transform: scaleX(-1);
+  }
+
+  .np-calendar-days {
+    table-layout: fixed;
+    inline-size: 100%;
+    margin: 0;
+    border: 0;
+    border-spacing: 0;
+    font: inherit;
+  }
+
+  .np-calendar-days th {
+    padding: 0 0 var(--np-space-1);
+    border: 0;
+    border-block-end: var(--np-line-width) solid var(--np-color-line);
+    color: var(--np-color-soft);
+    font-size: var(--np-text-small);
+    font-weight: var(--np-weight-text);
+    line-height: var(--np-line-height-small);
+    text-align: center;
+  }
+
+  .np-calendar-days tbody::before {
+    content: "";
+    display: block;
+    block-size: calc(var(--np-focus-width) + var(--np-focus-gap));
+  }
+
+  .np-calendar-days td {
+    box-sizing: border-box;
+    block-size: var(--np-control-size);
+    padding: 0;
+    border: 0;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .np-calendar-day {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .np-calendar-day > span {
+    text-decoration-thickness: var(--np-line-current-width);
+    text-underline-offset: 0.25em;
+  }
+
+  .np-calendar-day[aria-current] {
+    font-weight: var(--np-weight-control);
+  }
+
+  .np-calendar-day:is([aria-current], :active:not([aria-disabled])) > span {
+    text-decoration-line: underline;
+  }
+
+  @media (hover: hover) {
+    .np-calendar-day:hover:not([aria-disabled]) > span {
+      text-decoration-line: underline;
+    }
+  }
+
+  .np-calendar-day[aria-disabled] {
+    color: var(--np-color-soft);
+    text-decoration: line-through 1px;
+    cursor: not-allowed;
+  }
+
+  .np-calendar-day[aria-selected] {
+    background-color: var(--np-color-ink);
+    color: var(--np-color-page);
+    font-weight: var(--np-weight-control);
+  }
+
+  /* The gap has a colour, so that the chosen day beside it does not fill it. */
+  .np-calendar-day:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+    outline-offset: var(--np-focus-gap);
+    box-shadow: 0 0 0 var(--np-focus-gap) var(--np-color-focus-ring, var(--np-color-page));
+  }
+
+  @media (forced-colors: active) {
+    .np-calendar-day[aria-disabled] {
+      color: GrayText;
+    }
+
+    .np-calendar-day[aria-selected] {
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
 }

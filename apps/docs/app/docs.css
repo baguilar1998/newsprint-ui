@@ -313,6 +313,14 @@
   align-items: stretch;
 }
 
+.canvas-work[data-steady] {
+  align-content: start;
+}
+
+.canvas-work-stacked[data-steady] {
+  justify-content: start;
+}
+
 .canvas .canvas-work.canvas-work-edge {
   padding-inline: 0;
   padding-block-end: 0;
@@ -981,19 +989,19 @@
   }
 }
 
-/* Prints show their work larger than life. A dialog on top of the page keeps its own size. */
-.work .np-dialog {
+/* Prints show their work larger than life. What opens on top of the page keeps its own size. */
+.work :is(.np-dialog, .np-calendar) {
   zoom: calc(1 / 1.5);
 }
 
 @media (max-width: 71.875rem) {
-  .work .np-dialog {
+  .work :is(.np-dialog, .np-calendar) {
     zoom: calc(1 / 1.15);
   }
 }
 
 @media (max-width: 53.75rem) {
-  .work .np-dialog {
+  .work :is(.np-dialog, .np-calendar) {
     zoom: 1;
   }
 }

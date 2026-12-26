@@ -29,6 +29,7 @@
 @import "../story-teaser/story-teaser.css";
 @import "../story-grid/story-grid.css";
 @import "../breadcrumbs/breadcrumbs.css";
+@import "../pagination/pagination.css";
 @import "../site-header/site-header.css";
 @import "../site-footer/site-footer.css";
 @import "../artwork-label/artwork-label.css";

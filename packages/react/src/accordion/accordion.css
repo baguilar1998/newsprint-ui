@@ -1,5 +1,6 @@
 @layer newsprint.components {
   .np-accordion-item {
+    --np-accordion-time: 250ms;
     border-block-start: var(--np-line-width) solid var(--np-color-line);
     color: var(--np-color-ink);
   }
@@ -36,6 +37,34 @@
 
   .np-accordion-item[open] > .np-accordion-title > .np-icon {
     scale: 1 -1;
+  }
+
+  /* A row can grow from nothing to the height of its content in every browser. A height cannot. */
+  @media (prefers-reduced-motion: no-preference) {
+    .np-accordion-item::details-content {
+      display: grid;
+      grid-template-rows: minmax(0, 0fr);
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      overflow: clip;
+      transition:
+        grid-template-rows var(--np-accordion-time) ease-out,
+        content-visibility var(--np-accordion-time) allow-discrete;
+    }
+
+    /* Not cut off once it is open, so that focus outlines inside show whole. */
+    .np-accordion-item[open]::details-content {
+      grid-template-rows: minmax(0, 1fr);
+      overflow: visible;
+      transition:
+        grid-template-rows var(--np-accordion-time) ease-out,
+        content-visibility var(--np-accordion-time) allow-discrete,
+        overflow 0s var(--np-accordion-time) allow-discrete;
+    }
+
+    .np-accordion-title > .np-icon {
+      transition: scale var(--np-accordion-time) ease-out;
+    }
   }
 
   @media (hover: hover) {

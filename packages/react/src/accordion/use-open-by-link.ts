@@ -1,5 +1,5 @@
 import { type RefObject, useEffect } from "react";
-import { openInPlace } from "./open-in-place.ts";
+import { openAtOnce } from "./open-in-place.ts";
 
 function targetOf(hash: string) {
   const id = hash.slice(1);
@@ -21,7 +21,7 @@ export function useOpenByLink(summary: RefObject<HTMLElement | null>) {
     const openFromAddress = () => {
       if (location.hash === lastHash) return;
       lastHash = location.hash;
-      if (details.contains(targetOf(lastHash))) openInPlace(details);
+      if (details.contains(targetOf(lastHash))) openAtOnce(details);
     };
 
     // Pressing the same link again does not change the address, so the press itself opens the part.
@@ -29,7 +29,7 @@ export function useOpenByLink(summary: RefObject<HTMLElement | null>) {
       const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("a[href]");
       if (!link || link.target || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (withoutHash(link.href) !== withoutHash(location.href)) return;
-      if (details.contains(targetOf(link.hash))) details.open = true;
+      if (details.contains(targetOf(link.hash))) openAtOnce(details);
     };
 
     openFromAddress();
