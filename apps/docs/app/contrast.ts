@@ -16,7 +16,7 @@ export function contrast(first: string, second: string) {
 
 /** Rounded down, so that 4.46 never looks like a pass. */
 export const contrastText = (first: string, second: string) =>
-  `${(Math.floor(contrast(first, second) * 10) / 10).toFixed(1)} to 1`;
+  `${(Math.floor(contrast(first, second) * 10) / 10).toFixed(1)}\u00a0to\u00a01`;
 
 /** Some of the first colour in the second. */
 export function mix(first: string, second: string, share: number) {

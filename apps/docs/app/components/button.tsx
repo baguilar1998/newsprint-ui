@@ -79,7 +79,7 @@ const prints: Prints = {
     ),
   },
   "on-a-block": {
-    wide: "always",
+    wide: "on desktop",
     shapes: (
       <>
         <rect x="410" width="410" height="400" data-np-block="yellow" />

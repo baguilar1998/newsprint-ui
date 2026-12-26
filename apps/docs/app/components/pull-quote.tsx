@@ -67,8 +67,8 @@ const prints: Prints = {
     shapes: (
       <>
         <rect width="820" height="400" data-np-block="teal" />
-        <circle cx="250" cy="110" r="160" data-np-block="yellow" />
-        <circle cx="600" cy="110" r="160" data-np-block="yellow" />
+        <path d="M660 0h160v44H660z" data-np-block="yellow" />
+        <circle cx="740" cy="44" r="36" />
       </>
     ),
   },

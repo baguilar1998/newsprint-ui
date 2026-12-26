@@ -3,8 +3,8 @@ import { createContext, type ReactNode, useContext } from "react";
 export interface Print {
   /** Shapes on a sheet of 400 by 400, or 820 by 400 when it is wide. A poster is 1200 by 600. */
   shapes: ReactNode;
-  /** Two columns, always or only above 860px. */
-  wide?: "always" | "on desktop";
+  /** Two columns, always or only above 860px, or the full width. A full sheet is 1240 by 400, and starts at -420. */
+  wide?: "always" | "on desktop" | "full";
   /** Puts the parts of the example under each other, at full width. */
   stacked?: boolean;
   /** Lets a part of a page that runs from edge to edge touch the sides and the bottom of the print. */

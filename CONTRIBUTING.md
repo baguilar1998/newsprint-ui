@@ -80,7 +80,8 @@ pnpm test
 pnpm changeset
 ```
 
-`pnpm changeset` asks what changed and writes it down for the next release. Pictures are only compared on the kind of computer they
-were made on. If a picture test fails on yours and you did not change how something looks, say so in the pull request.
+`pnpm changeset` asks what changed and writes it down for the next release. The shared pictures are made on
+Linux, by the check on GitHub. The ones you make on a Mac stay on your computer. If you change how something looks, the picture check
+fails and keeps its new pictures as `pictures`. Look at them, then put them in place of the old ones.
 
 By sending a change you agree that it is published under the MIT licence.

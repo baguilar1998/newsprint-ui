@@ -92,9 +92,37 @@ export const pathOf = (slug: string) => `/components/${slug}`;
 export const startPage: SitePage = {
   path: "/start",
   name: "Get started",
-  summary: "From an empty project to your first article page, in about ten minutes.",
+  summary: "Choose your framework, and make your first article page in about ten minutes.",
   words: "install setup next.js react router vite astro",
 };
+
+/** One whole guide for each framework. */
+export const guidePages: SitePage[] = [
+  {
+    path: "/start/next",
+    name: "Next.js",
+    summary: "A new Next.js site with its first article, in five steps.",
+    words: "install setup app router server components",
+  },
+  {
+    path: "/start/react-router",
+    name: "React Router",
+    summary: "A new React Router site with its first article, in five steps.",
+    words: "install setup remix",
+  },
+  {
+    path: "/start/vite",
+    name: "Vite",
+    summary: "A small app with its first article, in five steps.",
+    words: "install setup spa",
+  },
+  {
+    path: "/start/astro",
+    name: "Astro",
+    summary: "A new Astro site with its first article, in five steps.",
+    words: "install setup islands",
+  },
+];
 
 export const foundationPages: SitePage[] = [
   {
@@ -169,12 +197,20 @@ export const releasesPage: SitePage = {
   words: "changelog version changes npm",
 };
 
-export const sitePages = [startPage, foundationsPage, ...foundationPages, patternsPage, ...patternPages, releasesPage];
+export const sitePages = [
+  startPage,
+  ...guidePages,
+  foundationsPage,
+  ...foundationPages,
+  patternsPage,
+  ...patternPages,
+  releasesPage,
+];
 
 /** Shows a whole page alone, without the docs around it. */
 export const fullPathOf = (path: string) => `${path}/full`;
 
-/** The order of the previous and next links. */
+/** The order of the previous and next links. A guide is not in it, because its next step is not another framework. */
 export const pagesInOrder: { path: string; name: string }[] = [
   startPage,
   ...foundationPages,

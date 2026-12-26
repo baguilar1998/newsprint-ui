@@ -1,0 +1,125 @@
+<Title summary="A new Next.js site with its first article, in five steps.">Next.js</Title>
+
+<Section title="1. Start a project">
+
+If you already have a project, go to step 2.
+
+<Commands
+  npm={`npx create-next-app@latest magazine --yes
+cd magazine`}
+  pnpm={`pnpm create next-app@latest magazine --yes
+cd magazine`}
+/>
+
+</Section>
+
+<Section title="2. Add Newsprint UI">
+
+<AddLibrary />
+
+</Section>
+
+<Section title="3. Add the styles">
+
+The new project has styles of its own, and they would win. Replace everything in this file:
+
+<Styles file="app/globals.css" />
+
+Then replace the layout. This one leaves out the starter's fonts:
+
+```tsx app/layout.tsx
+import type { ReactNode } from "react";
+import "./globals.css";
+
+export const metadata = { title: "Magazine" };
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+</Section>
+
+<Section title="4. Show a button">
+
+Start small, to see that it works. Replace everything in this file:
+
+```tsx app/page.tsx
+import { Button } from "newsprint-ui";
+
+export default function Home() {
+  return <Button variant="main">Subscribe</Button>;
+}
+```
+
+<Commands npm="npm run dev" pnpm="pnpm dev" />
+
+Open `localhost:3000`. You should see this:
+
+<Result />
+
+If the button has square corners and heavy words, the styles and fonts work. If it is a small grey box, look at step 3 again.
+
+</Section>
+
+<Section title="5. Write your first article">
+
+Save <a href="/pictures/apples.jpg" download>this picture</a> in your project as `public/pictures/apples.jpg`. Then replace the
+page again:
+
+<Article file="app/page.tsx" />
+
+This is the result, working. Change the words, the picture and the colour to your own.
+
+<FirstArticleFrame />
+
+</Section>
+
+<Section title="Links">
+
+The components do not make links. You give them yours, so use `Link` from Next.js:
+
+```tsx
+import Link from "next/link";
+import { StoryTeaser } from "newsprint-ui";
+
+<StoryTeaser title={<Link href="/stories/apples">Apples, and nothing else</Link>} />;
+```
+
+</Section>
+
+<Section title="Server and client">
+
+Pages work on the server, and so do the components. Write `"use client"` at the top of your own file only when it holds state,
+such as an open dialog:
+
+```tsx app/letter.tsx
+"use client";
+
+import { Button, Dialog } from "newsprint-ui";
+import { useState } from "react";
+
+export function Letter() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Write to us</Button>
+      <Dialog open={open} onClose={() => setOpen(false)} title="Write to us">
+        <p>letters@example.com</p>
+      </Dialog>
+    </>
+  );
+}
+```
+
+</Section>
+
+<Section title="What to do next">
+
+<NextSteps />
+
+</Section>

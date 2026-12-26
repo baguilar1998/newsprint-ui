@@ -21,9 +21,9 @@ function hitHeight(element: Element) {
   const hits = (y: number) => document.elementFromPoint(x, y) === element;
   let above = 0;
   let below = 0;
-  while (hits(middle - above - 0.5)) above += 0.5;
-  while (hits(middle + below + 0.5)) below += 0.5;
-  return above + below;
+  while (hits(middle - above - 0.1)) above += 0.1;
+  while (hits(middle + below + 0.1)) below += 0.1;
+  return Math.round(above + below);
 }
 
 describe("names", () => {
@@ -178,7 +178,7 @@ describe("links", () => {
         <Byline authors={<a href="#ines">Ines Calloway</a>} date="18 December 2026" />
       </div>,
     );
-    expect(hitHeight(link("Ines Calloway"))).toBeGreaterThanOrEqual(43.5);
+    expect(hitHeight(link("Ines Calloway"))).toBeGreaterThanOrEqual(44);
     await rerender(
       <div style={{ padding: 40 }}>
         <Byline authors={<TextLink href="#ines">Ines Calloway</TextLink>}>
@@ -188,8 +188,8 @@ describe("links", () => {
         </Byline>
       </div>,
     );
-    expect(hitHeight(link("Ines Calloway"))).toBeGreaterThanOrEqual(43.5);
-    expect(hitHeight(page.getByRole("button").element())).toBeGreaterThanOrEqual(43.5);
+    expect(hitHeight(link("Ines Calloway"))).toBeGreaterThanOrEqual(44);
+    expect(hitHeight(page.getByRole("button").element())).toBeGreaterThanOrEqual(44);
   });
 
   test("a name of two letters is 44px wide to press", async () => {

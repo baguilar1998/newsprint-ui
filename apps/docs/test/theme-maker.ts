@@ -6,17 +6,20 @@ export async function checkThemeMaker({ check, open }: Checks) {
   const page = await open("/foundations/themes/");
   const maker = page.locator(".maker");
   const status = maker.getByRole("status").first();
-  const colour = (name: string, place = 0) => maker.getByLabel(name, { exact: true }).nth(place);
+  const colour = (name: string) => maker.getByLabel(name, { exact: true });
 
   check((await status.innerText()).includes("enough contrast"), "it warns about the theme we made ourselves");
-  await colour("Ink").fill("#cccccc");
-  check((await status.innerText()).includes("Ink on the page, light: 1.6 to 1"), "it does not warn about pale words");
-  await colour("Ink").fill("#3a0d2e");
+  await colour("Light ink").fill("#cccccc");
+  check(
+    (await status.innerText()).includes("Ink on the page, light: 1.6\u00a0to\u00a01"),
+    "it does not warn about pale words",
+  );
+  await colour("Light ink").fill("#3a0d2e");
   check((await status.innerText()).includes("enough contrast"), "it still warns after a good colour");
 
-  await colour("Page").fill("#fff4e6");
-  await colour("Ink", 1).fill("#ffe9c9");
-  await colour("Page", 1).fill("#201018");
+  await colour("Light page").fill("#fff4e6");
+  await colour("Dark ink").fill("#ffe9c9");
+  await colour("Dark page").fill("#201018");
   await colour("Block").fill("#a9e5c8");
   await maker.getByLabel("Headlines").selectOption("Courier New");
   await maker.getByLabel("Reading").selectOption("Libre Franklin");

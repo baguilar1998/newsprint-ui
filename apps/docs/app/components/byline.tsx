@@ -101,13 +101,7 @@ function LargeByline() {
   );
 }
 
-const sample = (
-  <Byline
-    authors={<a href="#sample">Ines Calloway</a>}
-    date="18 December 2026"
-    style={{ width: "min(85%, 10rem)", marginInline: "auto" }}
-  />
-);
+const sample = <Byline authors={<a href="#sample">Ines Calloway</a>} date="18 December 2026" />;
 
 export default function BylinePage() {
   return <ComponentPage docs={docs} prints={prints} sample={sample} parts={{ LargeByline }} />;
