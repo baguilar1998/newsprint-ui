@@ -211,7 +211,7 @@ colours are new work. Its exact values are in `docs/design/direction.md` in the 
 
 ## The docs home page
 
-Approved by Brian in step 3. It is the only page where pictures move.
+Approved by Brian in step 3. It is the only page where pictures move, apart from the readme on GitHub.
 
 - Flat shapes in the category colours rearrange on a white wall, every 4 seconds. A Pause button is always there.
 - Beside the reasons to use the library, the shapes rearrange as the reader scrolls. On a phone, each reason has its own picture.

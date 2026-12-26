@@ -16,7 +16,12 @@ Styled React components for art, journalism and blogging sites.
 
 </div>
 
-![A magazine's front page made with Newsprint UI: a slab headline on a blue block beside Hokusai's wave, and three pictures hung at one height.](docs/front-page.jpg)
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/pages-still-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/pages-still.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/pages-dark.svg">
+  <img src="docs/pages.svg" alt="Build sites for magazines, museums and blogs. The same flat, coloured shapes form a front page, then a gallery with a visitor, then a blog post." width="100%">
+</picture>
 
 ## What it is
 
