@@ -25,7 +25,7 @@ export function LetterForm() {
         Read the <TextLink href="#rules">house rules</TextLink> first.
       </Text>
       <Notice>We answer every letter.</Notice>
-      <Field label="Your name" hint="As we should print it." required>
+      <Field label="Name" hint="As we should print it." required>
         <TextInput name="name" />
       </Field>
       <Field label="Section">

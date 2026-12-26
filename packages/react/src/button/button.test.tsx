@@ -352,3 +352,7 @@ test("the server's HTML starts in the browser without a mismatch", async () => {
   root.unmount();
   container.remove();
 });
+
+test("fails on purpose", () => {
+  expect(1).toBe(2);
+});

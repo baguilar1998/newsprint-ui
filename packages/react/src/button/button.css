@@ -12,7 +12,7 @@
     margin: 0;
     padding: var(--np-space-2) var(--np-space-4);
     border: var(--np-line-width) solid var(--np-button-quiet-line, transparent);
-    border-radius: var(--np-corner);
+    border-radius: 12px;
     background-color: var(--np-button-quiet, var(--np-color-wall));
     color: var(--np-color-ink);
     font-family: var(--np-font-control);
