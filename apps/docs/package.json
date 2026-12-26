@@ -7,7 +7,7 @@
     "dev": "react-router dev --port 6007",
     "build": "react-router build",
     "typecheck": "react-router typegen && tsc --noEmit",
-    "test": "react-router build && node test/pages.ts"
+    "test": "node test/releases.ts && react-router build && node test/pages.ts"
   },
   "devDependencies": {
     "@fontsource/archivo": "5.3.1",

@@ -1,0 +1,74 @@
+name: New pictures
+
+run-name: New pictures for ${{ github.ref_name }}
+
+# Start it by hand on a branch. It makes the Linux pictures again and adds the ones that changed to the branch.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pictures-${{ github.ref }}
+
+jobs:
+  # This job runs the code of the branch, so it can only read.
+  make:
+    if: github.ref_type == 'branch' && github.ref_name != github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.collect.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm --filter "newsprint-ui..." build
+      - run: pnpm test:pictures --update
+      - id: collect
+        run: |
+          mkdir "$RUNNER_TEMP/pictures"
+          git ls-files --modified --others --exclude-standard -z -- 'packages/react/src/**/*-chromium-linux.png' |
+            xargs -0 -r cp --parents -t "$RUNNER_TEMP/pictures"
+          names=$(cd "$RUNNER_TEMP/pictures" && find . -name '*.png' -printf '- %f\n' | sort)
+          echo "changed=$([ -n "$names" ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "### Pictures that are new or changed" "${names:-None.}" >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.collect.outputs.changed == 'yes'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: new-pictures
+          path: ${{ runner.temp }}/pictures
+
+  # This job can write, so it runs nothing from the branch. It only copies pictures.
+  add:
+    needs: make
+    if: needs.make.outputs.changed == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: new-pictures
+          path: ${{ runner.temp }}/pictures
+      - env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          (cd "$RUNNER_TEMP/pictures" && find packages/react/src -type f -path '*/__screenshots__/*-chromium-linux.png' -print0) |
+            while IFS= read -r -d '' file; do install -D -m 644 "$RUNNER_TEMP/pictures/$file" "$file"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- packages/react/src
+          git commit -m "Make the Linux pictures again"
+          git push origin "HEAD:refs/heads/$BRANCH"

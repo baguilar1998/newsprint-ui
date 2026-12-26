@@ -1,8 +1,9 @@
-import { readdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
-import type { Release, ThemeValues } from "./app/site-data.ts";
+import type { ThemeValues } from "./app/site-data.ts";
 import { pageTexts, readSearch, readSummaries } from "./read-pages.ts";
+import { readReleases } from "./read-releases.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const prefix = "docs-data:";
@@ -28,26 +29,6 @@ async function readThemes() {
       ]),
     ),
   };
-}
-
-const oneLine = (text: string) => text.trim().replace(/\s+/g, " ");
-
-async function readReleases(): Promise<Release[]> {
-  const folder = `${root}.changeset/`;
-  const files = (await readdir(folder)).filter((file) => file.endsWith(".md") && file !== "README.md");
-  const coming = await Promise.all(
-    files.map(async (file) => oneLine((await readFile(folder + file, "utf8")).split(/^---$/m).slice(2).join("---"))),
-  );
-  const changelog = await readFile(`${root}packages/react/CHANGELOG.md`, "utf8").catch(() => "");
-  const published = changelog
-    .split(/^## /m)
-    .slice(1)
-    .map((release) => {
-      const [version = "", ...changes] = release.split(/^- (?:[0-9a-f]{7,}: )?/m);
-      return { name: version.split("\n")[0]!, changes: changes.map((change) => oneLine(change.split(/^#/m)[0]!)) };
-    });
-  const name = published.length ? "Coming next" : "Coming in 0.1";
-  return coming.length ? [{ name, changes: coming }, ...published] : published;
 }
 
 const readers: Record<string, () => Promise<unknown>> = {
