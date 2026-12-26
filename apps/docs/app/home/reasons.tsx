@@ -26,15 +26,15 @@ const reasons: Reason[] = [
     live: (
       <div className="stack">
         <Heading level={3} size="heading">
-          <a href="#make">The blue that came from Berlin</a>
+          <a href="#not-an-app">The blue that came from Berlin</a>
         </Heading>
         <Text size="base" tone="soft">
           Ines Calloway, 18 December
         </Text>
         <TagList aria-label="Topics">
-          <TextLink href="#make">Hokusai</TextLink>
-          <TextLink href="#make">Pigments</TextLink>
-          <TextLink href="#make">Japan</TextLink>
+          <TextLink href="#not-an-app">Hokusai</TextLink>
+          <TextLink href="#not-an-app">Pigments</TextLink>
+          <TextLink href="#not-an-app">Japan</TextLink>
         </TagList>
       </div>
     ),

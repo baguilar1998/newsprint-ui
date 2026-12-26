@@ -1,6 +1,6 @@
 import "../home/home.css";
 import { Hero } from "../home/hero.tsx";
-import { Make } from "../home/make.tsx";
+import { NotAnApp } from "../home/not-an-app.tsx";
 import { Reasons } from "../home/reasons.tsx";
 
 export default function HomePage() {
@@ -8,7 +8,7 @@ export default function HomePage() {
     <div className="page home">
       <Hero />
       <Reasons />
-      <Make />
+      <NotAnApp />
     </div>
   );
 }
