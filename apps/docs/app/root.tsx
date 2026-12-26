@@ -29,14 +29,31 @@ const names: Record<string, string> = Object.fromEntries([
   [fullPathOf("/start"), "Your first article, full screen"],
 ]);
 
+function describe(path: string) {
+  if (!path) return { title: "Newsprint UI, for stories and art", summary: homeSummary };
+  return { title: `${names[path] ?? "Page not found"}, Newsprint UI`, summary: summaries[path] };
+}
+
 export function meta({ location }: MetaArgs) {
   const path = location.pathname.replace(/\/$/, "");
-  if (!path) {
-    return [{ title: "Newsprint UI, for stories and art" }, { name: "description", content: homeSummary }];
-  }
-  const title = `${names[path] ?? "Page not found"}, Newsprint UI`;
-  const summary = summaries[path];
-  return summary ? [{ title }, { name: "description", content: summary }] : [{ title }];
+  const { title, summary } = describe(path);
+  if (path && !names[path]) return [{ title }, { name: "robots", content: "noindex" }];
+  const address = `${SITE_URL}${path}/`;
+  return [
+    { title },
+    { name: "description", content: summary ?? homeSummary },
+    { tagName: "link", rel: "canonical", href: address },
+    { property: "og:type", content: "website" },
+    { property: "og:site_name", content: "Newsprint UI" },
+    { property: "og:title", content: title },
+    { property: "og:description", content: summary ?? homeSummary },
+    { property: "og:url", content: address },
+    { property: "og:image", content: `${SITE_URL}/share.png` },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: "Newsprint UI, above a front page made of flat, coloured shapes." },
+    { name: "twitter:card", content: "summary_large_image" },
+  ];
 }
 
 export function Layout({ children }: { children: ReactNode }) {

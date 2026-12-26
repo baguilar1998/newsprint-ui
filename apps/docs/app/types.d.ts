@@ -1,3 +1,6 @@
+/** The main address of the site, without a "/" at the end. */
+declare const SITE_URL: string;
+
 declare module "docs-of:*" {
   const docs: import("./component-page.tsx").ComponentDocs;
   export default docs;

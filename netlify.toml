@@ -1,0 +1,15 @@
+# The docs at "/", and Storybook at "/storybook". One site, because each live update costs credits.
+[build]
+  command = "pnpm build:site"
+  publish = "apps/docs/build/client"
+  # Stops when nothing on the site changed since the last build. Without an earlier build, both commits are the same.
+  ignore = '''
+    [ "$CACHED_COMMIT_REF" != "$COMMIT_REF" ] &&
+    git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- \
+      .changeset apps packages netlify.toml package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/join-site.ts \
+      ':!apps/docs/test' ':!packages/react/test' ':!packages/tokens/test' ':!*.test.tsx' ':!*/__screenshots__/*' ||
+    exit 1
+  '''
+
+[build.environment]
+  NODE_VERSION = "24"

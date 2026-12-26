@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import { defineConfig } from "vite";
 import { componentDocsPlugin } from "./component-docs-plugin.ts";
 import { siteDataPlugin } from "./site-data-plugin.ts";
+import { siteUrl } from "./site-url.ts";
 
 interface MarkdownNode {
   type: string;
@@ -25,6 +26,7 @@ const remarkFileNames = () => {
 const packages = (path: string) => fileURLToPath(new URL(`../../packages/${path}`, import.meta.url));
 
 export default defineConfig({
+  define: { SITE_URL: JSON.stringify(siteUrl) },
   resolve: {
     alias: [
       { find: /^newsprint-ui$/, replacement: packages("react/src/index.ts") },
