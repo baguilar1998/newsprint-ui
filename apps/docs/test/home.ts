@@ -1,4 +1,5 @@
 import type { BrowserType, Page } from "playwright";
+import { findBrokenWords } from "./checks.ts";
 
 const threeScenes = 12_000;
 
@@ -40,6 +41,12 @@ export async function findHomeProblems(type: BrowserType, site: string) {
   });
   await page.waitForTimeout(300);
   check(firstReason !== (await shapesIn(page, ".stage")), "the picture does not follow the reasons");
+
+  for (const width of [320, 440, 720, 850, 1040, 1360, 1440, 1560, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const broken = await page.locator(".parts li a").evaluateAll(findBrokenWords);
+    check(broken.length === 0, `at ${width}px a line breaks inside ${broken}`);
+  }
 
   const still = await open(390, "reduce");
   check(await still.getByRole("button", { name: "Play" }).isVisible(), "less motion does not start paused");

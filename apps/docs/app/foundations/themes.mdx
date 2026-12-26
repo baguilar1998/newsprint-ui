@@ -1,0 +1,71 @@
+<Title summary="Change the colours, fonts, corners and spacing, then copy a short CSS file.">Themes</Title>
+
+<ThemeMaker />
+
+<Section title="Use your theme">
+
+Put the CSS in a file of your own, and import it after the library's styles. Then name the theme on the page.
+
+```tsx
+import "newsprint-ui/styles.css";
+import "./my-theme.css";
+```
+
+```html
+<html data-np-theme="mine">
+```
+
+It also works on one part of a page, such as the pages of one festival.
+
+```html
+<section data-np-theme="mine">
+```
+
+</Section>
+
+<Section title="What a theme can change">
+
+| Can change | Stays the same |
+|---|---|
+| All page colours, in light and dark | One meaning for each name |
+| The block colour and the category colours | Dark words on blocks, and the category's name in words |
+| The three fonts and their weights | The job of each font |
+| Text sizes | The eight steps |
+| The spacing, the side margin and the widest page | The twelve columns and the order of the page |
+| The corners | No shadows and no gradients |
+
+</Section>
+
+<Section title="The page colours">
+
+Each colour has a light and a dark value, such as `--np-light-ink` and `--np-dark-ink`. The names are `page`, `ink`, `soft`,
+`wall`, `line`, `focus`, `field` and `error`. [Colour](/foundations/colour) says what each one is for.
+
+The theme maker above mixes `soft`, `wall`, `line` and `field` from your ink and page. Change them by hand if you like others
+better, and check the contrast again.
+
+</Section>
+
+<Section title="The Bevy theme">
+
+Bevy is a site about cocktails, and its theme comes with the library. It is a full example, with other fonts, sizes and widths.
+
+```tsx
+import "newsprint-ui/themes/bevy.css";
+```
+
+```html
+<html data-np-theme="bevy">
+```
+
+It needs the font Libre Franklin.
+
+</Section>
+
+<Section title="Every variable">
+
+These are the values of the default theme. Components can have a few more of their own, and their pages list them.
+
+<EveryVariable />
+
+</Section>

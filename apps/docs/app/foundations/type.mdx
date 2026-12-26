@@ -1,0 +1,51 @@
+<Title summary="Three fonts, eight sizes and five weights.">Type</Title>
+
+<Poster art="poster" caption="The three fonts: Besley, Source Serif 4 and Archivo." />
+
+<Section title="Three fonts, three jobs">
+
+A font keeps its job on every page, so people learn what is a story and what is a button.
+
+<Fonts />
+
+All three are free to use, under the SIL Open Font License. The library names them but does not include them. [Get
+started](/start) shows how to add them.
+
+</Section>
+
+<Section title="Eight sizes">
+
+There are eight sizes and no others. The three largest follow the width of the window, between the two numbers.
+
+<Sizes />
+
+</Section>
+
+<Section title="Weights">
+
+<Weights />
+
+</Section>
+
+<Section title="Rules">
+
+- Use a Heading, a Text or one of the reading components. They bring the right font, size and weight together.
+- Text to read has lines of about 60 to 75 characters, and is never wider than 640px.
+- A title longer than about 45 characters uses the lead size.
+- Use italics only for titles of works and real emphasis.
+- Use sentence case everywhere. No small words in all capitals.
+- The largest value of a size is at most 2.5 times its smallest. Beyond that, zooming in the browser cannot double the text.
+
+</Section>
+
+<Section title="In your own CSS">
+
+Use the variables, so that your part follows the theme too.
+
+```css
+.my-note {
+  font: var(--np-weight-text) var(--np-text-base) / var(--np-line-height-base) var(--np-font-control);
+}
+```
+
+</Section>

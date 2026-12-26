@@ -7,6 +7,8 @@ export interface Print {
   wide?: "always" | "on desktop";
   /** Puts the parts of the example under each other, at full width. */
   stacked?: boolean;
+  /** Lets a part of a page that runs from edge to edge touch the sides and the bottom of the print. */
+  edge?: boolean;
 }
 
 export type Prints = Record<string, Print>;
@@ -26,7 +28,15 @@ export function Canvas({ print, viewBox, children }: { print: Print; viewBox: st
       <svg aria-hidden="true" viewBox={viewBox} preserveAspectRatio="xMaxYMin slice">
         {print.shapes}
       </svg>
-      {children && <div className={print.stacked ? "canvas-work canvas-work-stacked" : "canvas-work"}>{children}</div>}
+      {children && (
+        <div
+          className={["canvas-work", print.stacked && "canvas-work-stacked", print.edge && "canvas-work-edge"]
+            .filter(Boolean)
+            .join(" ")}
+        >
+          {children}
+        </div>
+      )}
     </div>
   );
 }

@@ -1,4 +1,7 @@
-import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import { Button } from "newsprint-ui";
+import { type ComponentProps, type CSSProperties, type ReactNode, useRef, useState } from "react";
+import { Link } from "react-router";
+import { idOf } from "./pages.ts";
 import { Canvas, usePrint } from "./print.tsx";
 
 export function Title({ summary, children }: { summary: string; children: string }) {
@@ -31,7 +34,7 @@ export function Poster({ art, caption, scale, children }: PosterProps) {
 
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="section">
+    <section className="section" id={idOf(title)}>
       <h2>{title}</h2>
       <div>{children}</div>
     </section>
@@ -53,4 +56,28 @@ export function CodeBlock(props: ComponentProps<"pre">) {
   return <pre tabIndex={0} {...props} />;
 }
 
-export const mdxComponents = { Title, Poster, Section, More, pre: CodeBlock };
+export function Code(props: ComponentProps<"pre">) {
+  const block = useRef<HTMLDivElement>(null);
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    await navigator.clipboard.writeText(block.current?.querySelector("pre")?.textContent?.trim() ?? "");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+  return (
+    <div className="code" ref={block}>
+      <CodeBlock {...props} />
+      <Button variant="text" onClick={copy}>
+        {copied ? "Copied" : "Copy the code"}
+      </Button>
+      <span role="status" className="np-visually-hidden">
+        {copied && "Copied"}
+      </span>
+    </div>
+  );
+}
+
+const PageLink = ({ href = "", ...props }: ComponentProps<"a">) =>
+  href.startsWith("/") ? <Link {...props} to={href} /> : <a {...props} href={href} />;
+
+export const mdxComponents = { Title, Poster, Section, More, pre: Code, a: PageLink };

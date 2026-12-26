@@ -9,7 +9,7 @@ const components = fileURLToPath(new URL("../../packages/react/src/", import.met
 const literal = /^(".*"|[\d.]+|true|false)$/;
 const resolver = new builtinResolvers.FindExportedDefinitionsResolver();
 
-async function readProps(filename: string) {
+export async function readProps(filename: string) {
   return parse(await readFile(filename, "utf8"), { filename, resolver }).map((component) => {
     const props = Object.entries(component.props ?? {})
       .filter(([, prop]) => prop.tsType)

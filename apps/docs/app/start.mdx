@@ -1,51 +1,125 @@
-<Title summary="From an empty project to your first button, in about five minutes.">Get started</Title>
+<Title summary="From an empty project to your first article page, in about ten minutes.">Get started</Title>
 
 <Poster art="palette" caption="The ten category colours and one ink." />
 
 <Section title="What it needs">
 
-It needs React 19, and works in Next.js, React Router, Vite and Astro. It is not on npm yet.
+It needs React 19. It works in Next.js, React Router, Vite and Astro, and each one has a short note below.
+
+**It is not on npm yet**, so `npm install newsprint-ui` does not work today. The next step shows how to try it before that.
 
 </Section>
 
-<Section title="Add the styles">
+<Section title="1. Install it">
 
-Import them once, at the top of your app.
+Until it is on npm, build it from the code and add the packed file to your project. You need Node 24.11 and pnpm 12.
 
-```tsx
-import "newsprint-ui/styles.css";
+In the folder of Newsprint UI:
+
+```bash
+pnpm install
+pnpm build
+cd packages/react
+pnpm pack
 ```
 
+This makes a file called `newsprint-ui-0.0.0.tgz`. In the folder of your own project, add that file and the three fonts:
+
+```bash
+npm install ../newsprint-ui/packages/react/newsprint-ui-0.0.0.tgz
+npm install @fontsource/besley @fontsource/source-serif-4 @fontsource/archivo
+```
+
+Change the first path if your two folders are not next to each other.
+
 </Section>
 
-<Section title="Add the fonts">
+<Section title="2. Add the styles and fonts">
 
-The library names its fonts but does not include them. Without them, it uses Georgia and the device's own sans-serif.
+Import them once, in the file that starts your app.
 
 ```tsx
 import "@fontsource/besley/700.css";
+import "@fontsource/besley/800.css";
+import "@fontsource/besley/900.css";
 import "@fontsource/source-serif-4/400.css";
+import "@fontsource/source-serif-4/400-italic.css";
+import "@fontsource/source-serif-4/700.css";
+import "@fontsource/source-serif-4/700-italic.css";
 import "@fontsource/archivo/400.css";
 import "@fontsource/archivo/600.css";
+import "newsprint-ui/styles.css";
+import "newsprint-ui/categories.css";
 ```
+
+Then take away the browser's own space around the page, in your own CSS:
+
+```css
+body {
+  margin: 0;
+}
+```
+
+The library names its fonts but does not include them. Without them, it uses Georgia and the device's own sans-serif.
+
+`categories.css` holds the ten colours. Leave it out if you want black, white and one colour.
 
 </Section>
 
-<Section title="Use a component">
+<Section title="3. Your first article">
+
+Copy this into a new file, `first-article.tsx`, and show `<FirstArticle />` on a page. Put your own words, links and picture in it.
+
+<FirstArticle />
+
+This is the result, working:
+
+<FirstArticleFrame />
+
+</Section>
+
+<Section title="Next.js">
+
+Import the styles and fonts in `app/layout.tsx`. The reading components work on the server. Give your own component
+`"use client"` when it holds state, such as an open dialog.
+
+Links in the components are yours, so use `Link` from Next.js where you would write `<a>`:
 
 ```tsx
-import { Button } from "newsprint-ui";
-
-<Button variant="main">Subscribe</Button>
+<StoryTeaser title={<Link href="/stories/apples">Apples, and nothing else</Link>} />
 ```
 
 </Section>
 
-<Section title="In Astro">
+<Section title="React Router">
 
-Put a form in a `.tsx` file of its own, then use that file on your page. Astro draws each React component separately, so a `Field`
-written straight in an `.astro` page cannot find its input, and its label does nothing. The same is true for `RadioGroup` and
-`TagList`.
+Import the styles and fonts in `app/root.tsx`. Use its `Link` wherever a component takes a link.
+
+</Section>
+
+<Section title="Vite">
+
+Import the styles and fonts in `src/main.tsx`.
+
+</Section>
+
+<Section title="Astro">
+
+Add React with `npx astro add react`, and import the styles and fonts in your layout.
+
+Astro draws each React component on its own. Parts that talk to each other must therefore stand together in one `.tsx` file: a
+`Field` and its input, `RadioGroup`, `Tabs`, and an `Accordion` with `oneAtATime`. `TagList`, `StoryGrid` and `Breadcrumbs`
+belong there too, with everything inside them. Then use that file on the page.
+
+```astro
+---
+import { Visit } from "../components/visit";
+---
+
+<Visit client:load />
+```
+
+Use `client:load` for anything that people press, type in or open. Reading components need no `client:` at all.
 
 </Section>
 
@@ -60,38 +134,23 @@ it.
 
 </Section>
 
-<Section title="Category colours">
+<Section title="Your own CSS">
 
-Import `newsprint-ui/categories.css`, then name a colour: `blue`, `pink`, `orange`, `stone`, `green`, `yellow`, `lime`, `sand`,
-`amber` or `teal`.
-
-```html
-<section data-np-block="blue">
-```
-
-Or name your own. Check that dark text is readable on it.
+The library's styles are in a cascade layer, so your own CSS wins without `!important`. Watch out for rules about every link. This
+one leaves the library's links and buttons alone:
 
 ```css
-[data-np-block="opinion"] {
-  --np-color-block: #f6d55c;
+a:not([class^="np-"]) {
+  color: inherit;
 }
 ```
 
 </Section>
 
-<Section title="Make a theme">
+<Section title="What to do next">
 
-A theme is a short CSS file. Set only what you want to change, and use `data-np-theme` on the page or on one part of it.
-
-```css
-[data-np-theme="mine"] {
-  --np-font-headline: "Libre Franklin", sans-serif;
-  --np-light-ink: #1a1a1c;
-  --np-dark-ink: #f1f1f3;
-}
-```
-
-Each page colour has a light and a dark value: `page`, `ink`, `soft`, `wall`, `line`, `focus`, `field` and `error`. The Bevy theme is a
-full example: import `newsprint-ui/themes/bevy.css` and set `data-np-theme="bevy"`.
+- See whole pages, and copy their code, in [Patterns](/patterns).
+- Change the colours and fonts in [Themes](/foundations/themes).
+- Press / on any page to search.
 
 </Section>

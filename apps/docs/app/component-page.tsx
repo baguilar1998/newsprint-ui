@@ -1,5 +1,5 @@
 import { type ComponentType, createContext, type ReactNode, useContext } from "react";
-import { CodeBlock, More, mdxComponents } from "./mdx.tsx";
+import { Code, More, mdxComponents } from "./mdx.tsx";
 import { Canvas, type Prints, PrintsContext, usePrint } from "./print.tsx";
 
 export interface Prop {
@@ -45,7 +45,7 @@ function Work({ name, title, option, children }: { name: string; title: string; 
   if (!example) throw new Error(`There is no example called ${name}`);
   const width = print.wide && (print.wide === "always" ? "work-wide" : "work-wide-on-desktop");
   return (
-    <li className={["work", width].filter(Boolean).join(" ")}>
+    <li id={`option-${name}`} className={["work", width].filter(Boolean).join(" ")}>
       <Canvas print={print} viewBox={print.wide ? "0 0 820 400" : "0 0 400 400"}>
         <example.Live />
       </Canvas>
@@ -56,9 +56,9 @@ function Work({ name, title, option, children }: { name: string; title: string; 
         </p>
         {children}
         <More title="Code">
-          <CodeBlock>
+          <Code>
             <code>{example.source.trim()}</code>
-          </CodeBlock>
+          </Code>
         </More>
       </div>
     </li>

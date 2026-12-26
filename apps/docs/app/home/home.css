@@ -129,7 +129,7 @@
 
 .parts ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   gap: var(--np-space-3) var(--np-layout-gutter);
 }
 

@@ -1,6 +1,8 @@
-import { mdxComponents } from "../mdx.tsx";
+import { DocPage } from "../doc-page.tsx";
+import { Code } from "../mdx.tsx";
+import { PageFrame } from "../page-frame.tsx";
 import type { Prints } from "../print.tsx";
-import { PrintsContext } from "../print.tsx";
+import source from "../start/first-article.tsx?raw";
 import Start from "../start.mdx";
 
 const colours = ["yellow", "pink", "blue", "orange", "green", "stone", "teal", "lime", "amber", "sand"];
@@ -30,12 +32,14 @@ const prints: Prints = {
   },
 };
 
+const FirstArticle = () => (
+  <Code>
+    <code>{source.trim()}</code>
+  </Code>
+);
+
+const FirstArticleFrame = () => <PageFrame path="/start" name="Your first article" />;
+
 export default function StartPage() {
-  return (
-    <article className="page">
-      <PrintsContext value={prints}>
-        <Start components={mdxComponents} />
-      </PrintsContext>
-    </article>
-  );
+  return <DocPage text={Start} prints={prints} parts={{ FirstArticle, FirstArticleFrame }} />;
 }

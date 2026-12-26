@@ -1,0 +1,69 @@
+<Title summary="Nine steps of space, and twelve columns with an empty left side.">Spacing and grid</Title>
+
+<Poster art="poster" caption="The nine steps, from 4 to 96px, all to the same scale." />
+
+<Section title="Nine steps">
+
+Space separates the parts of a page, so lines and boxes don't have to. Small steps keep things together, and large ones set them
+apart.
+
+<Steps />
+
+</Section>
+
+<Section title="Where they go">
+
+| Where | Wide screen | Phone |
+|---|---|---|
+| Between buttons | 8px | 8px |
+| Above and below a row in a list | 12px | 12px |
+| Between paragraphs | 24px | 24px |
+| Between a heading and its content | 24px | 16 to 24px |
+| Inside a block, above and below | 32 to 48px | 24 to 32px |
+| Above a section | 64 to 96px | 48 to 64px |
+
+</Section>
+
+<Section title="The grid">
+
+There are twelve columns. Text starts at the fifth. Headings, bylines and dates stand in the first four, and the rest of that side
+stays empty. This is what makes a page look like a gallery wall. On a phone, everything is one column.
+
+<Columns />
+
+</Section>
+
+<Section title="Sizes of the page">
+
+<PageSizes />
+
+</Section>
+
+<Section title="Use it">
+
+PageSection puts a heading in columns 1 to 4 and its content beside it. ArticleHeader, ArticleText, Figure and StoryGrid follow
+the same columns, so you rarely need the grid itself.
+
+```tsx
+<PageSection title="Shows">
+  <p>Paper Weather, until 28 February.</p>
+</PageSection>
+```
+
+For a part of your own, use the variables.
+
+```css
+.my-part {
+  padding-inline: var(--np-layout-margin);
+  margin-block-start: var(--np-space-16);
+}
+```
+
+</Section>
+
+<Section title="Narrow places">
+
+Parts of a page look at the width they get, not at the width of the window. At 860px and under they use one column. So they also
+work beside something else, or inside a dialog.
+
+</Section>

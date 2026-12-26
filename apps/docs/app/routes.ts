@@ -1,8 +1,20 @@
-import { index, type RouteConfig, route } from "@react-router/dev/routes";
-import { componentPages, pathOf } from "./pages.ts";
+import { index, layout, type RouteConfig, route } from "@react-router/dev/routes";
+import { componentPages, foundationPages, fullPathOf, pathOf, patternPages } from "./pages.ts";
+
+const fileOf = (path: string) => `routes${path}.tsx`;
 
 export default [
-  index("routes/home.tsx"),
-  route("start", "routes/start.tsx"),
-  ...componentPages.map(({ slug }) => route(pathOf(slug), `components/${slug}.tsx`)),
+  layout("site.tsx", [
+    index("routes/home.tsx"),
+    route("start", "routes/start.tsx"),
+    route("foundations", "routes/foundations.tsx"),
+    ...foundationPages.map(({ path }) => route(path, fileOf(path))),
+    ...componentPages.map(({ slug }) => route(pathOf(slug), `components/${slug}.tsx`)),
+    route("patterns", "routes/patterns.tsx"),
+    ...patternPages.map(({ path }) => route(path, "routes/pattern.tsx", { id: path })),
+    route("releases", "routes/releases.tsx"),
+    route("*", "routes/not-found.tsx"),
+  ]),
+  route(fullPathOf("/start"), "start/first-article.tsx"),
+  ...patternPages.map(({ path }) => route(fullPathOf(path), `.${path}.tsx`)),
 ] satisfies RouteConfig;

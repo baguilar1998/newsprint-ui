@@ -24,9 +24,7 @@ export function Parts() {
           </ul>
         </div>
       ))}
-      <Text>
-        Dialogs, article headers, captions and artwork labels come next. It is early work, and not on npm yet.
-      </Text>
+      <Text>It is early work, and not on npm yet.</Text>
       <div>
         <Link className={buttonClass({ variant: "main" })} to="/start">
           Get started

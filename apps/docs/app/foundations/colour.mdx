@@ -1,0 +1,88 @@
+<Title summary="Black and white pages, with one large area of colour that means something.">Colour</Title>
+
+<Poster art="poster" caption="The ten category colours. Every one is light enough for dark words." />
+
+<Section title="How colour works here">
+
+- The page is white and the words are nearly black. In the dark theme it is the other way round.
+- A block is a large area of flat colour with words on it. It is the only bright colour on a page.
+- A category can have a colour of its own. It fills the title of a story, its pull quote and a small square beside its name.
+- An artwork never gets a colour. It hangs on wall grey, so nothing competes with it.
+
+</Section>
+
+<Section title="Page colours">
+
+Every name has one meaning, a light value and a dark value.
+
+<PageColours />
+
+</Section>
+
+<Section title="Contrast">
+
+These numbers are worked out from the values above. Words need at least 4.5 to 1, and the edges of controls need 3 to 1.
+
+<PageContrast theme="default" />
+
+<More title="The same for the Bevy theme">
+
+<PageContrast theme="bevy" />
+
+</More>
+
+</Section>
+
+<Section title="Category colours">
+
+The library names them by colour, and your site decides what they stand for. Import `newsprint-ui/categories.css` to use them. The
+number is the contrast with the words on top.
+
+<CategoryColours />
+
+```tsx
+<ArticleHeader title="The blue that came from Berlin" block="blue" />
+```
+
+Any part of a page can be a block. Everything inside gets colours that work on it.
+
+```html
+<section data-np-block="blue">
+```
+
+</Section>
+
+<Section title="Your own category">
+
+Give it a name and a colour. Check that `#171717` is readable on it.
+
+```css
+[data-np-block="opinion"] {
+  --np-color-block: #f6d55c;
+}
+```
+
+</Section>
+
+<Section title="Rules">
+
+- Always print the name of the category. The small square is decoration, and some people cannot see its colour.
+- Never use a block colour for words, lines, icons or buttons.
+- One category on each story. A front page has two blocks at most, and they never touch.
+- Red is only for the edge and the icon of an error. The words stay in ink.
+- Blocks look the same in the dark theme, with the same dark words.
+
+</Section>
+
+<Section title="Light and dark">
+
+Colours follow the reader's device. To choose yourself, set `data-np-scheme` to `light` or `dark`, on the page or on one part of
+it.
+
+```html
+<html data-np-scheme="light">
+```
+
+To change the colours, make a [theme](/foundations/themes).
+
+</Section>

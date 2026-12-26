@@ -1,0 +1,91 @@
+/* Loaded before the library, so its own styles always win. Nothing here reaches inside a component. */
+@layer docs {
+  body {
+    margin: 0;
+    font: var(--np-weight-text) var(--np-text-base) / var(--np-line-height-base) var(--np-font-control);
+  }
+
+  :focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+    outline-offset: var(--np-focus-gap);
+  }
+
+  main:focus,
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  :where(a, summary, code, pre, table, th, td):where(:not([class^="np-"], [class^="np-"] *)) {
+    &:is(a) {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+
+    &:is(summary) {
+      width: fit-content;
+      min-width: var(--np-control-size);
+      font-weight: var(--np-weight-control);
+      line-height: var(--np-control-size);
+      cursor: pointer;
+    }
+
+    &:is(summary):hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    &:is(code) {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+
+    &:is(:is(p, li) code) {
+      overflow-wrap: anywhere;
+    }
+
+    &:is(pre) {
+      margin: 0 0 var(--np-space-4);
+      padding: var(--np-space-4);
+      overflow-x: auto;
+      background: var(--np-color-wall);
+      font-size: var(--np-text-small);
+      line-height: var(--np-line-height-base);
+    }
+
+    &:is(table) {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    &:is(th, td) {
+      padding: var(--np-space-3) var(--np-space-4) var(--np-space-3) 0;
+      border-top: var(--np-line-width) solid var(--np-color-line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    &:is(tbody th) {
+      font-weight: var(--np-weight-text);
+    }
+
+    &:is(td) {
+      min-width: 4rem;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 30rem) {
+      &:is(th, td) {
+        padding-right: var(--np-space-2);
+      }
+
+      &:is(td) {
+        min-width: 5.4rem;
+      }
+
+      &:is(td:last-child) {
+        min-width: 4rem;
+        padding-right: 0;
+      }
+    }
+  }
+}

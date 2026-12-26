@@ -2,3 +2,25 @@ declare module "docs-of:*" {
   const docs: import("./component-page.tsx").ComponentDocs;
   export default docs;
 }
+
+declare module "docs-data:search" {
+  const entries: import("./search/find.ts").SearchEntry[];
+  export default entries;
+}
+
+declare module "docs-data:summaries" {
+  const summaries: Record<string, string | undefined>;
+  export default summaries;
+}
+
+declare module "docs-data:themes" {
+  const themes: Record<"default" | "bevy", import("./site-data.ts").ThemeValues> & {
+    categories: Record<string, string>;
+  };
+  export default themes;
+}
+
+declare module "docs-data:releases" {
+  const releases: import("./site-data.ts").Release[];
+  export default releases;
+}

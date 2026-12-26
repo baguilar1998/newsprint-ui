@@ -1,0 +1,12 @@
+{
+  "root": false,
+  "extends": "//",
+  "overrides": [
+    {
+      "includes": ["app/patterns/*.tsx", "app/start/*.tsx"],
+      "formatter": {
+        "lineWidth": 70
+      }
+    }
+  ]
+}

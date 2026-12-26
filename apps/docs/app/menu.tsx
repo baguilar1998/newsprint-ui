@@ -1,25 +1,51 @@
 import { useEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router";
-import { pageGroups, pathOf } from "./pages.ts";
+import { foundationsPage, pageGroups, pathOf, patternsPage, releasesPage } from "./pages.ts";
 
+const before = [
+  { path: "/start", name: "Start" },
+  { path: foundationsPage.path, name: foundationsPage.name },
+];
+const after = [
+  { path: patternsPage.path, name: patternsPage.name },
+  { path: releasesPage.path, name: releasesPage.name },
+];
+
+const links = (pages: { path: string; name: string }[]) =>
+  pages.map(({ path, name }) => (
+    <NavLink key={path} to={path}>
+      {name}
+    </NavLink>
+  ));
+
+/** On a narrow screen every link is inside the list that opens. On a wide one, only the components are. */
 export function Menu() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const menu = useRef<HTMLDetailsElement>(null);
-  const page = useRef(pathname);
+  const isComponent = pathname.startsWith(pathOf(""));
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: it closes when the place changes
   useEffect(() => {
-    if (page.current === pathname) return;
-    page.current = pathname;
     if (menu.current) menu.current.open = false;
-    document.getElementById("content")?.focus({ preventScroll: true });
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return (
     <nav aria-label="Docs">
-      <NavLink to="/start">Start</NavLink>
-      <details ref={menu} data-current={pathname.startsWith(pathOf("")) || undefined}>
-        <summary>Components</summary>
+      <div className="top-links">{links(before)}</div>
+      <details ref={menu} data-current={isComponent || undefined}>
+        <summary>
+          <span className="top-wide">Components</span>
+          <span className="top-narrow">Menu</span>
+        </summary>
         <div className="menu">
+          <div className="menu-group top-narrow">
+            <p id="menu-site">Newsprint UI</p>
+            <ul aria-labelledby="menu-site">
+              {[...before, ...after].map((page) => (
+                <li key={page.path}>{links([page])}</li>
+              ))}
+            </ul>
+          </div>
           {pageGroups.map(({ name, pages }) => (
             <div key={name} className="menu-group">
               <p id={`menu-${name}`}>{name}</p>
@@ -34,6 +60,7 @@ export function Menu() {
           ))}
         </div>
       </details>
+      <div className="top-links">{links(after)}</div>
     </nav>
   );
 }
