@@ -88,6 +88,7 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
     </library.Figure>
   ),
   PageSection: (props) => <library.PageSection title="More stories" {...props} />,
+  Pagination: (props) => <library.Pagination current={2} total={10} linkTo={(page) => `#page-${page}`} {...props} />,
   PullQuote: (props) => <library.PullQuote {...props}>The blue made the distance possible.</library.PullQuote>,
   SiteFooter: (props) => <library.SiteFooter name="Proof" {...props} />,
   SiteHeader: (props) => (
@@ -134,7 +135,10 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
     </library.Tabs>
   ),
   AlertIcon: (props) => <library.AlertIcon {...props} />,
+  ArrowLeftIcon: (props) => <library.ArrowLeftIcon {...props} />,
+  ArrowRightIcon: (props) => <library.ArrowRightIcon {...props} />,
   Button: (props) => <Button {...props}>Save</Button>,
+  CalendarIcon: (props) => <library.CalendarIcon {...props} />,
   Checkbox: (props) => <Checkbox {...props}>Send me the newsletter</Checkbox>,
   CheckIcon: (props) => <library.CheckIcon {...props} />,
   ChevronDownIcon: (props) => <library.ChevronDownIcon {...props} />,

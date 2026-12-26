@@ -22,7 +22,19 @@ A few characters that are always there, such as @ or a currency. They are not pa
 
 <Work name="type" title="Other types" option={'type="date"'}>
 
-Every type of browser input works, such as email, password, number, date and file. The browser adds its own calendar.
+Every type of browser input works, such as email, password, number and file. A date also has a calendar.
+
+</Work>
+
+<Work name="limits" title="Only some days" option="min and max">
+
+Days outside `min` and `max` have a line through them and cannot be chosen. With `step={7}`, only every seventh day can.
+
+</Work>
+
+<Work name="other-language" title="Another language" option="dateWords">
+
+The names of months and days follow the nearest `lang`, and so does the first day of the week. The rest are your words.
 
 </Work>
 
@@ -67,6 +79,31 @@ For an answer that is not possible now. The keyboard skips it and the form does 
 
 </Section>
 
+<Section title="Dates">
+
+- People can type the date in the field, or choose a day in the calendar. The field is still the browser's own, so its value is
+  always written as `2026-12-18`, and forms, `min`, `max` and `required` work as usual.
+- For a birthday, typing is faster. The calendar moves by a month, or by a year with the keyboard.
+- Phones and tablets show their own calendar, which people know and which is easier to touch.
+- Say in the hint which days are possible. Someone who types can still write another day, so check it when the form is sent.
+- The date in the field follows the browser's language, as in every browser. The calendar follows the page.
+
+<More title="Keys in the calendar">
+
+| Key                          | What it does                                             |
+| ---------------------------- | -------------------------------------------------------- |
+| Space, F4 or Alt and down    | Opens the calendar from the field                        |
+| Arrow keys                   | Move by a day or a week                                  |
+| Home and End                 | Go to the first and the last day of the week             |
+| Page Up and Page Down        | Go to the month before and after. With Shift, the year   |
+| Enter or Space               | Chooses the day and closes the calendar                  |
+| Tab                          | Goes to the two month buttons and back                   |
+| Escape                       | Closes the calendar and keeps the date                   |
+
+</More>
+
+</Section>
+
 <Section title="Writing">
 
 - Put what people need to know in the label or the hint. A placeholder disappears as soon as they type.
@@ -80,6 +117,9 @@ For an answer that is not possible now. The keyboard skips it and the form does 
 - The words are 16px, so iPhones do not zoom in when someone starts typing.
 - Focus shows a 3px outline, around the fixed character too.
 - The fixed character is not read out. If it matters, say so in the hint.
+- The calendar is a named dialog with a grid inside. Focus starts on the chosen day, or on today, and goes back when it closes.
+- Each day is read out in full, such as "Friday, 18 December 2026". Today, the chosen day and days that are not possible are
+  marked for screen readers too.
 - Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
 
 </Section>
@@ -91,6 +131,8 @@ All attributes of a normal `<input>` also work, including `ref`, `type`, `value`
 
 <Props />
 
+`dateWords` takes `open`, `previousMonth` and `nextMonth`. They start as "Choose a date", "Previous month" and "Next month".
+
 </Section>
 
 <Section title="Your own CSS">
@@ -98,6 +140,16 @@ All attributes of a normal `<input>` also work, including `ref`, `type`, `value`
 The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
 versions: `np-input` is the box, also of a text area and a select. With a fixed character, `np-text-input-box`,
 `np-text-input-before` and `np-text-input` are its parts.
+
+A date has `np-date-input` around it, with `np-date-input-button` for the button. The calendar is `np-calendar`, with
+`np-calendar-month`, `np-calendar-arrow`, `np-calendar-days` and `np-calendar-day` inside. To use the browser's own calendar
+everywhere, hide the button:
+
+```css
+.np-date-input-button.np-button {
+  display: none;
+}
+```
 
 </Section>
 

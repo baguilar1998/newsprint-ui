@@ -80,6 +80,8 @@ Inside a block, the words, lines and focus use the block's dark text.
 - It is the browser's own `<details>` and `<summary>`. Enter and Space both work, and so does everything before JavaScript loads.
 - The title is a heading. It starts at level 3. Set `level` to fit the page, one below the heading above it.
 - The whole row can be pressed, and is at least 44px high.
+- A part opens and closes in a quarter of a second. For people who ask for less motion, and for a link to a part, it opens at
+  once.
 - The browser's search on a page also opens closed parts, in Chrome, in Firefox from version 148 and in Safari from version 26.2.
 - Do not put a link or a button in the title. The title is already something to press.
 - Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
@@ -113,6 +115,8 @@ All attributes of a normal `<details>` also work, on the `<details>` itself. The
 The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
 versions: `np-accordion`, `np-accordion-item`, `np-accordion-title` and `np-accordion-content`. An open part matches
 `.np-accordion-item[open]`.
+
+`--np-accordion-time` is how long a part takes to open or close: 250ms at the start. With `0s`, nothing moves.
 
 If your site has its own CSS for every `summary`, leave these out of it with `summary:not([class^="np-"])`.
 

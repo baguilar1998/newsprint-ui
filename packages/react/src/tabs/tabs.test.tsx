@@ -417,7 +417,7 @@ describe("before JavaScript", () => {
 describe("look", () => {
   const style = (name: string) => getComputedStyle(tab(name).element());
 
-  test("only the chosen tab has a 3px line, and nothing shifts", async () => {
+  test("the line is the same for the chosen tab and the one under the mouse, and nothing shifts", async () => {
     await render(artist());
     const place = tab("Life").element().getBoundingClientRect().left;
     expect(style("Works")).toMatchObject({ textDecorationLine: "underline", textDecorationThickness: "3px" });
@@ -425,10 +425,15 @@ describe("look", () => {
     expect(style("Shows").fontWeight).toBe(style("Works").fontWeight);
     await tab("Shows").click();
     expect(tab("Life").element().getBoundingClientRect().left).toBe(place);
-    await userEvent.hover(tab("Shows"));
-    expect(style("Shows").textDecorationThickness).toBe("3px");
+    const line = (name: string) => {
+      const { textDecorationLine, textDecorationThickness, textUnderlineOffset } = style(name);
+      return [textDecorationLine, textDecorationThickness, textUnderlineOffset];
+    };
     await userEvent.hover(tab("Life"));
-    expect(style("Life")).toMatchObject({ textDecorationLine: "underline", textDecorationThickness: "1px" });
+    const underTheMouse = line("Life");
+    expect(underTheMouse).toEqual(line("Shows"));
+    await tab("Life").click();
+    expect(line("Life")).toEqual(underTheMouse);
   });
 
   test("words alone get the reading font and a readable width", async () => {

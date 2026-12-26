@@ -5,13 +5,26 @@ import { Text } from "../text/index.ts";
 import AloneExample from "./examples/alone.tsx";
 import InAButtonExample from "./examples/in-a-button.tsx";
 import SizeExample from "./examples/size.tsx";
-import { AlertIcon, CheckIcon, ChevronDownIcon, CloseIcon, SearchIcon, ShareIcon } from "./index.ts";
+import {
+  AlertIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  CalendarIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  CloseIcon,
+  SearchIcon,
+  ShareIcon,
+} from "./index.ts";
 
 const icons = [
   { name: "CloseIcon", Icon: CloseIcon },
   { name: "SearchIcon", Icon: SearchIcon },
   { name: "ShareIcon", Icon: ShareIcon },
   { name: "ChevronDownIcon", Icon: ChevronDownIcon },
+  { name: "ArrowLeftIcon", Icon: ArrowLeftIcon },
+  { name: "ArrowRightIcon", Icon: ArrowRightIcon },
+  { name: "CalendarIcon", Icon: CalendarIcon },
   { name: "CheckIcon", Icon: CheckIcon },
   { name: "AlertIcon", Icon: AlertIcon },
 ];

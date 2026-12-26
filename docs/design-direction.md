@@ -171,6 +171,7 @@ At 860px and under, everything is one column.
 - Hover underlines the words. Colour never changes alone.
 - Links in text are always underlined. Headlines are underlined on hover.
 - The current page has a 3px underline. The selected option is filled with ink.
+- In a row of tabs, links or page numbers, the line for hover and the line for the current one are at the same height.
 - Focus is a 3px outline with a 3px gap, in the focus colour, or `#171717` on a block. A link inside a sentence has no gap, so the
   outline does not cover the line above.
 - **Text button:** underlined words with no fill, for Cancel, Close and Remove. Its words line up with the text above it.
@@ -179,6 +180,22 @@ At 860px and under, everything is one column.
 - A pressed button has a 3px underline. A disabled one has no fill, a thin line and soft words. While loading, the words change and
   nothing moves.
 - Sentence case everywhere.
+
+## Movement
+
+Asked for by Brian on 26 December 2026. Components stand still, apart from these:
+
+- **Dialog** fades in and rises 12px in 200ms. It closes at once.
+- **Accordion** opens and closes in 250ms, and the title that was pressed stays in place.
+- **Button** can draw its hover line in 200ms.
+
+Movement shows where something came from. It never delays a press, repeats or decorates. People who ask for less motion get none.
+
+## Lists that open
+
+- The list of a select and the calendar of a date are page coloured, with the same thin edge as their box, and no shadow.
+- The chosen one is filled with ink. Hover underlines the words.
+- Phones keep their own pickers, which people know and which are easier to touch.
 
 ## The four pages
 
@@ -235,8 +252,10 @@ These are not in the mockup. Brian judges each one when it is first built.
 
 - A colour for success and for warnings. Notices use ink for now.
 - Dialog, tabs and accordion. Built without a mockup: a flat grey behind the dialog, a 3px line under the chosen tab, and thin lines
-  between the accordion's parts. Brian has not judged them yet.
-- Movement in components. Start with none, apart from Button's hover line.
+  between the accordion's parts. On 26 December 2026 Brian asked for movement in the dialog and the accordion, and for one line
+  under every tab.
+- Pagination and the calendar of a date. Asked for by Brian on 26 December 2026 and built without a mockup: a 3px line under the
+  current page, no boxes, and a faint arrow at the ends. Brian has not judged them yet.
 
 ## What was checked
 

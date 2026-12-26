@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext } from "react";
+import { createContext, type ReactNode, useContext, useEffect, useRef } from "react";
 
 export interface Print {
   /** Shapes on a sheet of 400 by 400, or 820 by 400 when it is wide. A poster is 1200 by 600. */
@@ -21,8 +21,44 @@ export function usePrint(name: string) {
   return print;
 }
 
+/**
+ * An example stands at the bottom of its print. This holds its top in place, so that a tab or a part that opens makes it
+ * grow downwards and does not move what was pressed.
+ */
+function useSteadyTop() {
+  const work = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = work.current;
+    const first = element?.firstElementChild;
+    if (!element || !first) return;
+    let width = 0;
+    let frame = 0;
+    const hold = () => {
+      element.style.removeProperty("padding-block-start");
+      element.removeAttribute("data-steady");
+      const { top } = element.getBoundingClientRect();
+      const zoom = element.getBoundingClientRect().width / element.offsetWidth;
+      element.style.paddingBlockStart = `${(first.getBoundingClientRect().top - top) / zoom}px`;
+      element.setAttribute("data-steady", "");
+    };
+    const observer = new ResizeObserver(() => {
+      if (element.offsetWidth === width) return;
+      width = element.offsetWidth;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(hold);
+    });
+    document.fonts.ready.then(() => observer.observe(element));
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+  return work;
+}
+
 /** The paper is always light, so the art looks the same in both schemes. */
 export function Canvas({ print, viewBox, children }: { print: Print; viewBox: string; children?: ReactNode }) {
+  const work = useSteadyTop();
   return (
     <div className="canvas" data-np-scheme="light">
       <svg aria-hidden="true" viewBox={viewBox} preserveAspectRatio="xMaxYMin slice">
@@ -30,6 +66,7 @@ export function Canvas({ print, viewBox, children }: { print: Print; viewBox: st
       </svg>
       {children && (
         <div
+          ref={work}
           className={["canvas-work", print.stacked && "canvas-work-stacked", print.edge && "canvas-work-edge"]
             .filter(Boolean)
             .join(" ")}

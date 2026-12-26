@@ -19,6 +19,7 @@ const dialog = (name = "Share") => page.getByRole("dialog", { name });
 const element = () => document.querySelector("dialog")!;
 const rectOf = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const settle = () => Promise.all(document.getAnimations().map(({ finished }) => finished));
 const clickOutside = () => userEvent.click(document.documentElement, { position: { x: 4, y: 4 }, force: true });
 
 afterEach(async () => {
@@ -465,6 +466,7 @@ describe("long content", () => {
     await page.viewport(320, 568);
     await render(<LongContent />);
     await button("Read the rules").click();
+    await settle();
     const box = rectOf("dialog");
     expect(box).toMatchObject({ left: 16, right: 304, top: 16, bottom: 552 });
 
@@ -650,6 +652,16 @@ describe("look", () => {
     );
     await openers.mouse();
     expect(colours()).toEqual(dark);
+  });
+
+  test("it rises a little as it opens, once, and ends without a trace", async () => {
+    const { rerender } = await render(<Dialog title="Share" open />);
+    const names = () => document.getAnimations().map((animation) => (animation as CSSAnimation).animationName);
+    expect(names()).toContain("np-dialog-open");
+    await settle();
+    expect(getComputedStyle(element())).toMatchObject({ opacity: "1", translate: "none" });
+    await rerender(<Dialog title="Share this story" open />);
+    expect(names()).toEqual([]);
   });
 
   test("one variable sets the width, and a phone keeps its margins", async () => {

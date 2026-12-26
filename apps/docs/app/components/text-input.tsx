@@ -49,6 +49,28 @@ const prints: Prints = {
       </>
     ),
   },
+  limits: {
+    stacked: true,
+    shapes: (
+      <>
+        <path d="M40 0h320v170H40z" data-np-block="pink" />
+        <path d="M40 0h100v170H40z" data-np-block="teal" />
+        <path d="M134 0h12v190h-12z" />
+        <circle cx="290" cy="85" r="44" className="paper" />
+        <circle cx="290" cy="85" r="18" />
+      </>
+    ),
+  },
+  "other-language": {
+    stacked: true,
+    shapes: (
+      <>
+        <path d="M30 20h210v110H130l-40 44v-44H30z" data-np-block="blue" />
+        <path d="M200 70h170v100h-30v36l-34-36H200z" data-np-block="yellow" />
+        <path d="M62 52h120v12H62zM62 82h84v12H62zM232 106h106v12H232zM232 134h70v12h-70z" />
+      </>
+    ),
+  },
   "read-only": {
     stacked: true,
     wide: "on desktop",

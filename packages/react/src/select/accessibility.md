@@ -1,6 +1,6 @@
 # Select: accessibility
 
-Last checked on 25 December 2026.
+Last checked on 26 December 2026.
 
 ## Checked by tests
 
@@ -17,6 +17,10 @@ In Chromium, Firefox and WebKit, unless it says otherwise. The tests are in `sel
 | Both looks are at least 44px high, with a 3px outline on focus                         | Measured                            |
 | A first choice that cannot be chosen does not make it look disabled                    | Computed styles                     |
 | Every story passes the axe rules, including text contrast                              | Storybook's accessibility check     |
+| The open list: choices are 44px high, the chosen one is filled, focus has a 3px outline | Measured, in Chromium and WebKit    |
+| The mouse and the keyboard open it and choose                                          | Real clicks and keys, in Chromium and WebKit |
+| A phone keeps its own picker                                                           | Simulated touch, in Chromium only   |
+| The chosen option stands out in high contrast mode                                     | Simulated, in Chromium only         |
 | Edge, arrow, error and disabled state show in high contrast mode                       | Simulated, in Chromium only         |
 
 ## Not checked
@@ -29,8 +33,10 @@ In Chromium, Firefox and WebKit, unless it says otherwise. The tests are in `sel
 
 ## Known limits
 
-- The list that opens is drawn by the browser or the phone, so its look and contrast are not ours.
-- A long choice is cut off with three dots in the closed select. The open list shows all of it.
+- In Firefox, on phones and in older browsers, the list that opens is drawn by the browser or the phone, so its look and contrast
+  are not ours.
+- Safari draws the name of a group smaller and paler than the choices. CSS cannot change that much.
+- A long choice is cut off with three dots in the closed select, or takes a second line in Chromium. The open list shows all of it.
 - In Safari on a Mac, Tab may skip selects unless the reader has turned on Tab for all items.
 
 ## To check with VoiceOver

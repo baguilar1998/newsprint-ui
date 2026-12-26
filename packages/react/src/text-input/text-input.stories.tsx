@@ -4,6 +4,8 @@ import { Field } from "../field/index.ts";
 import BasicExample from "./examples/basic.tsx";
 import BeforeExample from "./examples/before.tsx";
 import DisabledExample from "./examples/disabled.tsx";
+import LimitsExample from "./examples/limits.tsx";
+import OtherLanguageExample from "./examples/other-language.tsx";
 import ReadOnlyExample from "./examples/read-only.tsx";
 import TypeExample from "./examples/type.tsx";
 import { TextInput } from "./index.ts";
@@ -21,6 +23,28 @@ export const Before: Story = { render: () => <BeforeExample /> };
 export const ReadOnly: Story = { render: () => <ReadOnlyExample /> };
 export const Disabled: Story = { render: () => <DisabledExample /> };
 export const Type: Story = { render: () => <TypeExample /> };
+export const Limits: Story = { render: () => <LimitsExample /> };
+export const OtherLanguage: Story = { render: () => <OtherLanguageExample /> };
+
+export const OpenCalendar: Story = {
+  render: () => (
+    <div style={{ minHeight: "32rem" }}>
+      <LimitsExample />
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => userEvent.click(canvas.getByRole("button", { name: "Choose a date" })),
+};
+
+export const OpenCalendarFromRightToLeft: Story = {
+  render: () => (
+    <div dir="rtl" lang="ar" data-np-block="teal" style={{ minHeight: "32rem", padding: "var(--np-space-4)" }}>
+      <Field label="يوم الزيارة">
+        <TextInput type="date" defaultValue="2026-12-18" dateWords={{ open: "اختر تاريخًا" }} />
+      </Field>
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => userEvent.click(canvas.getByRole("button", { name: "اختر تاريخًا" })),
+};
 
 const states = [
   { name: "At rest", className: "" },
@@ -59,6 +83,15 @@ export const EveryState: Story = {
           </Field>
           <Field label="Date">
             <TextInput type="date" defaultValue="2026-12-18" />
+          </Field>
+          <Field label="Date and error" error="Choose a day in 2027.">
+            <TextInput type="date" defaultValue="2026-12-18" />
+          </Field>
+          <Field label="Date, read only">
+            <TextInput type="date" readOnly value="2026-12-18" />
+          </Field>
+          <Field label="Date, disabled">
+            <TextInput type="date" disabled value="2026-12-18" />
           </Field>
           <Field label="Picture">
             <TextInput type="file" />

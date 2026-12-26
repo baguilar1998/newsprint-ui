@@ -1,5 +1,16 @@
 import docs from "docs-of:icons";
-import { AlertIcon, Button, CheckIcon, ChevronDownIcon, CloseIcon, SearchIcon, ShareIcon } from "newsprint-ui";
+import {
+  AlertIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  Button,
+  CalendarIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  CloseIcon,
+  SearchIcon,
+  ShareIcon,
+} from "newsprint-ui";
 import { ComponentPage } from "../component-page.tsx";
 import type { Prints } from "../print.tsx";
 
@@ -62,6 +73,9 @@ const icons = [
   { name: "SearchIcon", Icon: SearchIcon, use: "Opening a search, or sending one" },
   { name: "ShareIcon", Icon: ShareIcon, use: "Sharing a page or a picture" },
   { name: "ChevronDownIcon", Icon: ChevronDownIcon, use: "Something that opens below" },
+  { name: "ArrowLeftIcon", Icon: ArrowLeftIcon, use: "Going to the page or month before" },
+  { name: "ArrowRightIcon", Icon: ArrowRightIcon, use: "Going to the next page or month" },
+  { name: "CalendarIcon", Icon: CalendarIcon, use: "Choosing a date" },
   { name: "CheckIcon", Icon: CheckIcon, use: "Something that is done, chosen or included" },
   { name: "AlertIcon", Icon: AlertIcon, use: "A mistake or a warning" },
 ];

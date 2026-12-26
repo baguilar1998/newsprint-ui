@@ -1,8 +1,9 @@
 import { expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import "../../test/fonts.css";
 import { Field } from "../field/index.ts";
+import Groups from "./examples/groups.tsx";
 import { Select } from "./index.ts";
 
 const box = { display: "grid", gap: 16, padding: 16 } as const;
@@ -50,4 +51,27 @@ test.each([
   );
   await document.fonts.ready;
   await expect(page.getByTestId("picture")).toMatchScreenshot(`select-${theme}-${scheme}`);
+});
+
+test.each([
+  ["default", "light"],
+  ["default", "dark"],
+  ["bevy", "light"],
+  ["bevy", "dark"],
+])("open, %s theme, %s", async (theme, scheme) => {
+  await render(
+    <div
+      data-testid="picture"
+      data-np-theme={theme}
+      data-np-scheme={scheme}
+      style={{ width: 360, height: 400, padding: 16 }}
+    >
+      <Groups />
+    </div>,
+  );
+  await document.fonts.ready;
+  await userEvent.click(page.getByRole("combobox"));
+  await expect.element(page.getByRole("option", { name: "Petit Palais" })).toBeVisible();
+  await userEvent.keyboard("{ArrowDown}");
+  await expect(page.getByTestId("picture")).toMatchScreenshot(`select-open-${theme}-${scheme}`);
 });

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -13,6 +13,7 @@ const item = (id: string) => document.getElementById(id) as HTMLDetailsElement;
 const summary = (id: string) => item(id).querySelector("summary") as HTMLElement;
 const title = (id: string) => summary(id).querySelector("h3") as HTMLElement;
 const isOpen = (...ids: string[]) => ids.map((id) => item(id).open);
+const settle = () => wait(400);
 const wait = (time = 100) => new Promise((resolve) => setTimeout(resolve, time));
 
 const clearAddress = () => history.replaceState(history.state, "", location.pathname + location.search);
@@ -150,9 +151,11 @@ describe("opening and closing", () => {
     );
     await pressTab();
     await userEvent.keyboard("{Enter}");
+    await settle();
     await pressTab();
     expect(document.activeElement).toHaveTextContent("Map");
     await userEvent.click(summary("hours"));
+    await settle();
     await pressTab();
     expect(document.activeElement).not.toHaveTextContent("Map");
   });
@@ -271,10 +274,25 @@ describe("the pressed title stays in place when a long part above it closes", ()
     requestAnimationFrame(watch);
     await wait();
     await press();
-    await wait(300);
+    await wait(600);
     watching = false;
     expect(isOpen("long", "next")).toEqual([false, true]);
-    expect([...seen]).toEqual([200]);
+    // The page scrolls by whole pixels, so half a pixel can be left over on the way.
+    for (const place of seen) expect(Math.abs(place - 200), [...seen].join()).toBeLessThanOrEqual(1);
+    expect(document.documentElement.style.length).toBe(0);
+  });
+
+  test("the page stays where it is when the accordion goes away while it moves", async () => {
+    const page = (accordion: ReactNode) => <div style={{ paddingBlock: 1500 }}>{accordion}</div>;
+    const { rerender } = await render(page(parts));
+    scrollBy({ top: top() - 200, behavior: "instant" });
+    await userEvent.click(summary("next"));
+    await rerender(page(null));
+    await wait(50);
+    const before = scrollY;
+    await wait(400);
+    expect(scrollY).toBe(before);
+    expect(document.documentElement.style.length).toBe(0);
   });
 
   test("in a box that scrolls by itself", async () => {
@@ -288,10 +306,78 @@ describe("the pressed title stays in place when a long part above it closes", ()
     box.scrollTop += summary("next").getBoundingClientRect().top - box.getBoundingClientRect().top - 100;
     const start = top();
     await userEvent.click(summary("next"));
-    await wait();
+    for (const time of [50, 100, 400]) {
+      await wait(time);
+      expect(Math.abs(top() - start)).toBeLessThanOrEqual(1);
+    }
     expect(isOpen("long", "next")).toEqual([false, true]);
-    expect(top()).toBe(start);
     expect(scrollY).toBe(before);
+  });
+});
+
+describe("movement", () => {
+  const heightOf = (id: string) => item(id).getBoundingClientRect().height;
+  const heights = async (id: string) => {
+    const seen: number[] = [];
+    const end = performance.now() + 500;
+    while (performance.now() < end) {
+      seen.push(Math.round(heightOf(id)));
+      await new Promise(requestAnimationFrame);
+    }
+    return [...new Set(seen)];
+  };
+  const tall = (
+    <AccordionItem title="Hours" id="hours">
+      <div style={{ height: 300 }}>From 10 to 18.</div>
+    </AccordionItem>
+  );
+
+  test("a part grows when it opens and shrinks when it closes", async () => {
+    await render(tall);
+    const closed = heightOf("hours");
+    await userEvent.click(summary("hours"));
+    const opening = await heights("hours");
+    expect(opening.length).toBeGreaterThan(4);
+    expect(opening).toEqual(opening.toSorted((a, b) => a - b));
+    expect(heightOf("hours")).toBeGreaterThan(closed + 300);
+
+    await userEvent.click(summary("hours"));
+    const closing = await heights("hours");
+    expect(closing.length).toBeGreaterThan(4);
+    expect(closing).toEqual(closing.toSorted((a, b) => b - a));
+    expect(heightOf("hours")).toBe(closed);
+  });
+
+  test("an open part does not cut off what sticks out, such as a focus outline", async () => {
+    await render(tall);
+    const content = getComputedStyle(item("hours"), "::details-content");
+    expect(content.overflowX).toBe("clip");
+    await userEvent.click(summary("hours"));
+    await expect.poll(() => content.overflowX).toBe("visible");
+  });
+
+  test("a part that starts open does not move", async () => {
+    await render(
+      <AccordionItem title="Hours" id="hours" open>
+        <div style={{ height: 300 }}>From 10 to 18.</div>
+      </AccordionItem>,
+    );
+    expect(await heights("hours")).toHaveLength(1);
+  });
+
+  test("a link opens a part at once, and leaves nothing behind for the next press", async () => {
+    await render(
+      <>
+        <a href="#hours">Go</a>
+        {tall}
+      </>,
+    );
+    (page.getByRole("link").element() as HTMLElement).click();
+    expect(heightOf("hours")).toBeGreaterThan(300);
+    expect(await heights("hours")).toHaveLength(1);
+    expect(item("hours").style.length).toBe(0);
+    await userEvent.click(summary("hours"));
+    expect((await heights("hours")).length).toBeGreaterThan(4);
   });
 });
 
@@ -472,13 +558,12 @@ describe("look", () => {
     expect(title("hours").getBoundingClientRect().left).toBe(summary("hours").getBoundingClientRect().left);
   });
 
-  test("the arrow turns at once, and a mouse on an open part underlines its title", async () => {
+  test("the arrow turns, and a mouse on an open part underlines its title", async () => {
     await render(<Three />);
     const arrow = getComputedStyle(summary("hours").querySelector("svg") as Element);
     expect(arrow.scale).toBe("none");
     await userEvent.click(summary("hours"));
-    expect(arrow.scale).toBe("1 -1");
-    expect(arrow.transitionDuration).toBe("0s");
+    await expect.poll(() => arrow.scale).toBe("1 -1");
     await userEvent.hover(summary("hours"));
     expect(getComputedStyle(title("hours")).textDecorationLine).toBe("underline");
     await userEvent.hover(summary("access"));

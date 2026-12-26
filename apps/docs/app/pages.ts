@@ -70,6 +70,7 @@ const groups: PageGroup[] = [
       { slug: "story-grid", name: "Story grid", words: "cards gallery" },
       { slug: "page-section", name: "Page section", words: "layout" },
       { slug: "breadcrumbs", name: "Breadcrumbs", words: "trail navigation" },
+      { slug: "pagination", name: "Pagination", words: "pager next previous page numbers navigation" },
       { slug: "site-header", name: "Site header", words: "navigation navbar menu masthead" },
       { slug: "site-footer", name: "Site footer", words: "navigation" },
     ],

@@ -1,6 +1,6 @@
 # Dialog: accessibility
 
-Last checked on 25 December 2026. This covers Dialog and DialogActions.
+Last checked on 26 December 2026. This covers Dialog and DialogActions.
 
 ## What a screen reader gets
 
@@ -29,6 +29,8 @@ In Chromium, Firefox and WebKit, unless it says otherwise. The tests are in `dia
 | The page behind does not scroll, and is in the same place afterwards                     | Mouse wheel                                  |
 | Long words wrap, also with text twice as large                                           | Measured on a 320px phone                    |
 | Every story passes the axe rules, with the dialogs of Every State open                   | Storybook's accessibility check              |
+| It moves once as it opens, and leaves nothing behind                                      | The browser's list of animations             |
+| It opens without movement for people who ask for less motion                             | Simulated, in Chromium only                  |
 | Its edge is visible in high contrast mode                                                | Simulated, in Chromium only                  |
 
 ## Not checked
