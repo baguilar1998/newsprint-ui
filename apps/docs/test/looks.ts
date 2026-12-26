@@ -43,7 +43,7 @@ const isInvisible = (node: NodeResult) =>
 /** The outline of the page. A component on a print shows its own headings, so those do not count. */
 const readLevels = () =>
   [...document.querySelectorAll("h1, h2, h3, h4, h5, h6")]
-    .filter((heading) => !heading.closest(".canvas-work, .theme, dialog"))
+    .filter((heading) => !heading.closest(".canvas-work, .scheme, dialog"))
     .map((heading) => Number(heading.tagName[1]));
 
 const findPlainLinks = () => {

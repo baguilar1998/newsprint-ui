@@ -14,7 +14,7 @@ interface Reason {
 
 const checks = [
   "Chromium, Firefox and WebKit, the engine of Safari",
-  "Two themes, in light and dark",
+  "Light and dark",
   "Installed in Next.js, React Router, Vite and Astro",
 ];
 

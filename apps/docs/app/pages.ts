@@ -5,7 +5,7 @@ export interface Page {
   words?: string;
 }
 
-interface PageGroup {
+export interface PageGroup {
   name: string;
   pages: Page[];
 }
@@ -119,7 +119,7 @@ export const foundationPages: SitePage[] = [
     path: "/foundations/themes",
     name: "Themes",
     summary: "Change the colours, fonts, corners and spacing, then copy a short CSS file.",
-    words: "theming customise css variables tokens dark mode bevy",
+    words: "theming customise css variables tokens dark mode",
   },
 ];
 

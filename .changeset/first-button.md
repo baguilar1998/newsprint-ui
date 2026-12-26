@@ -2,4 +2,4 @@
 "newsprint-ui": minor
 ---
 
-Add Button, the default theme in light and dark, category colours, and the Bevy theme.
+Add Button, a theme in light and dark, and category colours.

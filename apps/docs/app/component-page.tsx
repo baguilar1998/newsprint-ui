@@ -65,20 +65,18 @@ function Work({ name, title, option, children }: { name: string; title: string; 
   );
 }
 
-const themes = [
-  { name: "Newsprint, light", theme: "default", scheme: "light" },
-  { name: "Newsprint, dark", theme: "default", scheme: "dark" },
-  { name: "Bevy, light", theme: "bevy", scheme: "light" },
-  { name: "Bevy, dark", theme: "bevy", scheme: "dark" },
+const schemes = [
+  { name: "Light", scheme: "light" },
+  { name: "Dark", scheme: "dark" },
 ];
 
-function Themes() {
+function LightAndDark() {
   const { sample } = useDocs();
   return (
-    <ul className="themes">
-      {themes.map(({ name, theme, scheme }) => (
+    <ul className="schemes">
+      {schemes.map(({ name, scheme }) => (
         <li key={name}>
-          <div className="theme" data-np-theme={theme} data-np-scheme={scheme}>
+          <div className="scheme" data-np-scheme={scheme}>
             {sample}
           </div>
           <p>{name}</p>
@@ -126,7 +124,7 @@ export function ComponentPage({ prints, ...page }: ComponentPageProps) {
     <article className="page">
       <DocsContext value={page}>
         <PrintsContext value={prints}>
-          <page.docs.Text components={{ ...mdxComponents, Gallery, Props, Themes, Work, ...page.parts }} />
+          <page.docs.Text components={{ ...mdxComponents, Gallery, LightAndDark, Props, Work, ...page.parts }} />
         </PrintsContext>
       </DocsContext>
     </article>

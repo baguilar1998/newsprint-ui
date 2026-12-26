@@ -1,5 +1,5 @@
 import { chromium, firefox, webkit } from "playwright";
-import { checkSite } from "./around.ts";
+import { checkMenu, checkSite } from "./around.ts";
 import { findProblems } from "./checks.ts";
 import { findHomeProblems } from "./home.ts";
 import { findLookProblems, paths, readerCount } from "./looks.ts";
@@ -14,6 +14,7 @@ const problems = await Promise.all(
     ...(await findHomeProblems(type, site)),
     ...(await findProblems("Search", type, site, checkSearch)),
     ...(await findProblems("Theme maker", type, site, checkThemeMaker)),
+    ...(await findProblems("The menu", type, site, checkMenu)),
     ...(await findProblems("The site", type, site, checkSite)),
   ]),
 );

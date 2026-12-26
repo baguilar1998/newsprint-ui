@@ -10,17 +10,32 @@
 }
 
 .top {
+  --header: calc(var(--np-control-size) + 2 * var(--np-space-3));
+  position: relative;
+  z-index: 1;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--np-space-6);
+  gap: var(--np-space-6);
   align-items: center;
   padding-block: var(--np-space-3);
+  background: var(--np-color-page);
+}
+
+@media (min-height: 30rem) {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  .top {
+    position: sticky;
+    top: 0;
+  }
 }
 
 .name {
   font: var(--np-weight-site-name) var(--np-text-large) / var(--np-control-size) var(--np-font-headline);
   letter-spacing: var(--np-letter-spacing-display);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .top nav,
@@ -34,39 +49,56 @@
 }
 
 .top :is(nav a, summary) {
-  display: inline-block;
+  display: block;
   min-width: var(--np-control-size);
   font-weight: var(--np-weight-control);
   line-height: var(--np-control-size);
   text-decoration: none;
 }
 
-.top :is(nav a, summary):hover,
-.top nav a[aria-current="page"],
-.top [data-current] > summary {
+.top summary {
+  display: flex;
+  gap: var(--np-space-1);
+  align-items: center;
+}
+
+.top :is(summary svg) {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.top :is([open] > summary svg) {
+  rotate: 180deg;
+}
+
+.top :is(nav a:hover, summary:hover span) {
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+
+.top :is(nav a[aria-current="page"], [data-current] > summary span) {
   text-decoration: underline;
   text-decoration-thickness: var(--np-line-current-width);
   text-underline-offset: 7px;
 }
 
-.top summary::after {
-  content: "+" / "";
-  display: inline-block;
-  margin-left: 0.3em;
-}
-
-.top [open] > summary::after {
-  content: "−" / "";
-}
-
+/* It lies on top of the page, so the page keeps its place. */
 .menu {
-  padding-block: var(--np-space-4) var(--np-space-8);
+  position: absolute;
+  inset: 100% 0 auto;
+  box-sizing: border-box;
+  max-height: calc(100dvh - var(--header));
+  padding: var(--np-space-4) max(var(--np-layout-margin), 50vw - var(--np-layout-max-width) / 2) var(--np-space-8);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-bottom: var(--np-line-current-width) solid var(--np-color-ink);
+  background: var(--np-color-page);
 }
 
-.menu-group {
+.menu-columns {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 0 var(--np-layout-gutter);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--np-space-6) var(--np-layout-gutter);
 }
 
 .menu-group + .menu-group {
@@ -75,39 +107,41 @@
 
 .menu p {
   margin: 0;
-  font: var(--np-weight-heading) var(--np-text-large) / var(--np-control-size) var(--np-font-headline);
+  padding-block: var(--np-space-3) var(--np-space-1);
+  font: var(--np-weight-heading) var(--np-text-reading) / var(--np-line-height-heading) var(--np-font-headline);
   letter-spacing: var(--np-letter-spacing-heading);
 }
 
 .menu ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 var(--np-layout-gutter);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* The open menu takes the next row of the header and moves the page down, so it never covers anything. */
-@supports selector(::details-content) {
-  .top nav,
-  .top details {
-    display: contents;
-  }
+.top :is(.menu-group a:not([aria-current="page"])) {
+  font-weight: var(--np-weight-text);
+}
 
-  .top details::details-content {
-    order: 1;
-    flex: 1 0 100%;
+@media (hover: hover) and (pointer: fine) {
+  .top :is(nav .menu-group a) {
+    line-height: 2.25rem;
   }
 }
 
 .tools {
   display: flex;
   gap: var(--np-space-1);
+}
+
+.top > .tools {
   margin-left: auto;
 }
 
 @media (max-width: 66rem) {
+  .top {
+    gap: var(--np-space-4);
+  }
+
   .top :is(.top-links, .top-wide) {
     display: none;
   }
@@ -116,8 +150,23 @@
     display: inline;
   }
 
-  .top .menu-group.top-narrow {
-    display: grid;
+  .top nav {
+    order: 1;
+  }
+
+  .top .menu-site {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--np-space-4) var(--np-space-6);
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--np-space-4);
+  }
+
+  .menu-site ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--np-space-6);
   }
 }
 
@@ -170,7 +219,7 @@
 }
 
 .gallery,
-.themes {
+.schemes {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -379,17 +428,17 @@
   inset: calc(-1 * var(--np-space-3)) 0;
 }
 
-.themes {
+.schemes {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--np-space-6) var(--np-layout-gutter);
 }
 
-.theme {
+.scheme {
   display: grid;
   gap: var(--np-space-2);
   place-content: center;
-  aspect-ratio: 1;
+  aspect-ratio: 2;
   outline: var(--np-line-width) solid var(--np-color-line);
   outline-offset: calc(-1 * var(--np-line-width));
 }
@@ -404,17 +453,12 @@
   flex: none;
 }
 
-.themes:has(.np-layout) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.theme:has(.np-layout) {
+.scheme:has(.np-layout) {
   grid-template-columns: minmax(0, 1fr);
   justify-content: stretch;
-  aspect-ratio: 2;
 }
 
-.theme + p {
+.scheme + p {
   margin: var(--np-space-3) 0 0;
 }
 
@@ -700,17 +744,15 @@
 @media (max-width: 53.75rem) {
   .title,
   .section,
-  .maker,
-  .menu-group {
+  .maker {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .gallery,
-  .themes {
+  .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .themes:has(.np-layout) {
+  .schemes {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -727,6 +769,10 @@
     zoom: 1;
   }
 
+  .menu-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .poster .canvas-work > * {
     zoom: max(1, 2 * var(--poster-scale, 1));
   }
@@ -737,12 +783,23 @@
 }
 
 @media (max-width: 34rem) {
-  .top {
-    column-gap: var(--np-space-4);
+  .menu-columns {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .menu ul {
+  .menu-group ul {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--np-layout-gutter);
+  }
+
+  .top > .tools .np-button {
+    padding-inline: calc((var(--np-control-size) - 1.5rem) / 2);
+  }
+
+  .search-word {
+    position: absolute;
+    clip-path: inset(50%);
   }
 
   .gallery,
@@ -788,10 +845,6 @@
   .work .np-dialog {
     zoom: calc(1 / 1.15);
   }
-
-  .theme > div:has(> .np-dialog) {
-    zoom: 0.65;
-  }
 }
 
 @media (max-width: 53.75rem) {
@@ -802,4 +855,14 @@
 
 .poster .canvas-work > .np-dialog {
   zoom: 1;
+}
+
+@media (max-width: 22rem) {
+  .top {
+    gap: var(--np-space-2);
+  }
+
+  .name {
+    font-size: var(--np-text-reading);
+  }
 }

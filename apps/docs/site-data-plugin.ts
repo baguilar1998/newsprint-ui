@@ -21,7 +21,6 @@ async function readThemes() {
   const categories = await readFile(`${root}packages/tokens/dist/categories.css`, "utf8");
   return {
     default: await readTheme("tokens.css"),
-    bevy: await readTheme("themes/bevy.css"),
     categories: Object.fromEntries(
       [...categories.matchAll(/block="(\w+)"\] \{\s+--np-color-block: (#\w+)/g)].map(([, name, value]) => [
         name,

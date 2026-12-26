@@ -13,7 +13,6 @@ import "@fontsource/source-serif-4/700-italic.css";
 import "./elements.css";
 import "newsprint-ui/styles.css";
 import "newsprint-ui/categories.css";
-import "newsprint-ui/themes/bevy.css";
 import "./docs.css";
 import summaries from "docs-data:summaries";
 import type { ReactNode } from "react";

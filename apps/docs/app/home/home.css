@@ -87,10 +87,10 @@
 
 .stage {
   position: sticky;
-  top: max(var(--np-space-6), 50vh - 22vw);
+  top: max(5.5rem, 50vh - 22vw);
   align-self: start;
   aspect-ratio: 1;
-  max-height: calc(100vh - 2 * var(--np-space-6));
+  max-height: calc(100vh - 5.5rem - var(--np-space-6));
   margin-block: max(var(--np-space-6), 45vh - 22vw);
 }
 

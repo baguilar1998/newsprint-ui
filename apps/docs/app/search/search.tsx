@@ -42,7 +42,7 @@ export function Search() {
   return (
     <>
       <Button aria-keyshortcuts="/ Control+K Meta+K" aria-haspopup="dialog" onClick={open}>
-        <SearchIcon /> Search
+        <SearchIcon /> <span className="search-word">Search</span>
       </Button>
       <Dialog ref={dialog} title="Search" closeText="Close search" className="search">
         {/* biome-ignore lint/a11y/noStaticElementInteractions: the arrow keys move between the box and the links */}

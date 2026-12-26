@@ -55,10 +55,9 @@ function PageColours() {
   );
 }
 
-function PageContrast({ theme }: { theme: "default" | "bevy" }) {
-  const values = themes[theme].desktop;
+function PageContrast() {
   const between = (scheme: "light" | "dark", text: string, background: string) =>
-    contrastText(values[`--np-${scheme}-${text}`]!, values[`--np-${scheme}-${background}`]!);
+    contrastText(desktop[`--np-${scheme}-${text}`]!, desktop[`--np-${scheme}-${background}`]!);
   return (
     <table className="four-columns">
       <thead>
@@ -81,7 +80,7 @@ function PageContrast({ theme }: { theme: "default" | "bevy" }) {
         <tr>
           <th scope="row">Words on the theme’s own block</th>
           <td>4.5 to 1</td>
-          <td colSpan={2}>{contrastText(values["--np-color-on-block"]!, values["--np-color-block"]!)} in both</td>
+          <td colSpan={2}>{contrastText(desktop["--np-color-on-block"]!, desktop["--np-color-block"]!)} in both</td>
         </tr>
       </tbody>
     </table>

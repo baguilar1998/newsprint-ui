@@ -18,7 +18,9 @@ export default function Site() {
         <Menu />
         <div className="tools">
           <Search />
-          <SchemeSwitch />
+          <div className="tools top-wide">
+            <SchemeSwitch />
+          </div>
         </div>
       </header>
       <main id="content" tabIndex={-1}>

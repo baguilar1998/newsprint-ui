@@ -3,7 +3,6 @@ import { useState } from "react";
 
 const themes = [
   { name: "Newsprint", theme: "default", block: "orange" },
-  { name: "Bevy", theme: "bevy", block: "blue" },
   { name: "Typewriter", theme: "typewriter", block: "yellow" },
 ];
 

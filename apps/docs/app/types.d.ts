@@ -14,7 +14,8 @@ declare module "docs-data:summaries" {
 }
 
 declare module "docs-data:themes" {
-  const themes: Record<"default" | "bevy", import("./site-data.ts").ThemeValues> & {
+  const themes: {
+    default: import("./site-data.ts").ThemeValues;
     categories: Record<string, string>;
   };
   export default themes;
