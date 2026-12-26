@@ -1,5 +1,5 @@
 import type { BrowserType, Page } from "playwright";
-import { findBrokenWords } from "./checks.ts";
+import { comes, findBrokenWords } from "./checks.ts";
 
 const oneScene = 4_000;
 const patience = 10_000;
@@ -57,21 +57,57 @@ export async function findHomeProblems(type: BrowserType, site: string) {
   });
   check(await changes(page, ".stage", firstReason), "the picture does not follow the reasons");
 
-  for (const width of [320, 440, 720, 850, 1040, 1360, 1440, 1560, 1920]) {
+  const slider = page.getByRole("slider", { name: "How much of the app you see" });
+  const compare = page.locator(".compare");
+  const missedBy = async (place: number) => {
+    const line = await compare.evaluate((part) => Number.parseFloat(getComputedStyle(part, "::after").left));
+    return Math.abs(line - place);
+  };
+  await compare.evaluate((part) => part.scrollIntoView({ block: "center" }));
+  const { x, y, width: space, height } = (await compare.boundingBox())!;
+  const start = await slider.inputValue();
+  await page.mouse.move(x + 22 + ((space - 44) * Number(start)) / 100, y + height / 2);
+  await page.mouse.down();
+  await page.mouse.move(x + space / 5, y + height / 2, { steps: 5 });
+  await page.mouse.up();
+  check((await missedBy(space / 5)) < 10, "the line does not follow the mouse");
+  const cut = await page.locator(".compare-story").evaluate((part) => getComputedStyle(part).clipPath);
+  check(cut !== "none", "the two pages do not meet at the line");
+  const dragged = Number(await slider.inputValue());
+  await slider.focus();
+  await page.keyboard.press("ArrowRight");
+  check(Number(await slider.inputValue()) === dragged + 1, "the arrow keys do not move the line");
+  const spoken = await slider.getAttribute("aria-valuetext");
+  check(spoken === `${dragged + 1}% app, ${99 - dragged}% Newsprint UI`, `the slider says ${spoken}`);
+  await page.getByRole("button", { name: "Dark" }).click();
+  await slider.evaluate((part) => part.focus({ focusVisible: true } as FocusOptions));
+  await page.keyboard.press("ArrowRight");
+  const ring = await compare.evaluate((part) => {
+    const focus = document.createElement("i");
+    focus.style.color = "var(--np-color-focus)";
+    document.body.append(focus);
+    const { outlineStyle, outlineColor } = getComputedStyle(part);
+    return outlineStyle === "solid" && outlineColor === getComputedStyle(focus).color;
+  });
+  check(ring, "the slider has no clear focus in dark");
+  const reachable = await compare.locator(":is(a, button)").evaluateAll((parts) =>
+    parts.filter((part) => {
+      (part as HTMLElement).focus();
+      return document.activeElement === part;
+    }),
+  );
+  check(reachable.length === 0, "Tab goes into the pictures of the two pages");
+
+  for (const width of [320, 640, 720, 1040, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
-    const broken = await page.locator(".parts li a").evaluateAll(findBrokenWords);
+    const sticksOut = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+    check(!sticksOut, `at ${width}px the page scrolls sideways`);
+    const broken = await page.locator(".not-an-app > h2").evaluateAll(findBrokenWords);
     check(broken.length === 0, `at ${width}px a line breaks inside ${broken}`);
   }
 
   const still = await open(390, "reduce");
-  const paused = still
-    .getByRole("button", { name: "Play" })
-    .waitFor({ timeout: patience })
-    .then(
-      () => true,
-      () => false,
-    );
-  check(await paused, "less motion does not start paused");
+  check(await comes(still.getByRole("button", { name: "Play" })), "less motion does not start paused");
   check(await staysStill(still), "the wall moves for people who ask for less motion");
   const speeds = await still
     .locator(".wall-shape")

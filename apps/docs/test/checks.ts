@@ -1,4 +1,4 @@
-import type { BrowserContextOptions, BrowserType, Page } from "playwright";
+import type { BrowserContextOptions, BrowserType, Locator, Page } from "playwright";
 
 export interface Checks {
   check: (passed: boolean, problem: string) => void;
@@ -41,6 +41,12 @@ export const copiedText = (page: Page) =>
   page.evaluate(() => String((window as unknown as { copied?: string }).copied ?? ""));
 
 /** The words that start on one line and end on another. */
+export const comes = (part: Locator, state: "visible" | "detached" = "visible") =>
+  part.waitFor({ state }).then(
+    () => true,
+    () => false,
+  );
+
 export const findBrokenWords = (elements: Element[]) =>
   elements.flatMap(({ firstChild: text }) =>
     [...(text?.textContent ?? "").matchAll(/\S+/g)].flatMap(({ 0: word, index }) => {

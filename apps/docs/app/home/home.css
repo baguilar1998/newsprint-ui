@@ -55,8 +55,7 @@
 }
 
 .reasons ol,
-.checks,
-.parts ul {
+.checks {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -113,30 +112,197 @@
   --np-font-control: "Courier New", monospace;
 }
 
-.parts {
+.not-an-app {
   display: grid;
-  gap: var(--np-space-8);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--np-space-4);
   margin-top: var(--np-space-24);
 }
 
-.parts-group {
+.compare {
+  --thumb: 2.75rem;
+  --handle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='2'%3E%3Cpath d='M8 6l-6 6 6 6M16 6l6 6-6 6'/%3E%3C/svg%3E");
+  --cut: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--line));
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: var(--np-space-4) var(--np-layout-gutter);
-  padding-top: var(--np-space-4);
-  border-top: var(--np-line-current-width) solid var(--np-color-ink);
+  grid-template-columns: minmax(0, 1fr);
+  margin-block: var(--np-space-4) var(--np-space-8);
 }
 
-.parts ul {
+.compare > * {
+  grid-area: 1 / 1;
+}
+
+.compare > div {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-  gap: var(--np-space-3) var(--np-layout-gutter);
+  min-width: 0;
+}
+
+.compare-story {
+  clip-path: inset(0 0 0 var(--cut));
+}
+
+.story-page {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--np-color-page);
+  outline: var(--np-line-width) solid var(--np-color-line);
+  outline-offset: calc(-1 * var(--np-line-width));
+}
+
+.story-page .np-story-teaser,
+.story-page .np-story-teaser-columns {
+  display: grid;
+  height: 100%;
+}
+
+/* On a phone the picture is above the words, and only the words may stretch. */
+@container np-layout (max-width: 53.75rem) {
+  .story-page .np-story-teaser-columns {
+    grid-template-rows: auto 1fr;
+  }
+}
+
+.compare::after {
+  position: absolute;
+  inset-block: 0;
+  left: var(--cut);
+  width: 3px;
+  translate: -50%;
+  background: #171717;
+  content: "";
+  pointer-events: none;
+}
+
+.compare input {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.compare input::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  border-radius: 0;
+  background: var(--handle) center / 1.5rem no-repeat var(--np-color-block);
+  appearance: none;
+}
+
+.compare input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  border-radius: 0;
+  background: var(--handle) center / 1.5rem no-repeat var(--np-color-block);
+}
+
+/* The outline is around the picture, on the page, so it has the focus colour of the page and not of the yellow handle. */
+.compare input:focus-visible {
+  outline: none;
+}
+
+.compare:has(input:focus-visible) {
+  outline: var(--np-focus-width) solid var(--np-color-focus);
+  outline-offset: var(--np-focus-gap);
+}
+
+/* A parody of a page for an app. Nothing here comes from the library. */
+.app-page {
+  display: grid;
+  gap: 2rem;
+  align-content: space-between;
+  padding: 1.5rem 2rem 2rem;
+  background: linear-gradient(135deg, #4c1d95, #6d28d9 45%, #be185d);
+  color: #fff;
+  font:
+    1rem / 1.5 system-ui,
+    sans-serif;
+}
+
+.app-page p {
+  max-width: 26rem;
+  margin: 0;
+}
+
+.app-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.app-hero {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.app-badge,
+.app-buttons span {
+  padding: 0.5rem 1.25rem;
+  border-radius: 99px;
+  background: rgb(0 0 0 / 0.25);
+}
+
+.app-page .app-title {
+  max-width: 34rem;
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.app-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.app-buttons span:first-child {
+  background: #fff;
+  color: #4c1d95;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+}
+
+.app-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.app-cards div {
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  background: rgb(0 0 0 / 0.25);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--np-space-8) var(--np-layout-gutter);
+  margin: 0 0 var(--np-space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.fact {
+  max-width: 16rem;
+}
+
+.fact-number {
+  display: block;
+  font: var(--np-weight-site-name) var(--np-text-title) / 1 var(--np-font-headline);
+  letter-spacing: -0.04em;
 }
 
 @media (max-width: 53.75rem) {
   .hero,
-  .reasons,
-  .parts-group {
+  .reasons {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -161,6 +327,16 @@
   .reasons li:has(> .live) {
     min-height: 0;
     margin-top: var(--np-space-16);
+  }
+}
+
+@media (max-width: 40rem) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-cards {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

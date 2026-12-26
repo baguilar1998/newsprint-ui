@@ -215,6 +215,8 @@ Approved by Brian in step 3. It is the only page where pictures move, apart from
 
 - Flat shapes in the category colours rearrange on a white wall, every 4 seconds. A Pause button is always there.
 - Beside the reasons to use the library, the shapes rearrange as the reader scrolls. On a phone, each reason has its own picture.
+- It ends with one show, made twice: as a page for an app, and with Newsprint UI. Visitors drag a line between them. The app side is
+  a parody, so it is the only place with a gradient, shadows and rounded cards. Under it are four numbers, all true.
 - For people who ask for less motion, the wall waits for Play, and shapes change place without sliding.
 
 ## What to avoid

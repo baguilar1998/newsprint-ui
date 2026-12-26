@@ -1,6 +1,7 @@
 import { buttonClass } from "newsprint-ui";
 import { Link } from "react-router";
 import { Title } from "../mdx.tsx";
+import { pathOf } from "../pages.ts";
 import { Canvas } from "../print.tsx";
 
 const shapes = (
@@ -27,7 +28,7 @@ export default function NotFoundPage() {
         <Link className={buttonClass({ variant: "main" })} to="/">
           Go to the home page
         </Link>
-        <Link className={buttonClass()} to="/#parts">
+        <Link className={buttonClass()} to={pathOf("button")}>
           See the components
         </Link>
       </p>
