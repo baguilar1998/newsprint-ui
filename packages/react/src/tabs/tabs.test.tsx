@@ -59,7 +59,9 @@ function startFromServer(app: ReactNode) {
   };
 }
 
-afterEach(() => history.replaceState(null, "", location.pathname + location.search));
+afterEach(() => {
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+});
 
 describe("what a screen reader gets", () => {
   test("the row and the tabs have names, and each panel has the name of its tab", async () => {
