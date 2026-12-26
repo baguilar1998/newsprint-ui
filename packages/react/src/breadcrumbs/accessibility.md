@@ -1,6 +1,6 @@
 # Breadcrumbs: accessibility
 
-Last checked on 25 December 2026.
+Last checked on 26 December 2026.
 
 ## What a screen reader gets
 
@@ -27,7 +27,8 @@ In Chromium, Firefox and WebKit, unless it says otherwise. The tests are in `bre
 | Long words wrap, also with text twice as large                                    | Measured in a 288px space         |
 | The path runs from right to left, also with English names                         | Measured                          |
 | It is complete in server HTML, and React keeps it                                 | Server HTML, then hydrated        |
-| Focus moves no words, also in a link of two lines                                 | Measured after a key press        |
+| Focus moves no words, wherever the lines break                                    | Measured from 150px to 420px wide |
+| The focus outline does not cross the words of a link on several lines             | Measured in a 170px space         |
 | Links and focus show in high contrast mode, and the space around a link does not  | Simulated, in Chromium only       |
 | Every story passes the axe rules, including text contrast                         | Storybook's accessibility check   |
 
