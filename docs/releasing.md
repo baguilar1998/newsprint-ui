@@ -10,7 +10,7 @@ GitHub does the work. You merge pull requests, and nothing has to run on your co
 3. **Press "Approve workflows to run"** in that pull request. A robot opened it, so GitHub waits for a person. Press it again if the
    pull request was updated.
 4. **Read the changelog in it.** To change a sentence, edit the changeset on `main` through a pull request, not the changelog.
-5. **Merge it when the checks are green.** About five minutes later npm has the version, and GitHub has the tag
+5. **Merge it when the checks are green.** A few minutes later npm has the version, and GitHub has the tag
    `newsprint-ui@0.0.0` (with the real number) and a release with the same notes.
 6. **Look:** `npm view newsprint-ui version`, and the Releases page of the docs.
 
