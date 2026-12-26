@@ -1,5 +1,6 @@
 import { SkipLink } from "newsprint-ui";
 import { Link, Outlet } from "react-router";
+import { Logo } from "./logo.tsx";
 import { Menu } from "./menu.tsx";
 import { NextPages } from "./next-pages.tsx";
 import { SchemeSwitch } from "./scheme.tsx";
@@ -13,6 +14,7 @@ export default function Site() {
       <SkipLink />
       <header className="top">
         <Link className="name" to="/">
+          <Logo />
           Newsprint UI
         </Link>
         <Menu />

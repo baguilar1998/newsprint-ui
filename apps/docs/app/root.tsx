@@ -47,6 +47,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: our own words, with nothing from outside */}
         <script dangerouslySetInnerHTML={{ __html: schemeScript }} />
+        <link rel="icon" type="image/svg+xml" href="/icon.svg" />
         <Meta />
         <Links />
       </head>

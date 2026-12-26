@@ -5,6 +5,8 @@ import { mergeConfig } from "vite";
 const config: StorybookConfig = {
   framework: "@storybook/react-vite",
   stories: ["../../../packages/react/src/**/*.stories.tsx"],
+  staticDirs: [{ from: "../../docs/public/icon.svg", to: "/icon.svg" }],
+  managerHead: (head) => `${head}<link rel="icon" type="image/svg+xml" href="./icon.svg" />`,
   addons: [
     "@storybook/addon-docs",
     "@storybook/addon-a11y",
