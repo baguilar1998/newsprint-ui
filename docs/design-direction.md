@@ -215,6 +215,8 @@ Approved by Brian in step 3. It is the only page where pictures move, apart from
 
 - Flat shapes in the category colours rearrange on a white wall, every 4 seconds. A Pause button is always there.
 - Beside the reasons to use the library, the shapes rearrange as the reader scrolls. On a phone, each reason has its own picture.
+- It ends with a front page that visitors make themselves: a name, a headline and one of four stories. The code changes with it. It
+  took the place of a list of all components, which is in the menu.
 - For people who ask for less motion, the wall waits for Play, and shapes change place without sliding.
 
 ## What to avoid

@@ -55,8 +55,7 @@
 }
 
 .reasons ol,
-.checks,
-.parts ul {
+.checks {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -113,30 +112,42 @@
   --np-font-control: "Courier New", monospace;
 }
 
-.parts {
+.make {
   display: grid;
-  gap: var(--np-space-8);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--np-space-8) var(--np-space-16);
   margin-top: var(--np-space-24);
 }
 
-.parts-group {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: var(--np-space-4) var(--np-layout-gutter);
-  padding-top: var(--np-space-4);
-  border-top: var(--np-line-current-width) solid var(--np-color-ink);
+.make > :not(.make-words, .make-controls) {
+  grid-column: 1 / -1;
 }
 
-.parts ul {
+.make-words {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-  gap: var(--np-space-3) var(--np-layout-gutter);
+  gap: var(--np-space-6);
+}
+
+.make-words,
+.make .stack {
+  align-content: start;
+}
+
+.make-controls {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: var(--np-space-6) var(--np-space-8);
+}
+
+.make-page {
+  outline: var(--np-line-width) solid var(--np-color-line);
 }
 
 @media (max-width: 53.75rem) {
   .hero,
   .reasons,
-  .parts-group {
+  .make,
+  .make-controls {
     grid-template-columns: minmax(0, 1fr);
   }
 

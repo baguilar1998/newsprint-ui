@@ -1,5 +1,5 @@
 import type { BrowserType, Page } from "playwright";
-import { findBrokenWords } from "./checks.ts";
+import { comes, findBrokenWords } from "./checks.ts";
 
 const oneScene = 4_000;
 const patience = 10_000;
@@ -57,21 +57,34 @@ export async function findHomeProblems(type: BrowserType, site: string) {
   });
   check(await changes(page, ".stage", firstReason), "the picture does not follow the reasons");
 
-  for (const width of [320, 440, 720, 850, 1040, 1360, 1440, 1560, 1920]) {
+  const example = page.locator(".make-page");
+  const code = page.locator(".make .code code");
+  const headline = page.getByLabel("Headline");
+  await page.getByRole("radio", { name: "Painting" }).check();
+  check(await comes(example.getByRole("link", { name: "Apples, and nothing else" })), "a story has no headline");
+  check(await comes(example.locator('[data-np-block="orange"]')), "a story does not bring its colour");
+  await page.getByLabel("Name of your site").fill("Harbour");
+  await headline.fill("Cut & {fold}");
+  await page.getByRole("radio", { name: "Textiles" }).check();
+  check(await comes(example.getByRole("link", { name: "Harbour" })), "the page does not take a new name");
+  check(await comes(example.getByRole("link", { name: "Cut & {fold}" })), "another story loses your headline");
+  const written = (await code.textContent()) ?? "";
+  for (const part of [">Harbour</a>", '{"Cut & {fold}"}', 'block="pink"', "quilt.jpg"])
+    check(written.includes(part), `the code has no ${part}`);
+  await headline.fill("");
+  check(await comes(example.getByRole("link", { name: "Your headline" })), "an empty headline leaves a hole");
+
+  await headline.fill("W".repeat(60));
+  for (const width of [320, 720, 850, 1040, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
-    const broken = await page.locator(".parts li a").evaluateAll(findBrokenWords);
+    const sticksOut = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+    check(!sticksOut, `at ${width}px a long word makes the page scroll sideways`);
+    const broken = await page.locator(".make-words h2, .make-controls label").evaluateAll(findBrokenWords);
     check(broken.length === 0, `at ${width}px a line breaks inside ${broken}`);
   }
 
   const still = await open(390, "reduce");
-  const paused = still
-    .getByRole("button", { name: "Play" })
-    .waitFor({ timeout: patience })
-    .then(
-      () => true,
-      () => false,
-    );
-  check(await paused, "less motion does not start paused");
+  check(await comes(still.getByRole("button", { name: "Play" })), "less motion does not start paused");
   check(await staysStill(still), "the wall moves for people who ask for less motion");
   const speeds = await still
     .locator(".wall-shape")

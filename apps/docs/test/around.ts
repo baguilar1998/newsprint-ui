@@ -1,11 +1,4 @@
-import type { Locator } from "playwright";
-import { type Checks, copiedText } from "./checks.ts";
-
-const comes = (part: Locator, state: "visible" | "detached" = "visible") =>
-  part.waitFor({ state }).then(
-    () => true,
-    () => false,
-  );
+import { type Checks, comes, copiedText } from "./checks.ts";
 
 /** The menu lies on top of the page, so there must be many ways to close it. */
 export async function checkMenu({ check, open }: Checks) {
@@ -102,7 +95,7 @@ export async function checkSite({ check, open }: Checks) {
   const missing = await open("/components/button-that-is-not-there");
   check(await comes(missing.getByRole("heading", { level: 1, name: "Page not found" })), "a wrong address has no page");
   await missing.getByRole("link", { name: "See the components" }).click();
-  check(await comes(missing.getByRole("heading", { name: "What is in it" })), "the missing page leads nowhere");
+  check(await comes(missing.getByRole("heading", { level: 1, name: "Button" })), "the missing page leads nowhere");
 
   const next = await open("/components/button/");
   await next.getByRole("navigation", { name: "Next pages" }).getByRole("link", { name: "Next Icon button" }).click();

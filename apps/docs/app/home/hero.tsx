@@ -1,6 +1,7 @@
 import { Button, buttonClass, Heading, Text } from "newsprint-ui";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { pathOf } from "../pages.ts";
 import { heroScenes } from "./scenes.ts";
 import { Wall } from "./wall.tsx";
 
@@ -37,9 +38,9 @@ export function Hero() {
           <Link className={buttonClass({ variant: "main" })} to="/start">
             Get started
           </Link>
-          <a className={buttonClass()} href="#parts">
+          <Link className={buttonClass()} to={pathOf("button")}>
             See the components
-          </a>
+          </Link>
         </div>
       </div>
       <div className="canvas hero-canvas" data-np-scheme="light">
