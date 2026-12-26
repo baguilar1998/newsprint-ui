@@ -1,0 +1,62 @@
+# Helping with Newsprint UI
+
+Thank you for wanting to help. Bug reports, better words and small fixes are all welcome.
+
+## Before you build something
+
+- **A bug or a mistake in the docs:** open an issue, or send a pull request straight away.
+- **A new component or a new option:** open an issue first. The library stays small on purpose, so say which page on a real art, news
+  or blog site needs it.
+
+## Set it up
+
+You need Node 24.11 or later, and pnpm 12.
+
+```bash
+pnpm install
+pnpm build
+pnpm exec playwright install chromium firefox webkit
+pnpm storybook
+```
+
+## What we agree on
+
+- Components are styled, and built on the browser's own elements. No other component library underneath.
+- Good defaults first. An option needs a real page that asks for it.
+- Every word a component shows or reads out can be replaced.
+- No gradients, shadows, rounded cards or small all-caps labels. Components do not move.
+- Text and controls meet WCAG 2.2 AA. Focus is always visible, and controls are at least 44px high.
+- As few code comments as possible.
+
+The whole design is in [docs/design-direction.md](docs/design-direction.md).
+
+## One folder for each component
+
+Look at `packages/react/src/button` first. A folder holds:
+
+| File                      | What is in it                                      |
+| ------------------------- | -------------------------------------------------- |
+| `<name>.tsx`, `<name>.css` | The component                                      |
+| `<name>.stories.tsx`      | Every state, in both themes, light and dark        |
+| `<name>.test.tsx`         | What it does, in Chromium, Firefox and WebKit      |
+| `<name>.pictures.test.tsx` | Pictures of it                                     |
+| `examples/`               | The code shown in the docs                         |
+| `<name>.mdx`              | Its docs page                                      |
+| `accessibility.md`        | What was checked, and what was not                 |
+
+Also add it to `packages/react/src/index.ts`, `packages/react/src/styles/index.css` and
+`packages/react/src/every-component.test.tsx`.
+
+## Before you send it
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm changeset
+```
+
+`pnpm changeset` asks what changed and writes it down for the next release. Pictures are only compared on the kind of computer they
+were made on. If a picture test fails on yours and you did not change how something looks, say so in the pull request.
+
+By sending a change you agree that it is published under the MIT licence.

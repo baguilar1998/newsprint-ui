@@ -232,7 +232,8 @@ Approved by Brian in step 3. It is the only page where pictures move.
 These are not in the mockup. Brian judges each one when it is first built.
 
 - A colour for success and for warnings. Notices use ink for now.
-- Dialog, tabs and accordion.
+- Dialog, tabs and accordion. Built without a mockup: a flat grey behind the dialog, a 3px line under the chosen tab, and thin lines
+  between the accordion's parts. Brian has not judged them yet.
 - Movement in components. Start with none, apart from Button's hover line.
 
 ## What was checked

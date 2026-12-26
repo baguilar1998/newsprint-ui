@@ -1,0 +1,15 @@
+name: An idea
+description: A component or an option that is missing
+labels: [idea]
+body:
+  - type: textarea
+    id: page
+    attributes:
+      label: Which page needs it?
+      description: A real page on an art, news or blog site. A link or a picture helps.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it today?

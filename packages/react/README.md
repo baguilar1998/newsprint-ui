@@ -6,9 +6,12 @@ Styled React components for art, journalism and blogging sites. Plain CSS, with 
 
 ```tsx
 import "newsprint-ui/styles.css";
-import { Button } from "newsprint-ui";
+import { ArticleHeader, ArticleText, Byline } from "newsprint-ui";
 
-<Button variant="main">Subscribe</Button>;
+<ArticleHeader title="The blue that came from Berlin" summary="Its colour began as an accident." />
+<ArticleText aside={<Byline authors="Ines Calloway" date="18 December 2026" />}>
+  <p>Look at the wave for long enough and you stop seeing water.</p>
+</ArticleText>
 ```
 
 It needs React 19. It names its fonts but does not include them: Besley, Source Serif 4 and Archivo, all free under the SIL Open
