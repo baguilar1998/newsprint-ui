@@ -29,6 +29,9 @@ Newsprint UI is for pages with words and pictures. It has article headers, bylin
 the buttons, forms, dialogs and tabs every site needs. It is plain CSS on the browser's own elements, with only React underneath, and
 a theme is one short CSS file.
 
+[Read the docs](https://newsprint-ui.netlify.app), or see every component in every state in
+[Storybook](https://newsprint-ui.netlify.app/storybook/).
+
 ## Use it
 
 It is early work and not on npm yet. Once the first version is out:
