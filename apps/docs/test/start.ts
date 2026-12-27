@@ -1,5 +1,5 @@
 import { guidePages, idOf } from "../app/pages.ts";
-import { type Checks, copiedText } from "./checks.ts";
+import { type Checks, copiedText, hasStarted } from "./checks.ts";
 
 const steps = [
   "1. Start a project",
@@ -48,6 +48,7 @@ export async function checkStart({ check, open }: Checks) {
   check((await copyFirst()).startsWith("pnpm create next-app"), "it does not copy the command for pnpm");
 
   await guide.goto(new URL("/start/astro/", guide.url()).href, { waitUntil: "networkidle" });
+  await hasStarted(guide);
   check(
     (await chosen()).every((name) => name === "pnpm"),
     "the next guide forgets the choice of pnpm",

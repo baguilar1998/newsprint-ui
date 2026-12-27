@@ -1,5 +1,5 @@
 import type { BrowserType, Page } from "playwright";
-import { comes, findBrokenWords } from "./checks.ts";
+import { comes, findBrokenWords, hasStarted } from "./checks.ts";
 
 const oneScene = 4_000;
 const patience = 10_000;
@@ -40,6 +40,7 @@ export async function findHomeProblems(type: BrowserType, site: string) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion });
     await page.clock.install();
     await page.goto(site, { waitUntil: "networkidle" });
+    await hasStarted(page);
     return page;
   };
 
