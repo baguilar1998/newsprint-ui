@@ -15,7 +15,9 @@ const button = (name = "Choose a date") => page.getByRole("button", { name });
 const calendar = (name = "Choose a date") => page.getByRole("dialog", { name });
 const month = () => page.getByRole("heading", { level: 2 });
 const input = () => document.querySelector<HTMLInputElement>("input[type=date]")!;
-const cell = (name: string) => page.getByRole("gridcell", { name, exact: true });
+/** Browsers do not agree on a comma after the weekday: WebKit on Linux leaves it out. */
+const named = (day: string) => new RegExp(`^${day.replace(",", ",?")}$`);
+const cell = (day: string) => page.getByRole("gridcell", { name: named(day) });
 const days = () => [...document.querySelectorAll<HTMLElement>(".np-calendar-day")];
 const focused = () => document.activeElement?.getAttribute("aria-label");
 const rectOf = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
@@ -244,7 +246,7 @@ describe("opening and closing", () => {
     await userEvent.keyboard("{Tab}");
     await expect.element(button("Next month")).toHaveFocus();
     await userEvent.keyboard("{Tab}");
-    expect(focused()).toBe("Friday, 18 December 2026");
+    expect(focused()).toMatch(named("Friday, 18 December 2026"));
     await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
     await expect.element(button("Next month")).toHaveFocus();
   });
@@ -266,7 +268,7 @@ describe("the keyboard", () => {
   ])("%s goes to %s", async (keys, name) => {
     await openCalendar();
     await userEvent.keyboard(keys);
-    expect(focused()).toBe(name);
+    expect(focused()).toMatch(named(name));
     expect(getComputedStyle(document.activeElement!)).toMatchObject({ outlineStyle: "solid", outlineWidth: "3px" });
     await expect.element(month()).toHaveTextContent(name.split(" ").slice(2).join(" "));
     await expect.element(month()).toHaveAttribute("aria-live", "polite");
@@ -280,7 +282,7 @@ describe("the keyboard", () => {
     );
     await button().click();
     await userEvent.keyboard("{ArrowLeft}");
-    expect(focused()).toBe("Saturday, 19 December 2026");
+    expect(focused()).toMatch(named("Saturday, 19 December 2026"));
     const [before, after] = [cell("Friday, 18 December 2026"), cell("Saturday, 19 December 2026")].map(
       (each) => each.element().getBoundingClientRect().left,
     );
@@ -304,7 +306,7 @@ describe("the keyboard", () => {
     const event = new KeyboardEvent("keydown", { key: "ArrowLeft", altKey: true, bubbles: true, cancelable: true });
     document.activeElement!.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(false);
-    expect(focused()).toBe("Friday, 18 December 2026");
+    expect(focused()).toMatch(named("Friday, 18 December 2026"));
   });
 });
 
@@ -314,7 +316,7 @@ describe("the month buttons", () => {
     const { height, top } = rectOf(".np-calendar");
     await button("Next month").click();
     await expect.element(month()).toHaveTextContent("February 2027");
-    expect(days().find((each) => each.tabIndex === 0)).toHaveAccessibleName("Sunday, 28 February 2027");
+    expect(days().find((each) => each.tabIndex === 0)).toHaveAccessibleName(named("Sunday, 28 February 2027"));
     for (const name of ["March 2027", "April 2027", "May 2027"]) {
       await button("Next month").click();
       await expect.element(month()).toHaveTextContent(name);
@@ -335,7 +337,7 @@ describe("the month buttons", () => {
     await userEvent.keyboard("{Enter}");
     await expect.element(month()).toHaveTextContent("January 2027");
     await userEvent.keyboard("{Tab}{Shift>}{PageDown}{/Shift}");
-    expect(focused()).toBe("Sunday, 31 January 2027");
+    expect(focused()).toMatch(named("Sunday, 31 January 2027"));
   });
 });
 
@@ -345,14 +347,14 @@ describe("days that cannot be chosen", () => {
     const names = days().filter((each) => !each.ariaDisabled);
     expect(names.map((each) => each.textContent)).toEqual(["4", "6", "8", "10", "12", "14", "16", "18", "20"]);
     await userEvent.keyboard("{ArrowLeft}{Enter}");
-    expect(focused()).toBe("Thursday, 17 December 2026");
+    expect(focused()).toMatch(named("Thursday, 17 December 2026"));
     const style = getComputedStyle(document.activeElement!);
     expect(style.textDecorationLine).toBe("line-through");
     expect(style.cursor).toBe("not-allowed");
     await userEvent.click(cell("Tuesday, 1 December 2026"), { force: true });
     await expect.element(calendar()).toBeVisible();
     expect(input().value).toBe("2026-12-18");
-    expect(focused()).toBe("Tuesday, 1 December 2026");
+    expect(focused()).toMatch(named("Tuesday, 1 December 2026"));
   });
 });
 

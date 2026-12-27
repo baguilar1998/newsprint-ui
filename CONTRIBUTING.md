@@ -28,6 +28,7 @@ pnpm storybook
 | `pnpm test:examples`             | Installs the packed library in the four example apps and tests them                                        |
 | `pnpm lint` and `pnpm typecheck` | Code style and types                                                                                       |
 | `pnpm changeset`                 | Describes a change for the next release                                                                    |
+| `pnpm check-changesets origin/main` | Says if your branch still needs one                                                                     |
 
 To try the library in your own site before it is on npm, run `pnpm --filter newsprint-ui... build` and
 `pnpm --filter newsprint-ui pack`, and install the file.
@@ -78,11 +79,49 @@ Also add it to `packages/react/src/index.ts`, `packages/react/src/styles/index.c
 pnpm lint
 pnpm typecheck
 pnpm test
-pnpm changeset
 ```
 
-`pnpm changeset` asks what changed and writes it down for the next release. The shared pictures are made on
-Linux, by the check on GitHub. The ones you make on a Mac stay on your computer. If you change how something looks, the picture check
-fails and keeps its new pictures as `pictures`. Look at them, then put them in place of the old ones.
+GitHub runs these checks again on your pull request, with the picture tests and the four example apps. If this is your first one here,
+the checks wait until a maintainer starts them. They need no passwords, so they work the same from a fork.
+
+### Say what changed
+
+If your change reaches people who install the library, run `pnpm changeset`. It asks what changed and writes it down for the next
+release. Commit the file it makes. This is for anything in `packages/react` or `packages/tokens`, because the tokens ship inside
+`newsprint-ui`. Always choose `newsprint-ui`, never the tokens.
+
+If nobody will notice the change, such as tidier code, run `pnpm changeset --empty`. Tests, stories and docs need nothing.
+
+Never change the version or `CHANGELOG.md` yourself. A robot does both, in the pull request "Prepare the next release".
+
+### New pictures
+
+If you change how something looks, the check `browsers (test:pictures)` fails. The approved pictures are made on Linux, and the ones
+you make on a Mac or Windows stay on your computer. To make new ones without Linux:
+
+1. Push your branch.
+2. On GitHub, open **Actions**, choose **New pictures**, then **Run workflow**, and choose your branch. On a fork, do this in your
+   fork, and turn on its workflows first.
+3. The pictures that changed are added to your branch in a new commit. Look at each one in the pull request.
+4. The checks wait for a maintainer after that commit. Pushing any commit of your own starts them too.
+
+## Version numbers
+
+| The change                                                  | Before 1.0 | From 1.0 |
+| ----------------------------------------------------------- | ---------- | -------- |
+| A fix                                                       | patch      | patch    |
+| A small addition that breaks nothing, such as a new option  | patch      | minor    |
+| A new component                                             | minor      | minor    |
+| A new look on purpose: other colours, sizes, space or type  | minor      | minor    |
+| Something that can break a site                             | minor      | major    |
+
+**It breaks a site** if it renames or removes a component, option, CSS class, data attribute, token or file that people import, or
+if it needs a newer React. Start that changeset with `Breaking:` and say how to update, with the old and the new code.
+
+**A change people can see** is a fix when the old look was a mistake: it did not match the docs or the design, or it was hard to
+read. If the old look was right and we now want another, it is a new look. Say in the changeset what people will see. If a new look
+can push other things on a page out of place, or a CSS variable gets another meaning, treat it as something that can break a site.
+
+Before 1.0, do not choose "major". It would release 1.0, so a check stops it.
 
 By sending a change you agree that it is published under the MIT licence.

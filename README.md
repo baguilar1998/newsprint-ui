@@ -57,7 +57,7 @@ Bug reports, better words and small fixes are all welcome. For a new component, 
 ## Contributors
 
 <a href="https://github.com/baguilar1998/newsprint-ui/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=baguilar1998/newsprint-ui" alt="Everyone who has contributed to Newsprint UI">
+  <img src="https://contrib.rocks/image?repo=baguilar1998/newsprint-ui&max=100" alt="Everyone who has contributed to Newsprint UI">
 </a>
 
 ## Support
