@@ -17,4 +17,7 @@ import { ArticleHeader, ArticleText, Byline } from "newsprint-ui";
 It needs React 19. It names its fonts but does not include them: Besley, Source Serif 4 and Archivo, all free under the SIL Open
 Font License.
 
+[Docs](https://newsprint-ui.netlify.app) · [Storybook](https://newsprint-ui.netlify.app/storybook/) ·
+[GitHub](https://github.com/baguilar1998/newsprint-ui)
+
 The code is under the MIT licence.
