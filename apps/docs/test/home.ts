@@ -98,6 +98,14 @@ export async function findHomeProblems(type: BrowserType, site: string) {
     }),
   );
   check(reachable.length === 0, "Tab goes into the pictures of the two pages");
+  const headerOnTop = await slider.evaluate((part) => {
+    const header = document.querySelector(".top")!;
+    const middle = header.getBoundingClientRect().height / 2;
+    const { top, left, width, height } = part.getBoundingClientRect();
+    scrollBy({ top: top + height / 2 - middle, behavior: "instant" });
+    return header.contains(document.elementFromPoint(left + width / 2, middle));
+  });
+  check(headerOnTop, "the slider covers the header");
 
   for (const width of [320, 640, 720, 1040, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
