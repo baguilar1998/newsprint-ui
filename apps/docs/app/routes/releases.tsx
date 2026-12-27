@@ -71,8 +71,8 @@ export default function ReleasesPage() {
       <Title summary={releasesPage.summary}>{releasesPage.name}</Title>
       <Section title="Before 1.0">
         <p>
-          Newsprint UI is not on npm yet. While the version starts with 0, names and options may still change. Every
-          change that can break your site will be listed here, with how to fix it.
+          While the version starts with 0, names and options may still change. Every change that can break your site is
+          listed here, with how to fix it.
         </p>
       </Section>
       <Section title="What the numbers mean">

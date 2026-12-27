@@ -34,7 +34,7 @@ a theme is one short CSS file.
 
 ## Use it
 
-It is early work and not on npm yet. Once the first version is out:
+It is early work: while the version starts with 0, things may change.
 
 ```bash
 npm install newsprint-ui

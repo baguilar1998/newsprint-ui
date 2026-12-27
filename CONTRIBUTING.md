@@ -30,7 +30,7 @@ pnpm storybook
 | `pnpm changeset`                 | Describes a change for the next release                                                                    |
 | `pnpm check-changesets origin/main` | Says if your branch still needs one                                                                     |
 
-To try the library in your own site before it is on npm, run `pnpm --filter newsprint-ui... build` and
+To try your change in your own site before it is released, run `pnpm --filter newsprint-ui... build` and
 `pnpm --filter newsprint-ui pack`, and install the file.
 
 ## Where things are

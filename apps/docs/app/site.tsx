@@ -43,6 +43,7 @@ export default function Site() {
       >
         <a href={storybook}>Storybook</a>
         <a href="https://github.com/baguilar1998/newsprint-ui">GitHub</a>
+        <a href="https://www.npmjs.com/package/newsprint-ui">npm</a>
       </SiteFooter>
     </>
   );

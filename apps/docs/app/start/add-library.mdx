@@ -1,22 +1,8 @@
-Newsprint UI is not on npm yet, so make its file yourself first. You do this once. You need Node 24.11 and pnpm 12. Run this in
-the folder that holds your project, not in the project itself:
-
-```bash Terminal, next to your project
-git clone https://github.com/baguilar1998/newsprint-ui.git
-cd newsprint-ui
-pnpm install
-pnpm build
-cd packages/react
-pnpm pack
-```
-
-Then go back to your own project, and add that file and the three fonts:
+Add the library and its three fonts:
 
 <Commands
-  npm={`npm install ../newsprint-ui/packages/react/newsprint-ui-0.0.0.tgz
+  npm={`npm install newsprint-ui
 npm install @fontsource/besley @fontsource/source-serif-4 @fontsource/archivo`}
-  pnpm={`pnpm add ../newsprint-ui/packages/react/newsprint-ui-0.0.0.tgz
+  pnpm={`pnpm add newsprint-ui
 pnpm add @fontsource/besley @fontsource/source-serif-4 @fontsource/archivo`}
 />
-
-The first path works when the two folders are next to each other.

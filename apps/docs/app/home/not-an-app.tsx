@@ -106,7 +106,7 @@ export function NotAnApp() {
         ))}
       </ul>
       <div className="stack">
-        <Text>It is early work, and not on npm yet. You could be the first to make something with it.</Text>
+        <Text>It is early work. You could be the first to make something with it.</Text>
         <div className="hero-links">
           <Link className={buttonClass({ variant: "main" })} to="/start">
             Get started
