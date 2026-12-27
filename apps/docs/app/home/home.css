@@ -124,6 +124,7 @@
   --handle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='2'%3E%3Cpath d='M8 6l-6 6 6 6M16 6l6 6-6 6'/%3E%3C/svg%3E");
   --cut: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--line));
   position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   margin-block: var(--np-space-4) var(--np-space-8);
