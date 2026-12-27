@@ -8,6 +8,7 @@
   },
   "scripts": {
     "build": "pnpm --recursive --if-present build",
+    "build:site": "pnpm build && node scripts/join-site.ts",
     "storybook": "pnpm --filter storybook-app dev",
     "docs": "pnpm --filter docs-app dev",
     "lint": "biome check .",
