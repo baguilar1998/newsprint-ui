@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import type { AxeResults, NodeResult } from "axe-core";
 import type { Browser, BrowserType } from "playwright";
 import { componentPages, fullPathOf, pathOf, patternPages, sitePages } from "../app/pages.ts";
-import { findBrokenWords } from "./checks.ts";
+import { findBrokenWords, hasStarted } from "./checks.ts";
 import { inParallel } from "./in-parallel.ts";
 
 const axe = await readFile(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
@@ -56,6 +56,15 @@ const findPlainLinks = () => {
     .map((link) => link.textContent);
 };
 
+/** Text that is still fading in has too little contrast. */
+const stopMoving = () =>
+  Promise.all(
+    document
+      .getAnimations()
+      .filter(({ effect, playState }) => playState === "running" && effect?.getComputedTiming().endTime !== Infinity)
+      .map(({ finished }) => finished.catch(() => undefined)),
+  ).then(() => undefined);
+
 async function findPageProblems(browser: Browser, name: string, site: string, path: string, reader: Reader) {
   const [width, colorScheme] = reader;
   const problems: string[] = [];
@@ -69,6 +78,8 @@ async function findPageProblems(browser: Browser, name: string, site: string, pa
     }
   });
   await page.goto(new URL(`${path}/`, site).href, { waitUntil: "networkidle" });
+  await hasStarted(page);
+  await page.evaluate(stopMoving);
   await page.evaluate(axe);
   const results: AxeResults = await page.evaluate(
     "axe.run({ iframes: false, rules: { 'heading-order': { enabled: false } } })",
