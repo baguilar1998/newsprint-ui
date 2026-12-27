@@ -1,5 +1,11 @@
 # newsprint-ui
 
+## 0.1.1
+
+### Patch Changes
+
+- [#11](https://github.com/baguilar1998/newsprint-ui/pull/11) [`9049159`](https://github.com/baguilar1998/newsprint-ui/commit/904915907d7d36d1ae0ed7c2ebf41ef77c553910) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Give the page on npm a full README, with install steps and links to the docs.
+
 ## 0.1.0
 
 ### Minor Changes
