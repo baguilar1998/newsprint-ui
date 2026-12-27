@@ -5,6 +5,13 @@ export interface Checks {
   open: (path: string, options?: BrowserContextOptions) => Promise<Page>;
 }
 
+/** Only once React runs is Light or Dark pressed. Before that, the page misses keys and clicks. */
+export const hasStarted = (page: Page) =>
+  page.waitForFunction(() => {
+    const tools = document.querySelector(".tools");
+    return !tools || tools.querySelector("[aria-pressed=true]") !== null;
+  });
+
 /** Runs one test in one browser. A crash counts as a problem, so the other tests still run. */
 export async function findProblems(
   name: string,
@@ -27,6 +34,7 @@ export async function findProblems(
           Object.defineProperty(navigator, "clipboard", { value: copied });
         });
         await page.goto(new URL(path, site).href, { waitUntil: "networkidle" });
+        await hasStarted(page);
         return page;
       },
     });
