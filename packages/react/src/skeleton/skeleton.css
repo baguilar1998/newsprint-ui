@@ -1,0 +1,88 @@
+@layer newsprint.components {
+  .np-skeleton-group {
+    position: relative;
+  }
+
+  .np-skeleton {
+    display: block;
+    animation: np-skeleton-appear 1ms var(--np-skeleton-delay, 300ms) backwards;
+  }
+
+  .np-skeleton-line {
+    display: flex;
+    align-items: center;
+    height: 1lh;
+  }
+
+  .np-skeleton-line::before {
+    content: "";
+    width: 100%;
+    height: 0.7em;
+    border-radius: var(--np-corner);
+    background-color: var(--np-color-line);
+  }
+
+  .np-skeleton-line:last-child::before {
+    width: 60%;
+  }
+
+  /* It takes the same place as an image with this width and height. */
+  .np-skeleton-picture {
+    box-sizing: border-box;
+    width: calc(var(--np-skeleton-width) * 1px);
+    max-width: 100%;
+    aspect-ratio: var(--np-skeleton-width) / var(--np-skeleton-height);
+    outline: 1px solid transparent;
+    outline-offset: -1px;
+    background-color: var(--np-color-wall);
+  }
+
+  .np-story-teaser-frame > .np-skeleton-picture {
+    width: 100%;
+  }
+
+  .np-figure-full > .np-skeleton-picture {
+    width: 100%;
+    max-height: 780px;
+  }
+
+  /* The wall around it is wall grey already. */
+  .np-artwork-label-picture > .np-skeleton-picture {
+    max-width: min(100%, 50rem * var(--np-skeleton-width) / var(--np-skeleton-height));
+    margin-inline: auto;
+    background-color: var(--np-color-line);
+  }
+
+  .np-story-teaser-columns > .np-story-teaser-frame > .np-skeleton-picture {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  @keyframes np-skeleton-appear {
+    from {
+      visibility: hidden;
+    }
+  }
+
+  @keyframes np-skeleton-pulse {
+    50% {
+      opacity: 0.4;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .np-skeleton {
+      animation:
+        np-skeleton-appear 1ms var(--np-skeleton-delay, 300ms) backwards,
+        np-skeleton-pulse 2s var(--np-skeleton-delay, 300ms) ease-in-out infinite;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .np-skeleton-line::before {
+      forced-color-adjust: none;
+      background-color: GrayText;
+    }
+  }
+}

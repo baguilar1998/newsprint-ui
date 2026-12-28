@@ -1,0 +1,137 @@
+<Title summary="Grey lines and shapes that keep the place of words and pictures while they load.">Skeleton</Title>
+
+<Poster art="poster" caption="Working skeletons, shown larger than life. Load the show, and nothing jumps." scale={0.5}>
+  <LargeSkeleton />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="words" title="Words" option="lines={3}">
+
+Put it where the words will be. It takes the size and line height of the heading or text around it, so the page does not move
+when the words arrive. The last line is shorter.
+
+</Work>
+
+<Work name="picture" title="Picture" option="width, height">
+
+Give it the width and height of the picture to come, in pixels, as on an image. It keeps that shape, and shrinks in a narrow place.
+
+</Work>
+
+<Work name="stories" title="Stories" option="SkeletonGroup">
+
+Use the same components as the loaded page, with a skeleton in each place. The group tells screen readers that something is
+loading, and hides the grey shapes from them.
+
+</Work>
+
+<Work name="list" title="List" option="loadingText">
+
+Say what is loading. Only screen readers get these words.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+Inside a block, the lines are a darker shade of its colour.
+
+</Work>
+
+</Gallery>
+
+## Light and dark
+
+<LightAndDark />
+
+<Section title="When to use it">
+
+- Use it when you know the shape of what is coming, such as a list of stories from a CMS.
+- Use it for waits of about one to ten seconds. For a longer wait, say what is happening and how far it is.
+- For one button that is busy, use `loading` on the button.
+- If the words are already there and only a picture loads, give the image a `width` and a `height`. It needs no skeleton.
+- If loading fails, put a Notice in its place. A skeleton that stays is a promise that nobody keeps.
+- Show about as many stories as will come. Do not fill the whole page with grey.
+
+</Section>
+
+<Section title="With Suspense">
+
+Put the group in the `fallback`. React takes it away when the content is there.
+
+```tsx
+import { Suspense } from "react";
+
+<Suspense fallback={<LoadingStories />}>
+  <Stories />
+</Suspense>
+```
+
+Without Suspense, choose between the two yourself: `isLoading ? <LoadingStories /> : <Stories />`.
+
+</Section>
+
+<Section title="Short waits">
+
+For the first 300 milliseconds the place is kept free, but nothing shows. So when the content comes quickly, nothing flashes. This
+is done in CSS, so it also works in HTML from the server, before JavaScript starts.
+
+To wait longer, set `--np-skeleton-delay` on the page or on one part of it:
+
+```css
+:root {
+  --np-skeleton-delay: 600ms;
+}
+```
+
+Screen readers are still told after 300 milliseconds.
+
+</Section>
+
+<Section title="Accessibility">
+
+- A skeleton is hidden from screen readers. Put it in a SkeletonGroup, or they get no sign that something is loading.
+- A skeleton in a heading must be in a group. Without one, screen readers find an empty heading.
+- The group says "Loading…" once, when the reader pauses. Set `loadingText` to say what is loading, or to use another language.
+- Use one group for everything that loads together, not one for each story.
+- Everything inside a group is out of reach until it has loaded. Keep headings, links and buttons that already work outside it.
+- The grey slowly fades out and in. People who ask for less motion see it stand still.
+- The grey is faint on purpose. Nobody needs to read it, but it should not be the only sign of a long wait.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+### Skeleton
+
+All attributes of a normal `<span>` also work, including `ref`, `className` and `style`. It cannot have children.
+
+<Props of="Skeleton" />
+
+### SkeletonGroup
+
+All attributes of a normal `<div>` also work.
+
+<Props of="SkeletonGroup" />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-skeleton`, `np-skeleton-line`, `np-skeleton-picture` and `np-skeleton-group`.
+
+For shorter lines, set `width` in the `style` of the skeleton. The colour of the lines is the theme colour `line`, and the colour of
+a picture is `wall`.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/skeleton`. To see every state in Storybook, run `pnpm storybook` and open Skeleton, Every
+State.
+
+</Section>

@@ -96,6 +96,12 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
       <a href="#stories">Stories</a>
     </library.SiteHeader>
   ),
+  Skeleton: (props) => <library.Skeleton {...props} />,
+  SkeletonGroup: (props) => (
+    <library.SkeletonGroup {...props}>
+      <library.Skeleton />
+    </library.SkeletonGroup>
+  ),
   StoryGrid: (props) => (
     <library.StoryGrid {...props}>
       <library.StoryTeaser title={<a href="#story">After the wave</a>} />

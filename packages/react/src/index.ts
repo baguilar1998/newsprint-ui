@@ -21,6 +21,7 @@ export * from "./radio-group/index.ts";
 export * from "./select/index.ts";
 export * from "./site-footer/index.ts";
 export * from "./site-header/index.ts";
+export * from "./skeleton/index.ts";
 export * from "./skip-link/index.ts";
 export * from "./story-grid/index.ts";
 export * from "./story-label/index.ts";
