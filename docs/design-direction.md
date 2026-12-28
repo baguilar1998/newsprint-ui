@@ -188,8 +188,10 @@ Asked for by Brian on 26 December 2026. Components stand still, apart from these
 - **Dialog** fades in and rises 12px in 200ms. It closes at once.
 - **Accordion** opens and closes in 250ms, and the title that was pressed stays in place.
 - **Button** can draw its hover line in 200ms.
+- **Skeleton** fades to 40% and back every 2 seconds, until the content is there. Asked for by Brian on 28 December 2026.
 
-Movement shows where something came from. It never delays a press, repeats or decorates. People who ask for less motion get none.
+Movement shows where something came from. It never delays a press or decorates, and only the
+skeleton repeats. People who ask for less motion get none.
 
 ## Lists that open
 
@@ -256,6 +258,8 @@ These are not in the mockup. Brian judges each one when it is first built.
   under every tab.
 - Pagination and the calendar of a date. Asked for by Brian on 26 December 2026 and built without a mockup: a 3px line under the
   current page, no boxes, and a faint arrow at the ends. Brian has not judged them yet.
+- Skeleton. Asked for by Brian on 28 December 2026 and built without a mockup: words are flat bars in the line colour, pictures are wall
+  grey in their own shape. Approved by Brian the same day, with the pulse.
 
 ## What was checked
 
