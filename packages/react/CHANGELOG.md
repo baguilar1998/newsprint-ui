@@ -1,5 +1,12 @@
 # newsprint-ui
 
+## 0.2.0
+
+### Minor Changes
+
+- [#14](https://github.com/baguilar1998/newsprint-ui/pull/14) [`7c6a24e`](https://github.com/baguilar1998/newsprint-ui/commit/7c6a24e94fcbf3728c9cf8699ed2c2a5352f0068) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Add Skeleton and SkeletonGroup, grey lines and shapes that keep the place of words and pictures while they load. They pulse
+  slowly, show only when the wait is longer than 300 milliseconds, and tell screen readers that something is loading.
+
 ## 0.1.1
 
 ### Patch Changes
