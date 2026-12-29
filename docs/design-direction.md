@@ -133,7 +133,13 @@ One scale: **4, 8, 12, 16, 24, 32, 48, 64, 96px**.
 
 - Lines are 1px. They go above each row in a list: facts, measures, shows, reviews and short reads.
 - On a block, the line is its text colour at 35%.
-- No lines around things, between sections or under headings. Space separates those.
+- No lines around things, between sections or under headings. Space separates those, apart from the three looks of Separator:
+  - **A thin line** between two groups of one list or menu, where space alone would look like a gap in one group. It can also stand
+    upright between short things on one row, as high as the words.
+  - **Three small squares** in a story, where it changes its subject. A plain `<hr>` in article text is the same mark.
+  - **A double rule**, 3px of ink over 1px, above a part of a page that is unlike the rest, such as the letters. Once on a page.
+- Separator was asked for by Brian on 29 December 2026 and built without a mockup. The squares were there before. Brian has not
+  judged the other looks yet.
 - Corners are square. There are no shadows and no gradients.
 
 ## Grid
