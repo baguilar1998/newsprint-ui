@@ -287,13 +287,13 @@
   }
 
   .np-article-text-content
-    :is(.np-figure, .np-pull-quote, figure:not([class^="np-"])):where(
+    :is(.np-figure, .np-pull-quote, .np-carousel, figure:not([class^="np-"])):where(
       :not(.np-article-text-content :is([class^="np-"], li, dd, blockquote, td) *)
     ) {
     width: var(--np-article-text-picture-width);
     margin-block: var(--np-space-12);
 
-    &:is(.np-figure-full, .np-pull-quote) {
+    &:is(.np-figure-full, .np-pull-quote, .np-carousel-row) {
       clear: inline-start;
       width: 100cqi;
       margin-inline-start: calc(-1 * (var(--np-article-text-start) + var(--np-article-text-edge)));

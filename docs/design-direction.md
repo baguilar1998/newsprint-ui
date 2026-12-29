@@ -188,6 +188,7 @@ Asked for by Brian on 26 December 2026. Components stand still, apart from these
 - **Dialog** fades in and rises 12px in 200ms. It closes at once.
 - **Accordion** opens and closes in 250ms, and the title that was pressed stays in place.
 - **Button** can draw its hover line in 200ms.
+- **Carousel** slides to the next pictures when an arrow is pressed, at the speed of the browser. It never moves by itself.
 - **Skeleton** fades to 40% and back every 2 seconds, until the content is there. Asked for by Brian on 28 December 2026.
 
 Movement shows where something came from. It never delays a press or decorates, and only the
@@ -260,6 +261,9 @@ These are not in the mockup. Brian judges each one when it is first built.
   current page, no boxes, and a faint arrow at the ends. Brian has not judged them yet.
 - Skeleton. Asked for by Brian on 28 December 2026 and built without a mockup: words are flat bars in the line colour, pictures are wall
   grey in their own shape. Approved by Brian the same day, with the pulse.
+- Carousel. Asked for by Brian on 29 December 2026 and built without a mockup: a row at one height, 375px on desktop, that scrolls to
+  the edges of the screen, or one picture at a time on wall grey. Two square arrows and a count stand below, at the left. Approved
+  by Brian the same day.
 
 ## What was checked
 

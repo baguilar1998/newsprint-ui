@@ -69,6 +69,12 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
     </library.Breadcrumbs>
   ),
   Byline: (props) => <library.Byline authors="Ines Calloway" {...props} />,
+  Carousel: (props) => (
+    <library.Carousel label="Views" {...props}>
+      <p>One</p>
+      <p>Two</p>
+    </library.Carousel>
+  ),
   Dialog: (props) => (
     <library.Dialog title="Share" {...props}>
       Copy the link.
