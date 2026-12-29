@@ -95,6 +95,16 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
   ),
   PageSection: (props) => <library.PageSection title="More stories" {...props} />,
   Pagination: (props) => <library.Pagination current={2} total={10} linkTo={(page) => `#page-${page}`} {...props} />,
+  Poll: (props) => (
+    <library.Poll
+      question="Open on Mondays?"
+      options={[
+        { value: "yes", label: "Yes", votes: 812 },
+        { value: "no", label: "No", votes: 392 },
+      ]}
+      {...props}
+    />
+  ),
   PullQuote: (props) => <library.PullQuote {...props}>The blue made the distance possible.</library.PullQuote>,
   SiteFooter: (props) => <library.SiteFooter name="Proof" {...props} />,
   SiteHeader: (props) => (

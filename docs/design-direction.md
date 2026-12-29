@@ -264,6 +264,10 @@ These are not in the mockup. Brian judges each one when it is first built.
 - Carousel. Asked for by Brian on 29 December 2026 and built without a mockup: a row at one height, 375px on desktop, that scrolls to
   the edges of the screen, or one picture at a time on wall grey. Two square arrows and a count stand below, at the left. Approved
   by Brian the same day.
+- Poll. Asked for by Brian on 29 December 2026 and built without a mockup: the question at heading size, radios and a Vote button, and
+  then the results in the same place. A result is a flat ink bar, 12px high, with the words and the percentage above it and a thin line
+  under its whole width. When the reader has voted, the other bars are ink at 55%, which is at least 3:1 on the page and on every block.
+  A bar counts as a line, so it never has a block colour. It does not grow or slide. Brian has not judged it yet.
 
 ## What was checked
 

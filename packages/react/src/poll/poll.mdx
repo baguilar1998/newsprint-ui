@@ -1,0 +1,132 @@
+<Title summary="One question inside a story. Readers vote, and then see what the others chose.">Poll</Title>
+
+<Poster art="poster" caption="A working Poll, shown larger than life. Vote, and the results take the place of the question." scale={0.7}>
+  <LargePoll />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="start" title="A vote" option="options, onVote">
+
+You give the question, the answers and the votes so far. `onVote` gets the answer. Add it to your counts there, because the poll does not
+count.
+
+</Work>
+
+<Work name="voted" title="After a vote" option="voted">
+
+Give the answer of a reader who voted before, from a cookie or an account. Their answer has a darker bar, bold words and "Your vote".
+
+</Work>
+
+<Work name="closed" title="Closed" option="closed">
+
+Everybody sees the results, and nobody can vote. Answers with the same number of votes always have the same percentage.
+
+</Work>
+
+<Work name="sending" title="Sending, and no answer" option="onVote, errorText">
+
+When `onVote` gives a promise, the results wait for it. If it fails, the poll says so and keeps the answer, so the reader can try again.
+
+</Work>
+
+<Work name="results-first" title="Results first" option="seeResultsText">
+
+For people who are curious but do not want to vote. Leave it out if the results could change what people choose.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+Set it on the poll itself, and it gets space around it. The bars stay dark, because a bright bar on a bright block is hard to see.
+
+</Work>
+
+<Work name="other-words" title="Other words" option="lang, voteText, votesText">
+
+Every word can be replaced. `lang` also decides how the numbers are written.
+
+</Work>
+
+</Gallery>
+
+## Light and dark
+
+<LightAndDark />
+
+<Section title="When to use it">
+
+- Use it for one light question that belongs to a story. Two to about six answers work best.
+- Say who could vote, and never write about the results as if they were research. The people who vote on a site chose to do so.
+- For several questions, or for answers that you need, use a form with a `RadioGroup`.
+- One poll in a story is enough.
+
+</Section>
+
+<Section title="Writing">
+
+- Ask one short question that people can answer without reading the story again.
+- Keep each answer to a few words, and do not make one sound better than the others.
+- Give everybody an answer. Add "I don't know" when that is a real one.
+- Use `hint` for when it closes and who can vote.
+
+</Section>
+
+<Section title="Your server">
+
+The poll keeps nothing. Your site counts the votes, remembers who voted and stops people from voting twice.
+
+- Without `onVote`, or before JavaScript has started, it is a normal form. Give it an `action`, and it sends the answer there with `POST`, as
+  `vote=yes`. Change `vote` with `name`. Then show the page again with `voted`.
+- With both, `action` is for the first moment and `onVote` for after that.
+- Put hidden fields inside the poll, such as the number of the poll or a token.
+- Counts in `options` can be read in the page's code. To keep them secret before a vote, leave `votes` out and give them in `onVote`.
+- Give the new counts before the promise ends. Then the results are right from the start.
+
+</Section>
+
+<Section title="Accessibility">
+
+- The answers are the browser's own radio buttons in a real `<fieldset>`, with the question as its name. If nobody chose an answer, the
+  browser asks for one in its own language.
+- After a vote, the results are read out once, when the reader pauses. New counts after that are not read out.
+- The button that was pressed goes away, so focus goes to the question. It stays where it is if the reader has moved on.
+- The results are a list. Each answer has its words, "Your vote" and the percentage. The bars are hidden from screen readers.
+- A result is as high as an answer, so a vote hardly moves the rest of the page. Nothing grows or slides.
+- The bars are at least 3:1 on the page and on every block. They also show in high contrast mode.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Percentages">
+
+They are whole numbers that add up to 100, except when there is a tie. Three answers with one vote each are 33% each, not 34%, 33% and
+33%. A few votes among many show as less than 1%, and never as nothing.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<form>` also work, including `ref`, `className`, `style`, `action` and `onSubmit`.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-poll`, `np-poll-options`, `np-poll-results`, `np-poll-result`, `np-poll-bar`, `np-poll-percent` and `np-poll-total`.
+
+The poll is at most `--np-layout-article-width` wide, as the text of an article.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/poll`. To see every state in Storybook, run `pnpm storybook` and open Poll, Every State.
+
+</Section>
