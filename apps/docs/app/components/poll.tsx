@@ -8,11 +8,10 @@ const prints: Prints = {
     shapes: (
       <>
         <rect width="1200" height="600" data-np-block="blue" />
-        <rect x="690" y="0" width="70" height="120" />
-        <rect x="790" y="0" width="70" height="400" data-np-block="orange" />
-        <rect x="890" y="0" width="70" height="80" />
-        <rect x="990" y="0" width="70" height="520" data-np-block="yellow" />
-        <rect x="1090" y="0" width="70" height="260" data-np-block="pink" />
+        <rect x="660" y="0" width="540" height="40" data-np-block="orange" />
+        <rect x="960" y="40" width="240" height="40" />
+        <rect x="780" y="80" width="420" height="40" data-np-block="yellow" />
+        <rect x="1080" y="120" width="120" height="40" data-np-block="pink" />
       </>
     ),
   },
