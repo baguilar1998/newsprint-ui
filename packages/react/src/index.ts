@@ -19,6 +19,7 @@ export * from "./icons/index.ts";
 export * from "./notice/index.ts";
 export * from "./page-section/index.ts";
 export * from "./pagination/index.ts";
+export * from "./poll/index.ts";
 export * from "./pull-quote/index.ts";
 export * from "./radio-group/index.ts";
 export * from "./select/index.ts";

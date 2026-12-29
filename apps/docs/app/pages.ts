@@ -63,6 +63,7 @@ const groups: PageGroup[] = [
       { slug: "article-text", name: "Article text", words: "body prose" },
       { slug: "pull-quote", name: "Pull quote", words: "blockquote" },
       { slug: "figure", name: "Figure", words: "image picture photo caption" },
+      { slug: "poll", name: "Poll", words: "vote question survey results bars percentages" },
     ],
   },
   {
