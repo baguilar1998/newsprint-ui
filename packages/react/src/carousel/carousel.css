@@ -59,7 +59,7 @@
   .np-carousel-row > .np-carousel-list > li > * {
     box-sizing: border-box;
     width: calc(var(--np-story-ratio, 1) * var(--np-carousel-picture-height));
-    min-width: 10.75rem;
+    min-width: min(10.75rem, 100cqi - 2 * var(--np-carousel-edge));
     max-width: calc(100cqi - 2 * var(--np-carousel-edge));
   }
 
@@ -107,6 +107,7 @@
 
   .np-carousel-controls {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--np-space-2);
     margin-block-start: var(--np-space-4);
@@ -128,9 +129,13 @@
     transform: scaleX(-1);
   }
 
+  /* Not on the count, so that it lines up with the arrows when it goes below them. */
+  .np-carousel-controls > .np-icon-button:last-of-type {
+    margin-inline-end: var(--np-space-2);
+  }
+
   .np-carousel-count {
     min-width: 0;
-    margin-inline-start: var(--np-space-2);
     color: var(--np-color-soft);
     font-variant-numeric: lining-nums tabular-nums;
   }

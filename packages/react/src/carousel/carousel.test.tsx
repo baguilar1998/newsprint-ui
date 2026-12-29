@@ -458,4 +458,23 @@ test("long words stay in 320px with text twice as large", async () => {
   await expect.poll(() => count().textContent).toContain("1 von 3");
   expect(document.documentElement.scrollWidth).toBe(320);
   expect(count().scrollWidth).toBeLessThanOrEqual(count().clientWidth);
+  expect(boxOf(count()).top).toBeGreaterThanOrEqual(boxOf(next.element()).bottom);
+  expect(boxOf(count()).left).toBe(boxOf(previous.element()).left);
+  expect(boxOf(count()).width).toBeGreaterThan(200);
+});
+
+test("a slide is no wider than its place with text twice as large", async () => {
+  document.documentElement.style.fontSize = "200%";
+  await show({ children: teasers(3) }, 320);
+  await expect.poll(() => count().textContent).toBe("1 of 3");
+  for (const slide of document.querySelectorAll(".np-carousel-list > li")) {
+    expect(boxOf(slide).width).toBeLessThanOrEqual(256);
+  }
+});
+
+test("the count stands beside the arrows on a phone", async () => {
+  await show({ children: teasers(6) }, 320);
+  await expect.poll(() => count().textContent).toBe("1 of 6");
+  expect(boxOf(count()).left).toBeCloseTo(boxOf(next.element()).right + 16, 0);
+  expect(boxOf(count()).top).toBeLessThan(boxOf(next.element()).bottom);
 });
