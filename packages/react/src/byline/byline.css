@@ -13,11 +13,35 @@
     overflow-wrap: anywhere;
   }
 
-  .np-byline:empty {
+  .np-byline-with-avatars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--np-space-2) var(--np-space-3);
+  }
+
+  .np-byline-avatars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--np-space-1);
+    align-self: flex-start;
+  }
+
+  /* Without 10rem beside the pictures, the lines go below them. */
+  .np-byline-lines {
+    display: grid;
+    flex: 1 1 10rem;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--np-space-1);
+    align-content: center;
+    min-width: 0;
+  }
+
+  .np-byline:empty,
+  .np-byline-lines:empty {
     display: none;
   }
 
-  .np-byline > * {
+  :is(.np-byline, .np-byline-lines) > * {
     margin: 0;
   }
 
@@ -70,17 +94,17 @@
     translate: 0 -50%;
   }
 
-  .np-byline > :has(> .np-button) {
+  :is(.np-byline, .np-byline-lines) > :has(> .np-button) {
     display: flex;
     flex-wrap: wrap;
     gap: var(--np-space-2);
   }
 
-  .np-byline > .np-button {
+  :is(.np-byline, .np-byline-lines) > .np-button {
     justify-self: start;
   }
 
-  .np-byline > * + :is(.np-button, :has(> .np-button)) {
+  :is(.np-byline, .np-byline-lines) > * + :is(.np-button, :has(> .np-button)) {
     margin-block-start: calc(var(--np-space-3) - var(--np-space-1));
   }
 }

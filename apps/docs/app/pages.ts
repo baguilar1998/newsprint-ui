@@ -59,6 +59,7 @@ const groups: PageGroup[] = [
       { slug: "article-header", name: "Article header", words: "hero title" },
       { slug: "story-label", name: "Story label", words: "category tag badge" },
       { slug: "byline", name: "Byline", words: "author date" },
+      { slug: "avatar", name: "Avatar", words: "author portrait face profile photo initials user" },
       { slug: "article-text", name: "Article text", words: "body prose" },
       { slug: "pull-quote", name: "Pull quote", words: "blockquote" },
       { slug: "figure", name: "Figure", words: "image picture photo caption" },

@@ -5,6 +5,7 @@ import { describe, expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { pressTab } from "../../test/keyboard.ts";
+import { Avatar } from "../avatar/index.ts";
 import { Button } from "../button/index.ts";
 import { TextLink } from "../text-link/index.ts";
 import { Byline } from "./index.ts";
@@ -261,6 +262,64 @@ describe("links", () => {
     expect(document.activeElement).toBe(link("Ines"));
     await pressTab();
     expect(document.activeElement).toBe(link("Marc"));
+  });
+});
+
+describe("avatars", () => {
+  const avatars = () => document.querySelector<HTMLElement>(".np-byline-avatars")!;
+  const lines = () => document.querySelector<HTMLElement>(".np-byline-lines")!;
+  const show = (width: number, avatar: ReactNode, more?: ReactNode) =>
+    render(
+      <div style={{ width, padding: 40 }}>
+        <Byline avatars={avatar} authors={<a href="#ines">Ines Calloway</a>} date="18 December 2026">
+          {more}
+        </Byline>
+      </div>,
+    );
+
+  test("without them, the byline has no extra elements", async () => {
+    await render(<Byline authors="Ines Calloway" avatars={[null, false]} />);
+    expect([...root().children]).toEqual([names()]);
+    expect(root().className).toBe("np-byline");
+  });
+
+  test("one stands 12px beside the lines, and the name is said once", async () => {
+    await show(300, <Avatar name="Ines Calloway" />);
+    expect(boxOf(lines()).left - boxOf(avatars()).right).toBeCloseTo(12, 1);
+    expect(boxOf(lines()).top).toBe(boxOf(avatars()).top);
+    expect(page.getByRole("img").elements()).toHaveLength(0);
+  });
+
+  test("a single line stands in the middle of the picture", async () => {
+    await render(<Byline avatars={<Avatar name="Ines Calloway" />} authors="Ines Calloway" />);
+    const middle = (element: Element) => (boxOf(element).top + boxOf(element).bottom) / 2;
+    expect(middle(names())).toBeCloseTo(middle(avatars()), 0);
+  });
+
+  test("several stand 4px apart, and go above the lines in a narrow place", async () => {
+    const people = ["Ines Calloway", "Marc Oyelaran", "Tomas Adeyemi"].map((name) => <Avatar key={name} name={name} />);
+    await show(200, people);
+    const [first, second] = [...avatars().children].map(boxOf);
+    expect(second!.left - first!.right).toBeCloseTo(4, 1);
+    expect(boxOf(lines()).left).toBe(boxOf(avatars()).left);
+    expect(boxOf(lines()).top - boxOf(avatars()).bottom).toBeCloseTo(8, 1);
+  });
+
+  test("the lines, buttons and links keep their own rules", async () => {
+    await show(
+      300,
+      <Avatar name="Ines Calloway" />,
+      <div>
+        <Button>Save</Button>
+        <Button>Share</Button>
+      </div>,
+    );
+    const boxes = [...lines().children].map(boxOf);
+    expect(boxes[1]!.top - boxes[0]!.bottom).toBeCloseTo(4, 1);
+    expect(boxes[2]!.top - boxes[1]!.bottom).toBeCloseTo(12, 1);
+    const [save, share] = page.getByRole("button").elements().map(boxOf);
+    expect(share!.left - save!.right).toBeCloseTo(8, 1);
+    expect(hitHeight(link("Ines Calloway"))).toBeGreaterThanOrEqual(44);
   });
 });
 

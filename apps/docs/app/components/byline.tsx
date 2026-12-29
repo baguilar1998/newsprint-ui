@@ -52,6 +52,22 @@ const prints: Prints = {
       </>
     ),
   },
+  "with-avatars": {
+    stacked: true,
+    shapes: (
+      <>
+        <rect x="20" y="25" width="110" height="140" data-np-block="yellow" />
+        <rect x="145" y="25" width="110" height="140" data-np-block="blue" />
+        <rect x="270" y="25" width="110" height="140" data-np-block="pink" />
+        <circle cx="75" cy="82" r="30" />
+        <path d="M30 165a45 48 0 0 1 90 0z" />
+        <circle cx="200" cy="82" r="30" className="paper" />
+        <path d="M155 165a45 48 0 0 1 90 0z" className="paper" />
+        <circle cx="325" cy="82" r="30" />
+        <path d="M280 165a45 48 0 0 1 90 0z" />
+      </>
+    ),
+  },
   "with-more-lines": {
     stacked: true,
     shapes: (

@@ -1,0 +1,160 @@
+<Title summary="The face of an author, an artist or a commenter, or their initials.">Avatar</Title>
+
+<Poster art="poster" caption="Working Avatars, shown larger than life. One author has no picture." scale={0.75}>
+  <LargeAvatar />
+</Poster>
+
+<h2 id="options">Options</h2>
+
+<Gallery>
+
+<Work name="picture" title="Picture" option="picture">
+
+Any shape of picture fills the square. A tall one loses more at the bottom than at the top, because that is where faces are.
+
+</Work>
+
+<Work name="initials" title="Initials" option="name, initials">
+
+Without a picture, the initials of the name show. Set `initials` when you want other letters.
+
+</Work>
+
+<Work name="in-a-byline" title="In a byline" option="avatars">
+
+Byline has a place for it. The name is printed beside the picture, so screen readers say it once.
+
+</Work>
+
+<Work name="comment" title="Small" option={'size="small"'}>
+
+32px, for one line of small words, such as the name above a comment.
+
+</Work>
+
+<Work name="about" title="Large" option={'size="large"'}>
+
+96px, for a text about the person, such as the end of an article or the top of a columnist's page.
+
+</Work>
+
+<Work name="alone" title="Alone" option="alone">
+
+When the name is not printed beside it, screen readers must say it. In a link, it is at least 44px to press.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+Inside a block, the initials are dark on white.
+
+</Work>
+
+</Gallery>
+
+## Light and dark
+
+<LightAndDark />
+
+<Section title="When to use it">
+
+- Use it when a face helps readers know who is speaking: a columnist, a regular author, or people in a discussion.
+- A news story by someone who writes once does not need one. Use the Byline alone.
+- For a portrait that belongs to the story, use Figure. It has a caption, and is never cropped to a square.
+- For a person as an artwork, use ArtworkLabel.
+- While a list of people loads, put `<Skeleton width={48} height={48} />` in its place.
+
+</Section>
+
+<Section title="Sizes">
+
+| Size | Square | Beside |
+| --- | --- | --- |
+| `small` | 32px | One line, such as the name above a comment |
+| `medium` | 48px | Two lines, such as a name and a date |
+| `large` | 96px | A few sentences about the person |
+
+They grow with the reader's own text size.
+
+</Section>
+
+<Section title="Several authors">
+
+Give Byline a list. The pictures stand side by side, and go above the names in a narrow place. They don't overlap, so every face
+can be seen whole.
+
+```tsx
+<Byline
+  avatars={authors.map(({ name, photo }) => (
+    <Avatar key={name} name={name} picture={<img src={photo} alt="" />} />
+  ))}
+  authors={authors.map(({ name }) => name)}
+/>
+```
+
+With more than about four people, show no pictures, or only a few and write the rest in words: "and 3 more".
+
+</Section>
+
+<Section title="Initials">
+
+- They are the first letters of the first and the last word, as you wrote them: "Leonardo da Vinci" gives "LV", and "bell hooks"
+  gives "bh".
+- One word gives one letter. So does a Chinese, Japanese or Korean name.
+- Set `initials` when this is wrong, such as for "Dr. Ines Calloway" or a name written with the family name first. One or two
+  letters fit.
+- They also show while JavaScript has not started, and when the picture cannot load.
+
+</Section>
+
+<Section title="Pictures">
+
+- Use your site's own image, such as `<img>`, `<picture>` or the `Image` of Next.js. An `<svg>` works too, for the mark of a
+  publication.
+- Give it an empty `alt`. The Avatar already knows the name.
+- Make the file at least twice as large as the square, so that it is sharp on every screen.
+- To show another part of the picture, set `objectPosition` on your image:
+
+```tsx
+<Avatar
+  name="Ines Calloway"
+  picture={<img src="/ines.jpg" alt="" style={{ objectPosition: "80% 0" }} />}
+/>
+```
+
+</Section>
+
+<Section title="Accessibility">
+
+- By default it is hidden from screen readers, because the name is printed beside it. If the name is not there, add `alone`.
+- Link the name, not the picture. If the picture is part of the link, put both in one link, so that nobody meets the same link twice.
+- A link with only an Avatar in it needs `alone`. Without it, the link has no name.
+- Do not use a picture as the only way to know who wrote something. Many people don't know the face.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<span>` also work, including `ref`, `className` and `style`. It cannot have children.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-avatar`, `np-avatar-initials`, `np-avatar-small`, `np-avatar-medium` and `np-avatar-large`.
+
+For another size, set `--np-avatar-size`. The corners follow the theme's `--np-corner`, and are square by default. For round
+pictures only, set `border-radius: 50%` on `np-avatar`.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/avatar`. To see every state in Storybook, run `pnpm storybook` and open Avatar, Every
+State.
+
+</Section>

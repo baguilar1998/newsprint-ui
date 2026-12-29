@@ -63,6 +63,7 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
     </library.ArtworkFacts>
   ),
   ArtworkLabel: (props) => <library.ArtworkLabel title="Apples" {...props} />,
+  Avatar: (props) => <library.Avatar name="Ines Calloway" {...props} />,
   Breadcrumbs: (props) => (
     <library.Breadcrumbs current="Apples" {...props}>
       <a href="#works">Works</a>
