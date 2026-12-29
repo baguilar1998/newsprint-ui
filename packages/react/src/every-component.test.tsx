@@ -82,6 +82,11 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
     </library.Dialog>
   ),
   DialogActions: (props) => <library.DialogActions {...props}>Buttons</library.DialogActions>,
+  Drawer: (props) => (
+    <library.Drawer title="Menu" {...props}>
+      Stories
+    </library.Drawer>
+  ),
   Fact: (props) => (
     <library.ArtworkFacts>
       <library.Fact name="Date" {...props}>

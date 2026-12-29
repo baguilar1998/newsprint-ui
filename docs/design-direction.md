@@ -186,6 +186,7 @@ At 860px and under, everything is one column.
 Asked for by Brian on 26 December 2026. Components stand still, apart from these:
 
 - **Dialog** fades in and rises 12px in 200ms. It closes at once.
+- **Drawer** slides in from its side of the window in 250ms, so that people see where it belongs. It closes at once.
 - **Accordion** opens and closes in 250ms, and the title that was pressed stays in place.
 - **Button** can draw its hover line in 200ms.
 - **Carousel** slides to the next pictures when an arrow is pressed, at the speed of the browser. It never moves by itself.
@@ -263,6 +264,9 @@ These are not in the mockup. Brian judges each one when it is first built.
   box, in a story teaser. Brian has not judged it yet.
 - Pagination and the calendar of a date. Asked for by Brian on 26 December 2026 and built without a mockup: a 3px line under the
   current page, no boxes, and a faint arrow at the ends. Brian has not judged them yet.
+- Drawer. Asked for by Brian on 29 December 2026 and built without a mockup: a panel in the page colour, 400px wide and as high as the
+  window, over the flat grey of the dialog. On a phone, 44px of the page stays in sight. The links of a menu are large rows without
+  lines, and buttons stand at the bottom. Brian has not judged it yet.
 - Skeleton. Asked for by Brian on 28 December 2026 and built without a mockup: words are flat bars in the line colour, pictures are wall
   grey in their own shape. Approved by Brian the same day, with the pulse.
 - Carousel. Asked for by Brian on 29 December 2026 and built without a mockup: a row at one height, 375px on desktop, that scrolls to

@@ -1,0 +1,126 @@
+@layer newsprint.components {
+  .np-drawer {
+    --np-drawer-from: 100%;
+    --np-drawer-safe-left: 0px;
+    --np-drawer-safe-right: env(safe-area-inset-right, 0px);
+    inset-block: 0 auto;
+    inset-inline: auto 0;
+    width: calc(var(--np-drawer-width, 25rem) + var(--np-drawer-safe-left) + var(--np-drawer-safe-right));
+    max-width: calc(100% - min(var(--np-control-size), 15%));
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding-right: var(--np-drawer-safe-right);
+    padding-left: var(--np-drawer-safe-left);
+  }
+
+  .np-drawer-start {
+    inset-inline: 0 auto;
+  }
+
+  .np-drawer:is(.np-drawer-start:dir(ltr), :not(.np-drawer-start):dir(rtl)) {
+    --np-drawer-from: -100%;
+    --np-drawer-safe-left: env(safe-area-inset-left, 0px);
+    --np-drawer-safe-right: 0px;
+  }
+
+  .np-drawer[open] {
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1fr);
+  }
+
+  @media (min-width: 37rem) {
+    .np-drawer {
+      --np-dialog-space: var(--np-space-6);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .np-drawer[open] {
+      animation: np-drawer-open 250ms ease-out;
+    }
+  }
+
+  @keyframes np-drawer-open {
+    from {
+      translate: var(--np-drawer-from) 0;
+    }
+  }
+
+  .np-drawer > .np-dialog-top {
+    padding-block-start: calc(var(--np-dialog-space) + env(safe-area-inset-top, 0px));
+  }
+
+  .np-drawer > .np-dialog-content {
+    padding-block-end: calc(var(--np-dialog-space) + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Few words or many, the buttons stand at the bottom of the window. */
+  .np-drawer > .np-dialog-content:has(> .np-dialog-actions, > form > .np-dialog-actions),
+  .np-drawer > .np-dialog-content > form:has(> .np-dialog-actions) {
+    display: flex;
+    flex-direction: column;
+    padding-block-end: 0;
+  }
+
+  .np-drawer > .np-dialog-content > form:has(> .np-dialog-actions) {
+    flex: 1 0 auto;
+  }
+
+  :is(.np-drawer > .np-dialog-content, .np-drawer > .np-dialog-content > form) > .np-dialog-actions {
+    margin-block: auto 0;
+    padding-block: var(--np-space-6) calc(var(--np-dialog-space) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .np-drawer nav :is(ul, ol) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .np-drawer nav ol {
+    padding-inline-start: 1.1em;
+    list-style: decimal;
+  }
+
+  .np-drawer nav > * + :is(ul, ol) {
+    margin-block-start: var(--np-space-6);
+  }
+
+  .np-drawer nav a:not([class^="np-"]) {
+    display: block;
+    box-sizing: border-box;
+    min-height: var(--np-control-size);
+    margin-inline: calc(-1 * var(--np-space-2));
+    padding: max(var(--np-space-2), (var(--np-control-size) - 1lh) / 2) var(--np-space-2);
+    color: inherit;
+    font-weight: var(--np-weight-control);
+    text-decoration: none;
+  }
+
+  .np-drawer nav ol a:not([class^="np-"]) {
+    margin-inline-start: 0;
+  }
+
+  .np-drawer nav > ul:first-child {
+    font-size: var(--np-text-large);
+    line-height: var(--np-line-height-large);
+  }
+
+  .np-drawer nav a:not([class^="np-"]):focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+    outline-offset: calc(-1 * var(--np-focus-width));
+  }
+
+  @media (hover: hover) {
+    .np-drawer nav a:not([class^="np-"]):hover {
+      text-decoration: underline var(--np-line-current-width);
+      text-underline-offset: 0.4em;
+    }
+  }
+
+  .np-drawer nav a:not([class^="np-"]):is(:active, [aria-current]:not([aria-current="false"])) {
+    text-decoration: underline var(--np-line-current-width);
+    text-underline-offset: 0.4em;
+  }
+}
