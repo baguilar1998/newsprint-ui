@@ -68,8 +68,11 @@ describe("the question", () => {
   test("the browser asks for an answer when there is none", async () => {
     const onVote = vi.fn();
     await render(poll({ onVote }));
-    expect(form().checkValidity()).toBe(false);
+    // The message of Firefox stays open and takes the first click of the next test.
+    const asks = vi.fn((event: Event) => event.preventDefault());
+    form().addEventListener("invalid", asks, true);
     await vote.click();
+    expect(asks).toHaveBeenCalled();
     expect(onVote).not.toHaveBeenCalled();
     await expect.element(results).not.toBeInTheDocument();
   });
