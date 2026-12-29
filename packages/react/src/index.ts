@@ -6,6 +6,7 @@ export * from "./artwork-label/index.ts";
 export * from "./breadcrumbs/index.ts";
 export * from "./button/index.ts";
 export * from "./byline/index.ts";
+export * from "./card/index.ts";
 export * from "./carousel/index.ts";
 export * from "./checkbox/index.ts";
 export * from "./dialog/index.ts";

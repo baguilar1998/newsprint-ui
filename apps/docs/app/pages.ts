@@ -67,8 +67,9 @@ const groups: PageGroup[] = [
   {
     name: "Lists and pages",
     pages: [
-      { slug: "story-teaser", name: "Story teaser", words: "card" },
+      { slug: "story-teaser", name: "Story teaser", words: "story card article headline link lead" },
       { slug: "story-grid", name: "Story grid", words: "cards gallery" },
+      { slug: "card", name: "Card", words: "box panel tile surface event ticket membership product newsletter" },
       { slug: "carousel", name: "Carousel", words: "slider slideshow gallery scroller swipe photo story" },
       { slug: "page-section", name: "Page section", words: "layout" },
       { slug: "breadcrumbs", name: "Breadcrumbs", words: "trail navigation" },

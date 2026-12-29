@@ -69,6 +69,7 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
     </library.Breadcrumbs>
   ),
   Byline: (props) => <library.Byline authors="Ines Calloway" {...props} />,
+  Card: (props) => <library.Card title="Friend of the museum" {...props} />,
   Carousel: (props) => (
     <library.Carousel label="Views" {...props}>
       <p>One</p>

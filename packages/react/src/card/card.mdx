@@ -1,0 +1,149 @@
+<Title summary="A flat area that keeps one thing together, such as a ticket, a workshop or a newsletter.">Card</Title>
+
+<Poster art="poster" caption="A working Card. Press the title, the picture or an empty part." scale={0.3}>
+  <LargeCard />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="ticket" title="Words and a button" option="title, details, actions">
+
+The smallest useful card. Only the title is required. Nothing empty is drawn.
+
+</Work>
+
+<Work name="event" title="With a picture" option="picture">
+
+The picture reaches the edges of the card.
+
+</Work>
+
+<Work name="sign-up" title="In a colour" option={'block="yellow"'}>
+
+Any block colour. Without one, the card is wall grey. A form goes inside, with its button.
+
+</Work>
+
+<Work name="author" title="In a wide place" option="picture">
+
+From 512px wide, the picture stands beside the words, at most 320px wide. This follows the width of the card, not of the screen.
+
+</Work>
+
+<Work name="book" title="A title that is a link" option="title">
+
+The link covers the whole card, also its picture and its empty parts. Pressing any of them opens the page.
+
+</Work>
+
+<Work name="row" title="In a row" option={'<StoryGrid layout="list">'}>
+
+The cards are equally high, and their buttons stand at one height. Three get three columns, and other numbers get two. On a phone
+they go under each other.
+
+</Work>
+
+</Gallery>
+
+## Light and dark
+
+<LightAndDark />
+
+<Section title="When to use it">
+
+- Use it for one thing that is not a story and that has something to do: a ticket to buy, a workshop to book, a newsletter to join.
+- Use it to set something apart from an article, such as the author at the end.
+- **For a story, use a `StoryTeaser`.** It is an article with a headline, and it has no box. For several, use a `StoryGrid`.
+- For a work of art, use an `ArtworkLabel` on its own page, and a `StoryTeaser` in a list.
+- For a message to the reader, use a `Notice`.
+
+</Section>
+
+<Section title="When not to use it">
+
+- Not when a heading, a line or some space already keeps things apart. Most parts of a page need no box.
+- Not for a front page of equal cards. Nothing is then more important than the rest.
+- Not to compare many things. A table is easier to read down.
+- Not inside another card.
+- Use a block colour on one card at most, and not next to another block.
+
+</Section>
+
+<Section title="The link">
+
+Give `title` your own link: an `<a>`, or the `Link` of Next.js or React Router. It then covers the picture and the empty parts of the
+card. There is still only one link and one stop for the keyboard. The words, links and buttons after the title stay on top, so they
+work and can be selected.
+
+```tsx
+import Link from "next/link";
+import Image from "next/image";
+
+<Card
+  title={<Link href="/workshops/wave">Print a wave</Link>}
+  picture={<Image src={wave} alt="" />}
+  details="Saturday 17 January, 14:00"
+  actions={<Button>Book a place</Button>}
+/>
+```
+
+</Section>
+
+<Section title="The picture">
+
+- Give it a `width` and a `height`, in pixels. They keep its place while it loads.
+- Above the words, it keeps its own shape. Give all pictures in one row the same shape, so that the titles line up.
+- Beside the words, it is cropped around the middle when the words are taller. If a face is cut off, set `objectPosition` in the
+  `style` of the image, such as `"top"`.
+- If it does not load, its place closes. This needs JavaScript. Everything else works without it.
+
+</Section>
+
+<Section title="Writing">
+
+- **Title:** the name of the thing, in a few words.
+- **Details:** what people look for first: the date, the place or the price.
+- **Text:** one or two sentences. A card is not a page.
+- **Actions:** one main button at most, and what it does: "Book a place", not "Click here". In a row of equal cards, use quiet buttons.
+
+</Section>
+
+<Section title="Accessibility">
+
+- The title is a real heading, of level 3. Set `level` when the page needs another one. The size stays the same.
+- The card itself has no role. If people should be able to jump to it, such as to a newsletter in an article, give it
+  `role="complementary"` and an `aria-label`.
+- Several cards belong in a list. `StoryGrid` makes one, so screen readers can say how many there are.
+- If each card has the same button, give each its own name, starting with the words people see: `aria-label="Join as Friend"`.
+- A picture that says the same as the title has an empty `alt`: `alt=""`. Never leave `alt` out.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<div>` also work, including `ref`, `className`, `style` and `role`.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-card`, `np-card-picture`, `np-card-words`, `np-card-details`, `np-card-text` and `np-card-actions`.
+
+The card is wall grey, so inside it `--np-color-wall` is the colour of the page. That is why quiet buttons and notices still show. On a
+block the card is white, and they are light grey.
+
+The card takes the width it is given. In a flex row it needs a `width` or a `flex` of your own.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/card`. To see every state in Storybook, run `pnpm storybook` and open Card, Every State.
+
+</Section>
