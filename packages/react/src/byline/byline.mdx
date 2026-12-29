@@ -26,6 +26,12 @@ Each name can be your site's own link, such as the `Link` of Next.js or React Ro
 
 </Work>
 
+<Work name="with-avatars" title="Pictures" option="avatars">
+
+Give one Avatar, or a list of them. They stand beside the names, and above them in a narrow place.
+
+</Work>
+
 <Work name="with-more-lines" title="More lines" option="children">
 
 Everything you put inside comes under the date, one line for each element. Put buttons together in one `<div>`, and they stand in
@@ -102,6 +108,7 @@ Inside a block, all of the words use the block's dark text.
 - One linked name can be pressed in an area 44px high. When links stand close together, such as several names, each gets at least
   24px, so that they don't cover each other.
 - Buttons inside keep their 44px.
+- An Avatar beside the names is hidden from screen readers, because the names are already there.
 - Give a `<time>` element a `dateTime`, so that software can read the date.
 - Set `lang` when the byline is in another language than the page.
 - Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
@@ -119,9 +126,11 @@ All attributes of a normal `<div>` also work, including `ref`, `className` and `
 <Section title="Your own CSS">
 
 The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
-versions: `np-byline`, `np-byline-authors` and `np-byline-date`.
+versions: `np-byline`, `np-byline-authors` and `np-byline-date`. With avatars, there are also `np-byline-avatars`, and
+`np-byline-lines` around everything beside them.
 
-Lines are 4px apart, and a row of buttons gets 12px above it. To change the space between all lines, set `row-gap` on `np-byline`.
+Lines are 4px apart, and a row of buttons gets 12px above it. To change the space between all lines, set `row-gap` on `np-byline`, or on
+`np-byline-lines` when it has avatars.
 
 </Section>
 

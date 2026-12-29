@@ -5,15 +5,17 @@ import { type RefObject, useLayoutEffect, useState } from "react";
 const isMissing = (picture: HTMLImageElement) =>
   picture.complete && picture.naturalWidth === 0 && Boolean(picture.currentSrc || picture.src);
 
-/** True when no picture inside could load, so that its place can close. */
-export function useMissingPicture(place: RefObject<HTMLElement | null>): boolean {
-  const [missing, setMissing] = useState(false);
+/** True when no picture inside could load, so that its place can close. Undefined until it has looked. */
+export function useMissingPicture(place: RefObject<HTMLElement | null>): boolean | undefined {
+  const [missing, setMissing] = useState<boolean>();
 
   useLayoutEffect(() => {
     const element = place.current;
     if (!element) return;
     const update = () => {
-      const pictures = [...element.querySelectorAll<HTMLImageElement>("img:not(figcaption img, video img)")];
+      const pictures = [...element.querySelectorAll<HTMLImageElement>("img:not(figcaption img, video img)")].filter(
+        (picture) => [null, element].includes(picture.closest<HTMLElement>(".np-avatar")),
+      );
       setMissing(pictures.length > 0 && pictures.every(isMissing));
     };
     update();

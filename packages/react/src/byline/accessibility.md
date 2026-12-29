@@ -1,11 +1,13 @@
 # Byline: accessibility
 
-Last checked on 25 December 2026.
+Last checked on 29 December 2026.
 
 ## What a screen reader gets
 
 Plain paragraphs, in the order they are shown: the names, the date, then your own lines. Several names are read as one sentence:
 "By Ines Calloway, Marc Oyelaran and Tomas Adeyemi". Each linked name is its own link.
+
+An Avatar in `avatars` is not read, because the names say the same.
 
 ## The size of links
 
@@ -30,6 +32,7 @@ In Chromium, Firefox and WebKit, unless it says otherwise. The tests are in `byl
 | Links are always underlined, with a thicker line on hover, also with focus         | Measured                               |
 | Tab goes through the names in order, and focus has a 3px outline                   | Real key presses                       |
 | On a block, words, links and focus are dark, also in dark theme                    | Measured                               |
+| Avatars add nothing for a screen reader, and one linked name stays 44px high         | Accessible role, and measured          |
 | Long names wrap with text twice as large                                           | Measured in a 288px space              |
 | The server's HTML is complete, and React keeps it                                  | Server HTML, then hydrated             |
 | Every story passes the axe rules, including text contrast                          | Storybook's accessibility check        |

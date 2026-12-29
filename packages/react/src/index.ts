@@ -3,6 +3,7 @@ export * from "./article-header/index.ts";
 export * from "./article-text/index.ts";
 export * from "./artwork-facts/index.ts";
 export * from "./artwork-label/index.ts";
+export * from "./avatar/index.ts";
 export * from "./breadcrumbs/index.ts";
 export * from "./button/index.ts";
 export * from "./byline/index.ts";

@@ -1,0 +1,115 @@
+@layer newsprint.components {
+  .np-avatar {
+    --np-avatar-size: var(--np-space-12);
+    position: relative;
+    display: inline-grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    flex: none;
+    box-sizing: border-box;
+    width: var(--np-avatar-size);
+    height: var(--np-avatar-size);
+    overflow: clip;
+    border-radius: var(--np-corner);
+    outline: 1px solid transparent;
+    outline-offset: -1px;
+    background-color: var(--np-color-wall);
+    color: var(--np-color-ink);
+    font-family: var(--np-font-headline);
+    font-size: var(--np-text-base);
+    font-weight: var(--np-weight-heading);
+    line-height: 1;
+    letter-spacing: var(--np-letter-spacing-heading);
+    white-space: nowrap;
+    vertical-align: middle;
+    user-select: none;
+  }
+
+  .np-avatar[hidden] {
+    display: none;
+  }
+
+  .np-avatar-small {
+    --np-avatar-size: var(--np-space-8);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-small);
+  }
+
+  .np-avatar-large {
+    --np-avatar-size: var(--np-space-24);
+    font-size: var(--np-text-heading);
+  }
+
+  .np-avatar > * {
+    grid-area: 1 / 1;
+  }
+
+  .np-avatar > picture {
+    display: contents;
+  }
+
+  .np-avatar-initials {
+    place-self: center;
+  }
+
+  /* The underline of a link does not reach into an inline-block. */
+  .np-avatar-initials > span {
+    display: inline-block;
+  }
+
+  /* Stretched, not 100%: with a width, Chromium draws an icon on top of the initials when the image is missing. */
+  .np-avatar :is(img, svg) {
+    grid-area: 1 / 1;
+    place-self: stretch;
+    display: block;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+
+  .np-avatar[data-picture="shown"] > .np-avatar-initials {
+    visibility: hidden;
+  }
+
+  .np-avatar[data-picture="missing"] img {
+    display: none;
+  }
+
+  a:not([class^="np-"]):has(> .np-avatar) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: var(--np-space-3);
+    box-sizing: border-box;
+    min-width: var(--np-control-size);
+    max-width: 100%;
+    min-height: var(--np-control-size);
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--np-link-line-color, currentColor);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  @media (hover: hover) {
+    a:not([class^="np-"]):has(> .np-avatar):hover {
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  a:not([class^="np-"]):has(> .np-avatar):active {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 3px;
+  }
+
+  a:not([class^="np-"]):has(> .np-avatar):focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+    outline-offset: var(--np-focus-gap);
+    box-shadow: 0 0 0 var(--np-focus-gap) var(--np-color-focus-ring, transparent);
+  }
+}

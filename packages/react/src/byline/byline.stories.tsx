@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { EveryLook, everyLook } from "../../stories/every-look.tsx";
+import { Avatar } from "../avatar/index.ts";
 import { Button } from "../button/index.ts";
 import { StoryLabel } from "../story-label/index.ts";
 import BasicExample from "./examples/basic.tsx";
 import OnABlockExample from "./examples/on-a-block.tsx";
 import OtherLanguageExample from "./examples/other-language.tsx";
 import SeveralAuthorsExample from "./examples/several-authors.tsx";
+import WithAvatarsExample from "./examples/with-avatars.tsx";
 import WithLinksExample from "./examples/with-links.tsx";
 import WithMoreLinesExample from "./examples/with-more-lines.tsx";
 import { Byline } from "./index.ts";
@@ -25,6 +27,7 @@ export const SeveralAuthors: Story = { render: () => <SeveralAuthorsExample /> }
 export const WithLinks: Story = { render: () => <WithLinksExample /> };
 export const WithMoreLines: Story = { render: () => <WithMoreLinesExample /> };
 export const OtherLanguage: Story = { render: () => <OtherLanguageExample /> };
+export const WithAvatars: Story = { render: () => <WithAvatarsExample /> };
 export const OnABlock: Story = { render: () => <OnABlockExample /> };
 export const NoWordForBy: Story = { args: { byText: "" } };
 export const OnlyADate: Story = { args: { authors: undefined } };
@@ -92,6 +95,7 @@ export const EveryState: Story = {
             </div>
           </Byline>
           <Byline authors="Marc Oyelaran" date={place} />
+          <Byline avatars={<Avatar name="Marc Oyelaran" />} authors="Marc Oyelaran" date={place} />
         </div>
       )}
     </EveryLook>

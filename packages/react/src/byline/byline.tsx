@@ -9,13 +9,25 @@ export interface BylineProps extends ComponentProps<"div"> {
   byText?: string;
   /** The word before the last of several names. If it is empty, a comma takes its place. */
   andText?: string;
+  /** One Avatar, or a list of them, to show beside the names. */
+  avatars?: ReactNode;
 }
 
-export function Byline({ authors, date, byText = "By", andText = "and", className, children, ...props }: BylineProps) {
+export function Byline({
+  authors,
+  date,
+  byText = "By",
+  andText = "and",
+  avatars,
+  className,
+  children,
+  ...props
+}: BylineProps) {
   const names = Children.toArray(authors).filter(Boolean);
   const beforeLast = andText ? ` ${andText} ` : ", ";
-  return (
-    <div {...props} className={["np-byline", className].filter(Boolean).join(" ")}>
+  const pictures = Children.toArray(avatars);
+  const lines = (
+    <>
       {names.length > 0 && (
         <p className="np-byline-authors">
           {byText && `${byText} `}
@@ -27,6 +39,21 @@ export function Byline({ authors, date, byText = "By", andText = "and", classNam
       )}
       {date && <p className="np-byline-date">{date}</p>}
       {children}
+    </>
+  );
+  return (
+    <div
+      {...props}
+      className={["np-byline", pictures.length > 0 && "np-byline-with-avatars", className].filter(Boolean).join(" ")}
+    >
+      {pictures.length > 0 ? (
+        <>
+          <div className="np-byline-avatars">{pictures}</div>
+          <div className="np-byline-lines">{lines}</div>
+        </>
+      ) : (
+        lines
+      )}
     </div>
   );
 }
