@@ -255,7 +255,7 @@
 .title h1 {
   margin: 0;
   font: var(--np-weight-display) var(--np-text-title) / var(--np-line-height-title) var(--np-font-headline);
-  font-size: min(var(--np-text-title), 12.2vw);
+  font-size: min(var(--np-text-title), 11.8vw);
   letter-spacing: var(--np-letter-spacing-display);
   overflow-wrap: break-word;
 }
@@ -478,7 +478,8 @@
 .scheme {
   display: grid;
   gap: var(--np-space-2);
-  place-content: center;
+  /* Safari centres a tall sample in the height of the ratio, so without "safe" it starts above the box. */
+  place-content: safe center;
   aspect-ratio: 2;
   padding-block: var(--np-space-4);
   outline: var(--np-line-width) solid var(--np-color-line);

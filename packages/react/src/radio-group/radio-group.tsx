@@ -1,6 +1,7 @@
 "use client";
 
-import { useId } from "react";
+import { useContext, useId } from "react";
+import { FoundErrorsContext, foundErrorKey } from "../field/field-context.ts";
 import { FieldGroup, type FieldGroupProps } from "../field/index.ts";
 import { RadioGroupContext } from "./radio-group-context.ts";
 
@@ -15,9 +16,20 @@ export interface RadioGroupProps extends Omit<FieldGroupProps, "defaultValue"> {
   onValueChange?: (value: string) => void;
 }
 
-export function RadioGroup({ name, value, defaultValue, onValueChange, children, ...props }: RadioGroupProps) {
+export function RadioGroup({
+  name: givenName,
+  value,
+  defaultValue,
+  onValueChange,
+  error: ownError,
+  children,
+  ...props
+}: RadioGroupProps) {
   const ownName = useId();
-  const { error, required } = props;
+  const name = givenName ?? ownName;
+  const found = useContext(FoundErrorsContext)[foundErrorKey({ type: "radio", name, id: "" })];
+  const error = ownError || found;
+  const { required } = props;
 
   return (
     <FieldGroup
@@ -25,10 +37,9 @@ export function RadioGroup({ name, value, defaultValue, onValueChange, children,
       aria-required={required || undefined}
       aria-invalid={error ? true : undefined}
       {...props}
+      error={error}
     >
-      <RadioGroupContext value={{ name: name ?? ownName, value, defaultValue, required, onValueChange }}>
-        {children}
-      </RadioGroupContext>
+      <RadioGroupContext value={{ name, value, defaultValue, required, onValueChange }}>{children}</RadioGroupContext>
     </FieldGroup>
   );
 }

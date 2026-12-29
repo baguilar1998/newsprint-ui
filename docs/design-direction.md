@@ -260,6 +260,9 @@ Approved by Brian in step 3. It is the only page where pictures move, apart from
 
 These are not in the mockup. Brian judges each one when it is first built.
 
+- Questionnaire. Asked for by Brian on 29 December 2026 and built without a mockup: one question at a time in the headline font, with
+  its count above a thin line that is thicker as far as the reader is. Next and Back stand below, at the left. Nothing slides. Brian
+  has not judged it yet.
 - A colour for success and for warnings. Notices use ink for now.
 - Avatar. Asked for by Brian on 29 December 2026 and built without a mockup: a square of 32, 48 or 96px with the theme's corners. Without
   a picture it shows initials in ink on wall grey, in the headline font, or the control font at 32px. Several stand side by side, 4px

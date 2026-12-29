@@ -1,7 +1,7 @@
 "use client";
 
-import { type ComponentProps, useId } from "react";
-import { FieldContext } from "./field-context.ts";
+import { type ComponentProps, useContext, useId } from "react";
+import { FieldContext, FoundErrorsContext } from "./field-context.ts";
 import { describe, FieldError, type FieldWords, Hint, LabelWords, labelClass } from "./field-parts.tsx";
 
 export interface FieldProps extends FieldWords, ComponentProps<"div"> {
@@ -12,7 +12,7 @@ export interface FieldProps extends FieldWords, ComponentProps<"div"> {
 export function Field({
   label,
   hint,
-  error,
+  error: ownError,
   required,
   requiredText,
   hideLabel,
@@ -23,6 +23,8 @@ export function Field({
 }: FieldProps) {
   const ownId = useId();
   const id = controlId ?? ownId;
+  const found = useContext(FoundErrorsContext)[id];
+  const error = ownError || found;
 
   return (
     <div {...props} className={["np-field", className].filter(Boolean).join(" ")}>
