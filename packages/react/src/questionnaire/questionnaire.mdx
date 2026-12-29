@@ -1,0 +1,140 @@
+<Title summary="A few questions, one at a time, that end in a thank-you or a result.">Questionnaire</Title>
+
+<Poster art="poster" caption="A working questionnaire. Answer both questions to find out what hangs in your hall." scale={0.4}>
+  <LargeQuestionnaire />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="visit" title="After a visit" option="result">
+
+Everything you put inside becomes one question. `result` takes the place of the questions when the answers are sent.
+
+</Work>
+
+<Work name="quiz" title="A quiz" option="sendText">
+
+The result can depend on the answers. Take it away, and the questions start again with nothing filled in.
+
+</Work>
+
+<Work name="branch" title="Only if" option="{reads && …}">
+
+A question can depend on an answer before it. Put it there or leave it out, and the count follows. Choose No to see it.
+
+</Work>
+
+<Work name="several-fields" title="Several fields in one question" option="<FieldGroup>">
+
+The label of the group is the question, and each field keeps its own label and its own error. Press Next to see one.
+
+</Work>
+
+<Work name="other-words" title="Other words" option="countText, errorText">
+
+Every word can be replaced, and the count can use any order. `errorText` gets the control that is wrong, and says what to do.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+Inside a block, everything uses the block's dark text, also in the dark theme.
+
+</Work>
+
+</Gallery>
+
+## Light and dark
+
+<LightAndDark />
+
+<Section title="When to use it">
+
+- Use it for two to about seven questions: a survey after a visit, what readers want from a letter, or a quiz.
+- For answers that people look at together, such as a name, an email and a letter to the editor, use one form with fields.
+- Do not use it to split a long form that nobody wants to fill in. Ask less.
+
+</Section>
+
+<Section title="Writing">
+
+- Ask one thing in each question, in the `label` of its `RadioGroup`, `Field` or `FieldGroup`. It becomes large by itself.
+- Start with an easy question, and ask for a name or an email last, if at all.
+- Only make a question `required` when the answers are worth nothing without it. All others can be skipped with Next.
+- People cannot undo a radio button. If they may want to skip after all, add an answer such as "I would rather not say".
+- Say in `sendText` what happens at the end: "Send", or "Show my painter".
+
+</Section>
+
+<Section title="Getting the answers">
+
+It is a real `<form>`. Give each control a `name`, and all answers are in its data, also those of the questions that do not show. A
+question that you leave out is not in it.
+
+- **With `onSubmit`**, call `event.preventDefault()` and read `new FormData(event.currentTarget)`. It is called once, at the end.
+- **With `action`**, give it a function of your own or a server action. The button says that it is sending until the action is done.
+- **If sending fails**, the answers stay. Show a `Notice` below the questionnaire.
+
+Set `result` when the answers have arrived.
+
+</Section>
+
+<Section title="Wrong answers">
+
+Next checks the question with the rules of the browser: `required`, `type="email"`, `min`, `maxLength` and so on. The error shows
+in the field, in the words of the browser and in the browser's language. For the language of your page, use `errorText`.
+
+For a rule of your own, call `setCustomValidity` on the control. An `error` that you put on a field yourself shows too, but does not
+stop the reader. With `noValidate`, nothing is checked.
+
+</Section>
+
+<Section title="Before JavaScript starts">
+
+The page comes with every question in it. The first one shows, and the buttons appear when they work. After three seconds without
+JavaScript, or at once if it is off, all questions show under each other as one form, and Send works with a normal `action`.
+
+If someone has already started in that long form, the questionnaire opens at the question they are in, with their answers.
+
+</Section>
+
+<Section title="Accessibility">
+
+- Focus moves to the first answer of the next question, or to the one that was chosen. Screen readers get the count, such as
+  "Question 2 of 5", as the name of the group around it.
+- Enter goes to the next question, and sends only after the last one. In a text area it makes a new line.
+- A double click, or a finger that rests on Enter, does not skip a question.
+- After a mistake, focus moves to the first answer that is wrong, and its error is read out with it.
+- At the end, focus moves to the result.
+- Nothing slides or fades. If the top of the next question is out of view, the page goes there at once.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<form>` also work, including `action`, `onSubmit`, `ref`, `className` and `style`. Empty places inside
+it are left out. A component of your own can be a question, but it should not be empty itself.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-questionnaire`, `np-questionnaire-count`, `np-questionnaire-line`, `np-question`, `np-questionnaire-buttons` and
+`np-questionnaire-result`.
+
+Set `--np-questionnaire-height`, such as `20rem`, to give every question at least that height. The buttons then stay in one place.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/questionnaire`. To see every state in Storybook, run `pnpm storybook` and open Questionnaire,
+Every State.
+
+</Section>

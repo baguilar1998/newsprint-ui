@@ -253,6 +253,9 @@ Approved by Brian in step 3. It is the only page where pictures move, apart from
 
 These are not in the mockup. Brian judges each one when it is first built.
 
+- Questionnaire. Asked for by Brian on 29 December 2026 and built without a mockup: one question at a time in the headline font, with
+  its count above a thin line that is thicker as far as the reader is. Next and Back stand below, at the left. Nothing slides. Brian
+  has not judged it yet.
 - A colour for success and for warnings. Notices use ink for now.
 - Dialog, tabs and accordion. Built without a mockup: a flat grey behind the dialog, a 3px line under the chosen tab, and thin lines
   between the accordion's parts. On 26 December 2026 Brian asked for movement in the dialog and the accordion, and for one line

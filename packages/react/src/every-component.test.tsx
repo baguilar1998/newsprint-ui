@@ -96,6 +96,16 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
   PageSection: (props) => <library.PageSection title="More stories" {...props} />,
   Pagination: (props) => <library.Pagination current={2} total={10} linkTo={(page) => `#page-${page}`} {...props} />,
   PullQuote: (props) => <library.PullQuote {...props}>The blue made the distance possible.</library.PullQuote>,
+  Questionnaire: (props) => (
+    <library.Questionnaire {...props}>
+      <Field label="What stayed with you?">
+        <TextArea name="stayed" />
+      </Field>
+      <RadioGroup label="Will you come back?" name="back">
+        <Radio value="yes">Yes</Radio>
+      </RadioGroup>
+    </library.Questionnaire>
+  ),
   SiteFooter: (props) => <library.SiteFooter name="Proof" {...props} />,
   SiteHeader: (props) => (
     <library.SiteHeader name={<a href="#front">Proof</a>} {...props}>

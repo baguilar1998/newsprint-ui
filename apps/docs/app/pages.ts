@@ -43,6 +43,7 @@ const groups: PageGroup[] = [
       { slug: "select", name: "Select", words: "form dropdown menu" },
       { slug: "checkbox", name: "Checkbox", words: "form tick" },
       { slug: "radio-group", name: "Radio group", words: "form choice" },
+      { slug: "questionnaire", name: "Questionnaire", words: "form survey quiz wizard steps feedback stepper" },
     ],
   },
   {

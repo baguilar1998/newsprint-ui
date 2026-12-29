@@ -1,0 +1,136 @@
+@layer newsprint.components {
+  .np-questionnaire {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: var(--np-layout-article-width);
+    margin: 0;
+    color: var(--np-color-ink);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-base);
+    font-weight: var(--np-weight-text);
+    line-height: var(--np-line-height-base);
+    letter-spacing: normal;
+    overflow-wrap: break-word;
+  }
+
+  .np-questionnaire-top {
+    display: block;
+    scroll-margin-block: var(--np-space-6);
+  }
+
+  .np-questionnaire-count {
+    position: relative;
+    margin-block-end: var(--np-space-8);
+    padding-block-end: var(--np-space-3);
+    border-block-end: var(--np-line-width) solid var(--np-color-line);
+    color: var(--np-color-soft);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .np-questionnaire-line {
+    position: absolute;
+    inset-block-end: calc(-1 * var(--np-line-width));
+    inset-inline-start: 0;
+    border-block-end: var(--np-line-current-width) solid var(--np-color-ink);
+  }
+
+  .np-question + .np-question {
+    margin-block-start: var(--np-space-16);
+  }
+
+  .np-question:focus,
+  .np-questionnaire-result:focus {
+    outline: none;
+  }
+
+  .np-question :is(.np-field, .np-field-group):not(.np-field-group-controls *) > .np-field-label {
+    margin-block-end: var(--np-space-4);
+    font-family: var(--np-font-headline);
+    font-size: var(--np-text-heading);
+    font-weight: var(--np-weight-heading);
+    line-height: var(--np-line-height-heading);
+    letter-spacing: var(--np-letter-spacing-heading);
+    text-wrap: balance;
+  }
+
+  .np-question .np-field-label > .np-field-required {
+    font-family: var(--np-font-control);
+    letter-spacing: normal;
+  }
+
+  .np-question :is(.np-field, .np-field-group):not(.np-field-group-controls *) > .np-field-hint {
+    margin-block: calc(-1 * var(--np-space-2)) var(--np-space-4);
+    font-size: var(--np-text-base);
+    line-height: var(--np-line-height-base);
+  }
+
+  .np-questionnaire-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--np-space-2) var(--np-space-6);
+    margin-block-start: var(--np-space-8);
+    overflow-wrap: anywhere;
+  }
+
+  .np-questionnaire-result > * + * {
+    margin-block-start: var(--np-space-3);
+  }
+
+  .np-questionnaire:not([data-started]) > .np-questionnaire-count {
+    block-size: 0;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    visibility: hidden;
+  }
+
+  .np-questionnaire[data-started] > .np-question {
+    margin-block-start: 0;
+    min-block-size: var(--np-questionnaire-height, 0);
+  }
+
+  .np-questionnaire > .np-question[hidden] {
+    display: none;
+  }
+
+  /* Most pages start within a moment, so only the first question shows until then. If a page is late, all of them do. */
+  @media (scripting: enabled) {
+    .np-questionnaire:not([data-started]) > .np-questionnaire-count {
+      animation: np-questionnaire-count 0s 3s backwards;
+    }
+
+    .np-questionnaire:not([data-started]) > .np-question ~ .np-question {
+      animation: np-questionnaire-later 0s 3s backwards;
+    }
+
+    .np-questionnaire:not([data-started]) > .np-questionnaire-buttons {
+      animation: np-questionnaire-buttons 0s 3s backwards;
+    }
+  }
+
+  /* The place of the count is kept, so that nothing moves when it shows. */
+  @keyframes np-questionnaire-count {
+    from {
+      block-size: auto;
+      margin-block-end: var(--np-space-8);
+      padding-block-end: var(--np-space-3);
+      border-block-end-width: var(--np-line-width);
+    }
+  }
+
+  @keyframes np-questionnaire-later {
+    from {
+      block-size: 0;
+      margin-block: 0;
+      overflow: clip;
+      visibility: hidden;
+    }
+  }
+
+  @keyframes np-questionnaire-buttons {
+    from {
+      visibility: hidden;
+    }
+  }
+}

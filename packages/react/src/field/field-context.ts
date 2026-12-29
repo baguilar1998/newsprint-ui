@@ -11,6 +11,12 @@ export interface FieldInfo {
 
 export const FieldContext = createContext<FieldInfo | null>(null);
 
+/** What a Questionnaire found wrong, by the id of a control or by the name of its radios. A field's own error wins. */
+export const FoundErrorsContext = createContext<Record<string, string>>({});
+
+export const foundErrorKey = ({ type, name, id }: { type?: string; name?: string; id: string }) =>
+  type === "radio" ? `radio ${name}` : id;
+
 export interface ControlProps {
   id?: string;
   required?: boolean;

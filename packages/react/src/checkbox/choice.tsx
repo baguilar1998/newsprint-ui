@@ -1,4 +1,7 @@
-import { type ComponentProps, type ReactNode, useId } from "react";
+"use client";
+
+import { type ComponentProps, type ReactNode, useContext, useId } from "react";
+import { FoundErrorsContext } from "../field/field-context.ts";
 import { describe, FieldError, Hint } from "../field/field-parts.tsx";
 import { CheckIcon } from "../icons/index.ts";
 
@@ -7,9 +10,11 @@ export interface ChoiceProps extends ComponentProps<"input"> {
   error?: ReactNode;
 }
 
-export function Choice({ hint, error, className, children, ...props }: ChoiceProps) {
+export function Choice({ hint, error: ownError, className, children, ...props }: ChoiceProps) {
   const ownId = useId();
   const id = props.id ?? ownId;
+  const found = useContext(FoundErrorsContext)[id];
+  const error = ownError || found;
   const describedBy = [describe(id, { hint, error }), props["aria-describedby"]].filter(Boolean).join(" ") || undefined;
 
   return (
