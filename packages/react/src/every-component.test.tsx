@@ -207,6 +207,7 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
       <option>Books</option>
     </Select>
   ),
+  Separator: (props) => <library.Separator {...props} />,
   ShareIcon: (props) => <library.ShareIcon {...props} />,
   SkipLink: (props) => <SkipLink {...props} />,
   TagList: (props) => (

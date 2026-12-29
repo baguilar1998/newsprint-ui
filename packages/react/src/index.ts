@@ -23,6 +23,7 @@ export * from "./poll/index.ts";
 export * from "./pull-quote/index.ts";
 export * from "./radio-group/index.ts";
 export * from "./select/index.ts";
+export * from "./separator/index.ts";
 export * from "./site-footer/index.ts";
 export * from "./site-header/index.ts";
 export * from "./skeleton/index.ts";

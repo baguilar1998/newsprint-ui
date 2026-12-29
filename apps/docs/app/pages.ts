@@ -28,6 +28,7 @@ const groups: PageGroup[] = [
       { slug: "heading", name: "Heading", words: "title headline" },
       { slug: "text", name: "Text", words: "paragraph caption" },
       { slug: "text-link", name: "Text link", words: "anchor" },
+      { slug: "separator", name: "Separator", words: "divider hr horizontal rule line break dinkus" },
       { slug: "tag-list", name: "Tag list", words: "topics filters chips" },
       { slug: "notice", name: "Notice", words: "alert message banner toast error success" },
       { slug: "skeleton", name: "Skeleton", words: "loading placeholder shimmer spinner suspense" },

@@ -1,0 +1,115 @@
+<Title summary="A thin line, three small squares or a double rule, where space alone is not enough.">Separator</Title>
+
+<Poster art="poster" caption="Working separators, shown larger than life: the double rule, the squares and the thin line." scale={0.75}>
+  <LargeSeparators />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="line" title="Line" option="Separator">
+
+Between two groups of one list or menu. It is as wide as its place, and one pixel high.
+
+</Work>
+
+<Work name="squares" title="Squares" option={'variant="squares"'}>
+
+Where a story changes its subject. They are the same squares as a plain `<hr>` in `ArticleText`.
+
+</Work>
+
+<Work name="double" title="Double rule" option={'variant="double"'}>
+
+A thick and a thin line, as in a newspaper. It starts a part of the page that is unlike the rest, such as the letters.
+
+</Work>
+
+<Work name="details" title="Between details" option={'orientation="vertical"'}>
+
+Between short things on one row. It is as high as the words, and grows with them.
+
+</Work>
+
+<Work name="actions" title="Between buttons" option={'orientation="vertical"'}>
+
+Sets one group of buttons apart from another.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+Inside a block, the line is a darker shade of its colour. The squares and the double rule take the colour of the text.
+
+</Work>
+
+</Gallery>
+
+## Light and dark
+
+<LightAndDark />
+
+<Section title="When to use it">
+
+- Try space first. A heading with room above it already starts a new part, and needs no line.
+- Use the thin line when two groups of one list would look like a single group with a gap in it.
+- Use the squares inside a story, where a heading would say too much.
+- Use the double rule once on a page. Twice, and nothing is special.
+- Leave it out of `StoryGrid`, `ArtworkFacts` and `Accordion`. They draw their own lines.
+- Do not put a line under a heading, or lines around something.
+
+</Section>
+
+<Section title="Space around it">
+
+It has no space of its own, so it fits the `gap` of the grid or row that it stands in.
+
+In `ArticleText`, every look has the same space above and below as a break.
+
+A horizontal one is as wide as its place. Between two parts of a page, that is from edge to edge of the screen. To line it up
+with the text, put it in an element that has the side margin.
+
+A vertical one needs a row with a `gap`. To make it as high as the whole row, set `height: auto` and `align-self: stretch` in its
+`style`.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is an `<hr>`, so most screen readers say "separator" or a similar word.
+- If the words are clear without it, add `aria-hidden`. That is so between a date and a reading time, and above a heading.
+- Leave it to be read out when it is the only sign of a new group, or of a break in a story.
+- Never let it be the only thing between two words. Put each in its own element, so that they are not read as one.
+- In a real list, do not put it between two `<li>`. Make two lists, with the separator between them.
+- The thin line is faint on purpose. The order and the space should already show the groups.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<hr>` also work, including `ref`, `className`, `style` and `aria-hidden`. It cannot have children.
+
+A vertical one is a `<span>` with the role of a separator, because an `<hr>` cannot stand in a paragraph.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-separator`, `np-separator-line`, `np-separator-squares`, `np-separator-double` and `np-separator-vertical`.
+
+Every line is a border, so to give one another colour, set `border-color`. The thin line is the theme colour `line`, the double rule
+is `ink`, and the squares are `soft`.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/separator`. To see every state in Storybook, run `pnpm storybook` and open Separator, Every
+State.
+
+</Section>
