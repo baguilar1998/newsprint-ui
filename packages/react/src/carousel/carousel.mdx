@@ -1,0 +1,113 @@
+<Title summary="Pictures or stories on one line, with arrows to move along it. Nothing moves by itself.">Carousel</Title>
+
+<Poster art="poster" caption="A working carousel, one picture at a time. Press an arrow, or push the picture sideways." scale={0.4}>
+  <LargeCarousel />
+</Poster>
+
+<h2 id="options">Options</h2>
+
+<Gallery>
+
+<Work name="views" title="Row" option={'layout="row"'}>
+
+The pictures hang at one height and keep their own shapes, with the next one partly showing. An arrow brings in the ones that did
+not fit, so nobody misses one.
+
+</Work>
+
+<Work name="works" title="Stories and works" option="<StoryTeaser>">
+
+Teasers hang in the same way. Up to four look better in a StoryGrid, where all of them show at once.
+
+</Work>
+
+<Work name="one" title="One at a time" option={'layout="one"'}>
+
+For a photo story in an article. Each picture is shown whole, on wall grey, so tall and wide ones share one place and the arrows
+stay where they are.
+
+</Work>
+
+<Work name="quotes" title="Other words" option="previousText, nextText, countText">
+
+Every word can be replaced. Anything can go inside, such as these quotes from readers.
+
+</Work>
+
+</Gallery>
+
+## Light and dark
+
+<LightAndDark />
+
+<Section title="When to use it">
+
+- Use it for pictures that belong together and have an order: a photo story, the rooms of a show, the details of one work.
+- Use a row for many related works, when they matter less than what is above them.
+- Do not use it for the main news of a front page. Many readers never press the arrow, so what comes later is seen by few.
+- If everything fits on the page, use a `StoryGrid`, or figures under each other. Scrolling down is easier than pressing.
+- Five to ten slides are enough. For more, link to a page with all of them.
+
+</Section>
+
+<Section title="Pictures and writing">
+
+- Give each image its own `width` and `height`. The row is then right before the pictures load.
+- Write a caption for each picture that makes sense alone. Some readers start in the middle.
+- Say what the carousel is in `label`, such as "Views of the show". Do not write the word carousel in it.
+- Pictures are never cropped. In a narrow place, a very wide one gets lower, so that all of it shows.
+- A figure whose picture does not load leaves no gap, and is not counted.
+
+</Section>
+
+<Section title="Where to put it">
+
+A row has the side margin of the page in it, because it scrolls to the edges of the screen. Put it in a `PageSection` with
+`layout="above"`, or straight on the page.
+
+One at a time has no margin, and is as wide as its column. In an `ArticleText` it is as wide as a figure. Do not let it touch the
+edges of the screen: it needs 8px at each side for focus outlines.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is a named group with a real list in it, so screen readers can say how many slides there are and read all of them.
+- Nothing moves by itself, so there is no Pause button.
+- Tab stops at the row, where the arrow keys scroll it, then at each link inside, and then at the arrows.
+- After a press on an arrow, screen readers get the new count, such as "3 to 4 of 8". At an end, the arrow is dimmed but keeps its
+  focus.
+- An arrow slides to the next picture. People who ask for less motion go there at once.
+- Before JavaScript starts, or without it, the row scrolls with a finger, a trackpad or the arrow keys. The buttons show when they
+  work.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<div>` also work, including `ref`, `className` and `style`. Everything you put inside becomes one item of
+the list, and empty places are left out.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-carousel`, `np-carousel-row`, `np-carousel-one`, `np-carousel-list`, `np-carousel-controls` and `np-carousel-count`.
+
+| Variable | Changes |
+|---|---|
+| `--np-carousel-height` | Height of the pictures. In a row it starts as 375px, and 250px on a phone |
+| `--np-story-ratio` | On your own element in a row: its width divided by the height above |
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/carousel`. To see every state in Storybook, run `pnpm storybook` and open Carousel, Every
+State.
+
+</Section>

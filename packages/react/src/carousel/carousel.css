@@ -1,0 +1,148 @@
+@layer newsprint.components {
+  .np-carousel {
+    --np-carousel-edge: max(var(--np-layout-margin), (100cqi - var(--np-layout-max-width)) / 2);
+    min-width: 0;
+    color: var(--np-color-ink);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-base);
+    font-weight: var(--np-weight-text);
+    line-height: var(--np-line-height-base);
+    letter-spacing: normal;
+    overflow-wrap: break-word;
+  }
+
+  /* The room above and below is for focus outlines. */
+  .np-carousel-list {
+    --np-carousel-picture-height: var(--np-carousel-height, calc(1.5 * var(--np-layout-picture-row-height)));
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--np-layout-gutter);
+    margin: calc(-1 * var(--np-space-2)) 0;
+    padding: var(--np-space-2) var(--np-carousel-edge);
+    overflow: auto hidden;
+    scroll-padding-inline: var(--np-carousel-edge);
+    scroll-snap-type: inline proximity;
+    scrollbar-width: none;
+    list-style: none;
+  }
+
+  .np-carousel-list:focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+    outline-offset: calc(-1 * var(--np-focus-width));
+  }
+
+  .np-carousel-list > li {
+    flex: none;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  /* A figure hides itself when its picture is missing. */
+  .np-carousel-list > li:where(:has(> [hidden]:only-child)) {
+    display: none;
+  }
+
+  .np-carousel-list > li > :is(img, video),
+  .np-carousel-list .np-figure :is(img, video, svg):not(figcaption *, button *, .np-icon),
+  .np-carousel-list .np-story-teaser-picture > .np-story-teaser-frame img {
+    display: block;
+    height: var(--np-carousel-picture-height);
+    object-fit: contain;
+    object-position: left bottom;
+  }
+
+  .np-carousel-row > .np-carousel-list:dir(rtl) :is(img, video) {
+    object-position: right bottom;
+  }
+
+  .np-carousel-row > .np-carousel-list > li > * {
+    box-sizing: border-box;
+    width: calc(var(--np-story-ratio, 1) * var(--np-carousel-picture-height));
+    min-width: min(10.75rem, 100cqi - 2 * var(--np-carousel-edge));
+    max-width: calc(100cqi - 2 * var(--np-carousel-edge));
+  }
+
+  .np-carousel-row > .np-carousel-list > li > .np-figure {
+    width: min-content;
+  }
+
+  .np-carousel-row > .np-carousel-list > li > :is(img, video),
+  .np-carousel-row .np-figure :is(img, video, svg):not(figcaption *, button *, .np-icon) {
+    width: auto;
+    min-width: 0;
+    max-width: calc(100cqi - 2 * var(--np-carousel-edge));
+  }
+
+  /* The room at the sides is for focus outlines too. */
+  .np-carousel-one > .np-carousel-list {
+    --np-carousel-picture-height: var(--np-carousel-height, min(100cqi / 1.5, 80svh));
+    margin-inline: calc(-1 * var(--np-space-2));
+    padding-inline: var(--np-space-2);
+    scroll-padding-inline: var(--np-space-2);
+    scroll-snap-type: inline mandatory;
+  }
+
+  .np-carousel-one > .np-carousel-list > li {
+    width: 100%;
+    scroll-snap-stop: always;
+  }
+
+  .np-carousel-one > .np-carousel-list > li > :is(img, video),
+  .np-carousel-one .np-figure :is(img, video, svg):not(figcaption *, button *, .np-icon),
+  .np-carousel-one .np-story-teaser-picture > .np-story-teaser-frame img {
+    width: 100%;
+    background-color: var(--np-color-wall);
+    object-position: center;
+  }
+
+  /* Browsers leave a link half out of sight when Tab moves to it. This brings its slide in, unless a mouse is scrolling. */
+  .np-carousel-row > .np-carousel-list:has(:focus-visible):not(:hover) {
+    scroll-snap-type: inline mandatory;
+  }
+
+  .np-carousel-row > .np-carousel-list:has(:focus-visible):not(:hover) > li:not(:focus-within) {
+    scroll-snap-align: none;
+  }
+
+  .np-carousel-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--np-space-2);
+    margin-block-start: var(--np-space-4);
+  }
+
+  .np-carousel-row > .np-carousel-controls {
+    padding-inline: var(--np-carousel-edge);
+  }
+
+  .np-carousel-controls[hidden] {
+    display: none;
+  }
+
+  .np-carousel-controls:not([data-ready]) {
+    visibility: hidden;
+  }
+
+  .np-carousel-controls svg:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  /* Not on the count, so that it lines up with the arrows when it goes below them. */
+  .np-carousel-controls > .np-icon-button:last-of-type {
+    margin-inline-end: var(--np-space-2);
+  }
+
+  .np-carousel-count {
+    min-width: 0;
+    color: var(--np-color-soft);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  @container np-layout (max-width: 53.75rem) {
+    .np-carousel-row > .np-carousel-list {
+      --np-carousel-picture-height: var(--np-carousel-height, var(--np-layout-picture-row-height));
+    }
+  }
+}

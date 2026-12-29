@@ -69,6 +69,7 @@ const groups: PageGroup[] = [
     pages: [
       { slug: "story-teaser", name: "Story teaser", words: "card" },
       { slug: "story-grid", name: "Story grid", words: "cards gallery" },
+      { slug: "carousel", name: "Carousel", words: "slider slideshow gallery scroller swipe photo story" },
       { slug: "page-section", name: "Page section", words: "layout" },
       { slug: "breadcrumbs", name: "Breadcrumbs", words: "trail navigation" },
       { slug: "pagination", name: "Pagination", words: "pager next previous page numbers navigation" },
