@@ -1,5 +1,39 @@
 # newsprint-ui
 
+## 0.3.0
+
+### Minor Changes
+
+- [#22](https://github.com/baguilar1998/newsprint-ui/pull/22) [`3707980`](https://github.com/baguilar1998/newsprint-ui/commit/370798003313b48535c9b9ac2983ad9becae4ccd) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Add Avatar, for the face of an author, an artist or a commenter. Without a picture, or when it cannot load, it shows the initials of
+  the name. Byline can show one or several beside the names with `avatars`.
+
+- [#19](https://github.com/baguilar1998/newsprint-ui/pull/19) [`d5ca7d2`](https://github.com/baguilar1998/newsprint-ui/commit/d5ca7d25e0fb0aa236151149d372d631d12e897b) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Add Card, for one thing that is not a story, such as a ticket, a workshop, a newsletter or an author. It is a flat area of wall grey
+  or a block colour, with a title, a picture that reaches its edges, and buttons that line up in a row of cards. In a `StoryGrid` with
+  `layout="list"`, a card has no line above it. For stories, keep using `StoryTeaser`.
+
+- [#16](https://github.com/baguilar1998/newsprint-ui/pull/16) [`02f5267`](https://github.com/baguilar1998/newsprint-ui/commit/02f5267ef670b68a3f64449a9894c28ee197c0f6) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Add Carousel, for pictures or stories on one line with arrows to move along it. A row hangs them at one height with the next one
+  partly showing, and `layout="one"` shows one at a time. It scrolls with a finger, a trackpad or the keyboard, and nothing moves
+  by itself.
+
+- [#21](https://github.com/baguilar1998/newsprint-ui/pull/21) [`b0f3c1c`](https://github.com/baguilar1998/newsprint-ui/commit/b0f3c1c148d4878c9dc009927bb76961e3d8d3a3) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Add Drawer, for a menu, filters or a list that slides in from a side of the window. It works like a Dialog, keeps a strip of the page
+  in sight, and closes when a reader follows a link in it. Links in a `<nav>` become large rows, and `DialogActions` stands at the bottom.
+
+- [#20](https://github.com/baguilar1998/newsprint-ui/pull/20) [`37f75cd`](https://github.com/baguilar1998/newsprint-ui/commit/37f75cd61ed83e4ac95b46b26458858a2392c43d) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Add Poll, for one question inside a story. Readers choose an answer and vote, and the results take the place of the question as flat
+  bars with percentages. It waits for your server, says when a vote was not sent, and can be closed. Before JavaScript starts it is a
+  normal form.
+
+- [#24](https://github.com/baguilar1998/newsprint-ui/pull/24) [`7e9065d`](https://github.com/baguilar1998/newsprint-ui/commit/7e9065d74494f80ed597bd041a51531dae53bf4a) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Add Questionnaire, for a few questions that show one at a time and end in a thank-you or a result. It is made from the fields you
+  already use, checks each answer before the next question, and keeps all of them in one real form. A question can depend on an answer
+  before it, and without JavaScript all questions show as one form.
+
+- [#18](https://github.com/baguilar1998/newsprint-ui/pull/18) [`597a339`](https://github.com/baguilar1998/newsprint-ui/commit/597a3393d34c243c84089556bb200e13479afefa) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Add Separator, for a line between two groups, three small squares where a story changes its subject, or a double rule above a new
+  part of a page. `orientation="vertical"` stands between short things on one row. A plain `<hr>` in ArticleText looks the same as
+  before.
+
+- [#23](https://github.com/baguilar1998/newsprint-ui/pull/23) [`5db50e3`](https://github.com/baguilar1998/newsprint-ui/commit/5db50e345337d2879bcb5e9b2f7105bd818b5ee8) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Add Spinner, for a wait when you do not know what shape will come, such as a search or a picture that is being prepared. Beside
+  words, four flat shapes turn into a new picture every second. With `variant="print"`, a bar prints a small picture one colour at a
+  time. Screen readers hear its words once, and it stands still for people who ask for less motion.
+
 ## 0.2.0
 
 ### Minor Changes
