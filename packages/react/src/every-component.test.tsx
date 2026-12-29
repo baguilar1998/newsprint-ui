@@ -193,6 +193,7 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
   ),
   ShareIcon: (props) => <library.ShareIcon {...props} />,
   SkipLink: (props) => <SkipLink {...props} />,
+  Spinner: (props) => <library.Spinner {...props} />,
   TagList: (props) => (
     <TagList {...props}>
       <TextLink href="#ink">Ink</TextLink>

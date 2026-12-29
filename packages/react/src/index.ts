@@ -24,6 +24,7 @@ export * from "./site-footer/index.ts";
 export * from "./site-header/index.ts";
 export * from "./skeleton/index.ts";
 export * from "./skip-link/index.ts";
+export * from "./spinner/index.ts";
 export * from "./story-grid/index.ts";
 export * from "./story-label/index.ts";
 export * from "./story-teaser/index.ts";
