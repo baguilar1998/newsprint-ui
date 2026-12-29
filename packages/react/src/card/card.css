@@ -1,0 +1,156 @@
+@layer newsprint.components {
+  .np-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    box-sizing: border-box;
+    min-width: 0;
+    border-radius: var(--np-corner);
+    outline: 1px solid transparent;
+    outline-offset: -1px;
+    color: var(--np-color-ink);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-base);
+    font-weight: var(--np-weight-text);
+    line-height: var(--np-line-height-base);
+    letter-spacing: normal;
+    overflow: clip;
+    overflow-wrap: anywhere;
+  }
+
+  .np-card:not([data-np-block]) {
+    background-color: var(--np-color-wall);
+  }
+
+  /* The card is wall grey itself, so what is wall grey inside it, such as a quiet button, takes the colour of the page. */
+  .np-card-columns {
+    --np-color-wall: var(--np-color-page);
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .np-card-picture {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .np-card-picture img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+  }
+
+  .np-card-words {
+    display: flex;
+    flex-direction: column;
+    grid-area: -2 / -2;
+    min-width: 0;
+    padding: var(--np-space-6);
+  }
+
+  /* On a block the card is white, so they trade places. */
+  [data-np-block] .np-card:not([data-np-block]) > .np-card-columns {
+    --np-color-wall: var(--np-light-wall);
+    --np-button-quiet: initial;
+  }
+
+  .np-card-details,
+  .np-card-text,
+  .np-card-actions {
+    position: relative;
+  }
+
+  .np-card-details {
+    margin-block-start: var(--np-space-2);
+    color: var(--np-color-soft);
+  }
+
+  .np-card-text {
+    max-width: var(--np-layout-article-width);
+    margin-block-start: var(--np-space-3);
+    font-family: var(--np-font-reading);
+    font-size: var(--np-text-reading);
+    line-height: var(--np-line-height-reading);
+    text-wrap: pretty;
+  }
+
+  .np-card-details > p,
+  .np-card-text > * {
+    margin-block: 0;
+  }
+
+  .np-card-text > * + * {
+    margin-block-start: var(--np-space-3);
+  }
+
+  .np-card-text > :is(ul, ol):not([class^="np-"]) {
+    padding-inline-start: 1.2em;
+  }
+
+  .np-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--np-space-2);
+    margin-block-start: auto;
+    padding-block-start: var(--np-space-6);
+  }
+
+  .np-card-words > :is(.np-card-details, .np-card-text, .np-card-actions):empty {
+    display: none;
+  }
+
+  :where(.np-card-details, .np-card-text)
+    a:where(:not([class^="np-"], :is(.np-card-details, .np-card-text) [class^="np-"] *)) {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--np-link-line-color, currentColor);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-color: currentColor;
+        text-decoration-thickness: 2px;
+      }
+    }
+
+    &:active {
+      text-decoration-color: currentColor;
+      text-decoration-thickness: var(--np-line-current-width);
+    }
+
+    &:focus-visible {
+      outline: var(--np-focus-width) solid var(--np-color-focus);
+    }
+  }
+
+  /* The title's link covers the card. What comes after it lies on top, so its words, links and buttons still work. */
+  .np-card-words > .np-heading:has(> a:not(.np-link):only-child) {
+    position: static;
+  }
+
+  .np-card-words > .np-heading > a:not(.np-link):only-child::after {
+    inset: 0;
+    height: auto;
+    translate: none;
+  }
+
+  /* No gap, so the outline does not touch the words below. */
+  .np-card-words > .np-heading a:not(.np-link):focus-visible {
+    outline-offset: 0;
+  }
+
+  @container np-layout (min-width: 32rem) {
+    .np-card-columns:has(> .np-card-picture:not([hidden])) {
+      grid-template-rows: auto;
+      grid-template-columns: min(40%, 20rem) minmax(0, 1fr);
+    }
+
+    .np-card-picture :is(img, .np-skeleton-picture) {
+      min-height: 100%;
+      object-fit: cover;
+    }
+  }
+}

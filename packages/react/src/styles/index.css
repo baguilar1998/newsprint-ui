@@ -28,6 +28,7 @@
 @import "../figure/figure.css";
 @import "../story-teaser/story-teaser.css";
 @import "../story-grid/story-grid.css";
+@import "../card/card.css";
 @import "../carousel/carousel.css";
 @import "../breadcrumbs/breadcrumbs.css";
 @import "../pagination/pagination.css";

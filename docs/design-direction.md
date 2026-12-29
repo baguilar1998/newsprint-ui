@@ -257,6 +257,10 @@ These are not in the mockup. Brian judges each one when it is first built.
 - Dialog, tabs and accordion. Built without a mockup: a flat grey behind the dialog, a 3px line under the chosen tab, and thin lines
   between the accordion's parts. On 26 December 2026 Brian asked for movement in the dialog and the accordion, and for one line
   under every tab.
+- Card. Asked for by Brian on 29 December 2026 and built without a mockup: a flat, square area of wall grey or one block colour, for
+  one thing that is not a story, such as a ticket. A picture reaches its edges, and may be cropped when it stands beside the words.
+  Quiet buttons on it are page coloured. On a block the card is white, and its quiet buttons are wall grey. Stories stay without a
+  box, in a story teaser. Brian has not judged it yet.
 - Pagination and the calendar of a date. Asked for by Brian on 26 December 2026 and built without a mockup: a 3px line under the
   current page, no boxes, and a faint arrow at the ends. Brian has not judged them yet.
 - Skeleton. Asked for by Brian on 28 December 2026 and built without a mockup: words are flat bars in the line colour, pictures are wall
