@@ -1,0 +1,156 @@
+<Title summary="Flat shapes that keep making new pictures, for a wait when nobody knows what shape will come.">Spinner</Title>
+
+<Poster art="poster" caption="Two working spinners, shown larger than life. Pause stops every spinner on this page." scale={0.5}>
+  <LargeSpinner />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="line" title="Shapes" option="loadingText">
+
+A plain spinner stands beside its words, and is as high as the line of text it is in. Say what is happening.
+
+</Work>
+
+<Work name="print" title="Print" option={'variant="print"'}>
+
+For the place where a picture or a part of the page will be. A bar prints a small picture, one colour at a time, then starts the
+next one.
+
+</Work>
+
+<Work name="category" title="Colour" option="block">
+
+The bright colour is the theme's block colour. Give it the colour of the category that is loading.
+
+</Work>
+
+<Work name="picture" title="Without words" option="hideText">
+
+Only screen readers get the words, and people who ask for less motion see them too. Use it when the place around it already says
+what is coming.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+Inside a block, the bright colour becomes white.
+
+</Work>
+
+</Gallery>
+
+## Light and dark
+
+<LightAndDark />
+
+<Section title="When to use it">
+
+Three things say that something is loading. Choose by what you know:
+
+| You know | Use |
+|---|---|
+| The shape of what will come, such as a list of stories | Skeleton |
+| Which button was pressed, such as Save or Send | `loading` on the Button |
+| Neither, such as a search, a picture being prepared, or a part of a page that can be anything | Spinner |
+
+- Use one for each wait. Do not put a spinner in a skeleton or a button, and keep to one on a page where you can.
+- Use it for waits of about one to ten seconds. For a longer wait, say how far it is, and give people a way to stop it.
+- Put it where the result will come, not over the whole page.
+- If loading fails, put a Notice in its place.
+
+</Section>
+
+<Section title="Writing">
+
+- Say what is happening: "Searching the archive…", not "Please wait".
+- Keep it to about four words, in sentence case, and end with "…".
+
+</Section>
+
+<Section title="With Suspense">
+
+Put it in the `fallback`. React takes it away when the content is there.
+
+```tsx
+import { Suspense } from "react";
+
+<Suspense fallback={<Spinner loadingText="Looking for shows…" />}>
+  <Shows />
+</Suspense>
+```
+
+Without Suspense, choose between the two yourself: `isLoading ? <Spinner /> : <Shows />`.
+
+</Section>
+
+<Section title="Short waits">
+
+For the first 300 milliseconds the place is kept free, but nothing shows. So when the content comes quickly, nothing flashes. This
+is done in CSS, so it also works in HTML from the server, and it moves before JavaScript starts.
+
+To wait longer, set `--np-spinner-delay` on the page or on one part of it:
+
+```css
+:root {
+  --np-spinner-delay: 600ms;
+}
+```
+
+Screen readers are still told after 300 milliseconds.
+
+</Section>
+
+<Section title="Size">
+
+The shapes follow the text around them, and a print is 96px. For another size, set `--np-spinner-size`:
+
+```tsx
+<Spinner style={{ "--np-spinner-size": "4rem" }} />
+```
+
+Below about 48px a print is hard to see, so use the shapes there.
+
+</Section>
+
+<Section title="Accessibility">
+
+- Screen readers hear the words once, when the reader pauses, and nothing when the wait is shorter than 300 milliseconds. The
+  shapes are hidden from them.
+- People who ask for less motion see one finished picture that stands still, always with its words.
+- Nothing flashes. The bar passes less than once a second.
+- It moves until loading ends, and has no Pause button. If people can read or use the rest of the page for more than five seconds
+  while it moves, WCAG 2.2.2 asks for a way to stop it. A Cancel button that ends the wait does that.
+- Do not put it in a heading. Screen readers would find a heading that is empty at first, and then says that something is loading.
+- It does not move focus. If the result replaces what people were using, move focus yourself.
+- Nothing is said when loading ends. If that matters, say what came in a Notice, such as "12 prints found".
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<span>` also work, including `ref`, `className` and `style`. It cannot have children.
+
+<Props />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-spinner`, `np-spinner-art` and `np-spinner-words`.
+
+The shapes use the theme colours `ink`, `line` and `block`. For other colours, set `fill` on `np-spinner-ink`, `np-spinner-line`
+and `np-spinner-block`.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/spinner`. To see every state in Storybook, run `pnpm storybook` and open Spinner, Every
+State.
+
+</Section>

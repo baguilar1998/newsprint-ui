@@ -197,9 +197,12 @@ Asked for by Brian on 26 December 2026. Components stand still, apart from these
 - **Button** can draw its hover line in 200ms.
 - **Carousel** slides to the next pictures when an arrow is pressed, at the speed of the browser. It never moves by itself.
 - **Skeleton** fades to 40% and back every 2 seconds, until the content is there. Asked for by Brian on 28 December 2026.
+- **Spinner** makes a picture until the content is there. Beside words, four quarter discs turn into a new picture every
+  second. In a larger place, a bar pulls three flat colours over a small print, wipes it away and starts the next one, with one
+  pull every 1.25 seconds. Nothing fades or flashes. Asked for by Brian on 29 December 2026.
 
-Movement shows where something came from. It never delays a press or decorates, and only the
-skeleton repeats. People who ask for less motion get none.
+Movement shows where something came from, or that work is going on. It never delays a press or decorates, and only the
+skeleton and the spinner repeat. People who ask for less motion get none.
 
 ## Lists that open
 
@@ -281,6 +284,11 @@ These are not in the mockup. Brian judges each one when it is first built.
   lines, and buttons stand at the bottom. Brian has not judged it yet.
 - Skeleton. Asked for by Brian on 28 December 2026 and built without a mockup: words are flat bars in the line colour, pictures are wall
   grey in their own shape. Approved by Brian the same day, with the pulse.
+- Spinner. Asked for by Brian on 29 December 2026, "make it artistic", and built without a mockup: flat shapes in ink, the line colour
+  and one block colour, with words beside or below them. Brian has not judged it yet. It uses the bright colour outside a block with
+  text, and this is why: it is the site's own block colour, or the colour of the category that is loading, so it keeps its one
+  meaning. It is small, there is one on a page, and it goes when the content comes. It never has to be seen to understand the page,
+  because the words say the same. On a block, white takes its place.
 - Carousel. Asked for by Brian on 29 December 2026 and built without a mockup: a row at one height, 375px on desktop, that scrolls to
   the edges of the screen, or one picture at a time on wall grey. Two square arrows and a count stand below, at the left. Approved
   by Brian the same day.

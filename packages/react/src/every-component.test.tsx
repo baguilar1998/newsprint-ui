@@ -221,6 +221,7 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
   Separator: (props) => <library.Separator {...props} />,
   ShareIcon: (props) => <library.ShareIcon {...props} />,
   SkipLink: (props) => <SkipLink {...props} />,
+  Spinner: (props) => <library.Spinner {...props} />,
   TagList: (props) => (
     <TagList {...props}>
       <TextLink href="#ink">Ink</TextLink>

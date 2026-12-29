@@ -1,0 +1,272 @@
+@layer newsprint.components {
+  .np-spinner {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    max-width: 100%;
+    color: var(--np-color-ink);
+    font-family: var(--np-font-control);
+    line-height: var(--np-line-height-base);
+    letter-spacing: normal;
+    vertical-align: top;
+  }
+
+  /* Not the whole spinner: its status must be there before its words come. */
+  .np-spinner-art,
+  .np-spinner-words {
+    animation: np-spinner-appear 1ms var(--np-spinner-delay, 300ms) backwards;
+  }
+
+  .np-spinner-with-print {
+    flex-direction: column;
+    align-items: start;
+    gap: var(--np-space-3);
+  }
+
+  .np-spinner-art {
+    position: relative;
+    flex: none;
+    inline-size: var(--np-spinner-size, 1lh);
+    max-inline-size: 100%;
+    aspect-ratio: 1;
+  }
+
+  .np-spinner-with-print > .np-spinner-art {
+    overflow: clip;
+    inline-size: var(--np-spinner-size, var(--np-space-24));
+  }
+
+  .np-spinner-art svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .np-spinner-words {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .np-spinner-ink {
+    fill: var(--np-color-ink);
+  }
+
+  .np-spinner-line {
+    fill: var(--np-color-line);
+  }
+
+  .np-spinner-block {
+    fill: var(--np-color-block);
+  }
+
+  [data-np-block] .np-spinner-block {
+    fill: var(--np-color-page);
+  }
+
+  /* Standing still, the shapes are an hourglass. */
+  .np-spinner-top {
+    transform: rotate(90deg);
+    transform-origin: 25px 25px;
+  }
+
+  .np-spinner-bottom {
+    transform: rotate(180deg);
+    transform-origin: 25px 75px;
+  }
+
+  .np-spinner-print {
+    position: absolute;
+    inset: 0;
+  }
+
+  .np-spinner-print + .np-spinner-print {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .np-spinner-art > .np-spinner-bar {
+    transform: translateX(95%);
+  }
+
+  @keyframes np-spinner-appear {
+    from {
+      visibility: hidden;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .np-spinner-words-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .np-spinner-art * {
+      animation: 5s cubic-bezier(0.7, 0, 0.2, 1) var(--np-spinner-delay, 300ms) infinite backwards;
+    }
+
+    .np-spinner-art .np-spinner-top {
+      animation-name: np-spinner-top;
+    }
+
+    .np-spinner-art .np-spinner-bottom {
+      animation-name: np-spinner-bottom;
+    }
+
+    .np-spinner-art .np-spinner-bar {
+      animation-name: np-spinner-bar;
+    }
+
+    .np-spinner-art :is(.np-spinner-print, .np-spinner-print > svg) {
+      animation-duration: 10s;
+    }
+
+    .np-spinner-art .np-spinner-print {
+      animation-name: np-spinner-print;
+    }
+
+    .np-spinner-art .np-spinner-first {
+      animation-name: np-spinner-first;
+    }
+
+    .np-spinner-art .np-spinner-second {
+      animation-name: np-spinner-second;
+    }
+
+    .np-spinner-art .np-spinner-third {
+      animation-name: np-spinner-third;
+    }
+
+    .np-spinner-print + .np-spinner-print,
+    .np-spinner-print + .np-spinner-print > svg {
+      animation-delay: calc(var(--np-spinner-delay, 300ms) + 5s);
+    }
+  }
+
+  /* A disc, two hills, an hourglass, a star, a butterfly, and the disc again. */
+  @keyframes np-spinner-top {
+    0%,
+    20% {
+      transform: rotate(180deg);
+    }
+    35%,
+    40% {
+      transform: rotate(90deg);
+    }
+    55%,
+    60% {
+      transform: rotate(0deg);
+    }
+    75%,
+    80% {
+      transform: rotate(-90deg);
+    }
+    95%,
+    100% {
+      transform: rotate(-180deg);
+    }
+  }
+
+  @keyframes np-spinner-bottom {
+    0%,
+    3% {
+      transform: rotate(90deg);
+    }
+    18%,
+    43% {
+      transform: rotate(180deg);
+    }
+    58%,
+    63% {
+      transform: rotate(270deg);
+    }
+    78%,
+    83% {
+      transform: rotate(360deg);
+    }
+    98%,
+    100% {
+      transform: rotate(450deg);
+    }
+  }
+
+  /* The bar lays down one colour with each pull, and wipes the print away with the fourth. */
+  @keyframes np-spinner-bar {
+    0%,
+    2%,
+    44%,
+    50%,
+    100% {
+      transform: translateX(0);
+    }
+    20%,
+    26%,
+    68%,
+    82% {
+      transform: translateX(95%);
+    }
+  }
+
+  @keyframes np-spinner-first {
+    0%,
+    1% {
+      clip-path: inset(0 100% 0 0);
+    }
+    10%,
+    100% {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes np-spinner-second {
+    0%,
+    13% {
+      clip-path: inset(0 0 0 100%);
+    }
+    22%,
+    100% {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes np-spinner-third {
+    0%,
+    25% {
+      clip-path: inset(0 100% 0 0);
+    }
+    34%,
+    100% {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes np-spinner-print {
+    0%,
+    41% {
+      clip-path: inset(0);
+    }
+    50%,
+    100% {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .np-spinner-ink {
+      fill: CanvasText;
+    }
+
+    .np-spinner-line {
+      fill: GrayText;
+    }
+
+    .np-spinner-art .np-spinner-block {
+      fill: Highlight;
+    }
+  }
+}
