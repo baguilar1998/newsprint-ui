@@ -49,6 +49,7 @@ const groups: PageGroup[] = [
     name: "Pop-ups and sections",
     pages: [
       { slug: "dialog", name: "Dialog", words: "modal pop-up overlay" },
+      { slug: "drawer", name: "Drawer", words: "side panel sheet sidebar menu hamburger filters overlay" },
       { slug: "accordion", name: "Accordion", words: "collapse disclosure expand faq" },
       { slug: "tabs", name: "Tabs", words: "tab panel" },
     ],

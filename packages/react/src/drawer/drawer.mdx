@@ -1,0 +1,148 @@
+<Title summary="Slides in from a side of the window with a menu, filters or a list, and leaves the page behind it in sight.">Drawer</Title>
+
+<Poster art="poster" caption="A working drawer. Press the button to slide it out from behind the edge of the screen.">
+  <LargeDrawer />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="menu" title="The menu of a site" option="<SiteHeader>, <nav>">
+
+The most important links stay in the header, and the button opens all of them. Put your links in a `<nav>`, and they become large
+rows. A second list in it is smaller. The current page has a line.
+
+</Work>
+
+<Work name="filters" title="Filters" option="DialogActions">
+
+Put your form inside, and the buttons in `DialogActions` at the end of it. They stay at the bottom of the window. The choices are
+still there when it opens again.
+
+</Work>
+
+<Work name="contents" title="From the other side" option={'side="start"'}>
+
+It comes from the end of the line, which is the right in English. Use `start` when its button is on the left. An `<ol>` in a
+`<nav>` has numbers, for the parts of a long story.
+
+</Work>
+
+<Work name="saved-stories" title="A list of stories" option="children">
+
+Anything can go inside. The words scroll, and the title and the close button stay where they are.
+
+</Work>
+
+<Work name="other-language" title="Other languages" option="closeText">
+
+In a language that is read from right to left, the sides change place.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+A drawer has the colours of the page, also when it is written inside a block. Give it its own `data-np-block` to colour all of it.
+
+</Work>
+
+</Gallery>
+
+## Light and dark
+
+<LightAndDark />
+
+<Section title="When to use it">
+
+- Use it for something next to the page, that readers open, use and leave: a menu, filters, the parts of a long story, saved stories.
+- For a question or one short task, such as sharing or deleting, use a [Dialog](/components/dialog).
+- For three or four links, use the site header alone. Readers use links less when they cannot see them.
+- For filters on a wide screen, first see if they fit beside the works, where the results change in sight.
+- For more detail in the same place, use an [Accordion](/components/accordion).
+- Don't open a second drawer or a dialog from a drawer if you can avoid it.
+- Put it anywhere in your page, but not inside another form.
+
+</Section>
+
+<Section title="Links inside">
+
+A drawer closes when a reader follows a link in it, also with the `Link` of Next.js or React Router.
+
+- A link to a place on the same page, such as `#wave`, closes it and goes there. The next Tab goes on from that place.
+- It stays open for a link that opens a new tab or downloads a file.
+- To keep it open for another link, call `event.stopPropagation()` in the `onClick` of that link.
+
+</Section>
+
+<Section title="Opening and closing">
+
+It works like a [Dialog](/components/dialog): give it `open` and `onClose`, or give it a ref and call the browser's own
+`showModal()` and `close()`. Escape, the close button and a click on the page behind close it. `closedby` and `onCancel` can refuse.
+
+```tsx
+const menu = useRef<HTMLDialogElement>(null);
+
+<Button onClick={() => menu.current?.showModal()}>Menu</Button>
+<Drawer ref={menu} title="Menu">
+  …
+</Drawer>
+```
+
+</Section>
+
+<Section title="Writing">
+
+- **Title:** use the same words as the button that opens it: "Menu", "Filters", "In this story".
+- **Button:** a word is clearer than an icon with three lines.
+- **Main button of filters:** say what comes next, such as "Show 24 works". Not "Apply".
+- Use sentence case.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is the browser's own `<dialog>`. The page behind it cannot be reached or scrolled while it is open.
+- Focus starts on the title. After closing, it goes back to the button that opened it, unless a link went to another place on the page.
+- Tab moves through the drawer only. Escape closes it, and there is always a close button with a name.
+- Give a `<nav>` its own name in `aria-label`, because the header has one too.
+- At least 44px of the page stays in sight on a phone, so there is always a place to press outside. With text twice as large on the
+  narrowest phone, it is 48px.
+- It slides in in a quarter of a second, and closes at once. For people who ask for less motion, it opens at once too.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<dialog>` also work, including `ref`, `className`, `onClose` and `onCancel`.
+
+<Props />
+
+`closeText` starts as "Close", and `closedby` as "any". `DialogActions` is described with [Dialog](/components/dialog).
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-drawer`, and `np-drawer-start` for the other side.
+
+| Variable | Changes |
+|---|---|
+| `--np-drawer-width` | Its width, 25rem at the start. On a phone, a strip of the page always stays in sight |
+| `--np-dialog-background` | Its colour, also behind the title and buttons while the words scroll |
+
+A drawer is made from a Dialog, so it also has the class `np-dialog`, and its parts have the names of a Dialog's parts, such as
+`np-dialog-title`. A rule of your own for `.np-dialog` reaches drawers too. For dialogs only, write `.np-dialog:not(.np-drawer)`.
+
+A link in a `<nav>` with a class that starts with `np-` keeps its own look.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/drawer`. To see every state in Storybook, run `pnpm storybook` and open Drawer, Every
+State.
+
+</Section>
