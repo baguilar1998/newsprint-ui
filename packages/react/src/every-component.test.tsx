@@ -100,6 +100,11 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
       <svg aria-hidden="true" />
     </library.Figure>
   ),
+  Footnote: (props) => (
+    <library.Footnote number={1} {...props}>
+      Made in Berlin.
+    </library.Footnote>
+  ),
   PageSection: (props) => <library.PageSection title="More stories" {...props} />,
   Pagination: (props) => <library.Pagination current={2} total={10} linkTo={(page) => `#page-${page}`} {...props} />,
   Poll: (props) => (
@@ -111,6 +116,11 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
       ]}
       {...props}
     />
+  ),
+  Popover: (props) => (
+    <library.Popover id="share" label="Share this story" {...props}>
+      Copy the link.
+    </library.Popover>
   ),
   PullQuote: (props) => <library.PullQuote {...props}>The blue made the distance possible.</library.PullQuote>,
   Questionnaire: (props) => (

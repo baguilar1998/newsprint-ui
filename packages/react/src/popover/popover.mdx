@@ -1,0 +1,171 @@
+<Title summary="Opens a small panel beside the button that was pressed: a few links, a source, or the meaning of a word.">Popover</Title>
+
+<Poster art="poster" caption="A working Popover. Press the button to read the label beside the picture.">
+  <LargePopover />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="share" title="Ways to share" option="popoverTarget">
+
+Give the popover an `id`, and any button the same words in `popoverTarget`. Links and buttons in a `<ul>` become rows.
+
+</Work>
+
+<Work name="account" title="An account" option="actions">
+
+A few links behind one button in the site header. It lines up with the end of a button at the end of the page.
+
+</Work>
+
+<Work name="explain" title="A short explanation" option="children">
+
+A few words that not everyone needs. They stand beside the question, and the form does not get longer.
+
+</Work>
+
+<Work name="footnote" title="A footnote" option="<Footnote number>">
+
+A source or a remark, inside a sentence. You give the number. On paper, the note stands in brackets after it.
+
+</Work>
+
+<Work name="word" title="A hard word" option="<Footnote word>">
+
+The word stays part of the sentence, with a dotted line under it.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+The panel is white, like the buttons on a block.
+
+</Work>
+
+<Work name="other-language" title="Other languages" option="label">
+
+`label` is what a screen reader says before the number. In a language that is read from right to left, the panel opens from the
+right.
+
+</Work>
+
+</Gallery>
+
+## Light and dark
+
+<LightAndDark />
+
+<Section title="When to use it">
+
+- Use it in place of the tooltip and the menu of other libraries. Tooltips need a mouse, so people with a phone or a keyboard miss
+  them.
+- Use `Popover` for a few links or one short text beside a button, and `Footnote` for a note inside a sentence.
+- Don't put anything in it that every reader needs. Write that on the page.
+- For a question, a form or a longer text, use a [Dialog](/components/dialog).
+- For the whole menu of a site, use a [Drawer](/components/drawer).
+- To choose one value in a form, use a [Select](/components/select). To say what goes in a field, use the hint of a
+  [Field](/components/field).
+- An [Icon button](/components/icon-button) already shows its name when a mouse rests on it.
+
+</Section>
+
+<Section title="Opening and closing">
+
+It is the browser's own popover, so it needs no state and also opens before JavaScript starts. Escape, a press outside and a second
+press on the button close it. It never opens because a mouse passes over it.
+
+```tsx
+<Button popoverTarget="share">Share</Button>
+<Popover id="share" label="Share this story">
+  …
+</Popover>
+```
+
+- Put the popover directly after its button, but not inside a `<p>`. Every popover on a page needs its own `id`.
+- `Button`, `IconButton` and your own `<button>` can open it. For the look of a link, use `<Button variant="text">`.
+- It closes when a reader follows a link in it, also with the `Link` of Next.js or React Router. It stays open for a link that opens
+  a new tab, and for a button, such as "Copy the link".
+- For a button inside that closes it, add `popoverTarget` with the same `id`, and `popoverTargetAction="hide"`.
+- From your own code, use a ref and the browser's `showPopover()` and `hidePopover()`. `onToggle` says when it opened or closed.
+
+</Section>
+
+<Section title="Footnotes">
+
+```tsx
+<p>
+  It was made in Berlin<Footnote number={1}>Bartoll, 2008.</Footnote> by accident.
+</p>
+```
+
+- Write the number yourself. It is then the same on the server, on paper and in a letter from a reader.
+- Put it straight after the word or the full stop, with no space before it.
+- Use words, links, `<em>` and `<cite>` in a note. Paragraphs, lists and pictures are not allowed inside a paragraph.
+- Keep a note to one or two sentences. Longer ones belong in the story.
+- Explain a word the first time you use it, and not again.
+- Someone who copies the sentence gets the word or the number, and not the note.
+
+</Section>
+
+<Section title="Writing">
+
+- **Button:** say what is in the popover: "Share", "Why do we ask?". Not "More".
+- **Label:** use the same words as the button, or a few more. It is read out, not shown.
+- Use sentence case.
+
+</Section>
+
+<Section title="Accessibility">
+
+- Screen readers say if the popover is open, on its button.
+- Focus stays on the button when a `Popover` opens, and Tab goes to its first link. It is not a `role="menu"`, because it holds
+  normal links and buttons, so Tab moves through them and not the arrows.
+- Focus goes to a `Footnote` when it opens, so that a screen reader reads the note.
+- Escape goes back to the button. When Tab leaves the popover, it closes, so that it never covers what has focus.
+- Every row is at least 44px high. The mark of a footnote is smaller, because it is part of a sentence: about 14 by 31px for a
+  number.
+- There is no close button. Its own button closes it, for touch and for screen readers too.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<div>` also work, including `ref`, `className`, `onToggle` and `onClick`.
+
+<Props />
+
+</Section>
+
+<Section title="Props of Footnote">
+
+Give it a `number` or a `word`. All attributes of a normal `<span>` also work, and go to the part around the mark and its note.
+
+<Props of="Footnote" />
+
+</Section>
+
+<Section title="Browsers">
+
+It opens below its button, or above it when there is no room below. In a browser without CSS anchor positioning, it opens in the middle of
+the window, and everything else works the same.
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-popover`, `np-footnote`, `np-footnote-number`, `np-footnote-word`, `np-footnote-mark` and `np-footnote-note`.
+
+A link, button or list with a class that starts with `np-` keeps its own look.
+
+</Section>
+
+<Section title="Source">
+
+The components are in `packages/react/src/popover`. To see every state in Storybook, run `pnpm storybook` and open Popover, Every
+State.
+
+</Section>

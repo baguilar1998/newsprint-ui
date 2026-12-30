@@ -991,23 +991,23 @@
 }
 
 /* Prints show their work larger than life. What opens on top of the page keeps its own size. */
-.work :is(.np-dialog, .np-calendar) {
+.work :is(.np-dialog, .np-calendar, .np-popover) {
   zoom: calc(1 / 1.5);
 }
 
 @media (max-width: 71.875rem) {
-  .work :is(.np-dialog, .np-calendar) {
+  .work :is(.np-dialog, .np-calendar, .np-popover) {
     zoom: calc(1 / 1.15);
   }
 }
 
 @media (max-width: 53.75rem) {
-  .work :is(.np-dialog, .np-calendar) {
+  .work :is(.np-dialog, .np-calendar, .np-popover) {
     zoom: 1;
   }
 }
 
-.poster .canvas-work > .np-dialog {
+.poster .canvas-work > :is(.np-dialog, .np-popover) {
   zoom: 1;
 }
 
