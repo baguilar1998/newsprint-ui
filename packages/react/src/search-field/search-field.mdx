@@ -1,0 +1,199 @@
+<Title summary="A box to search a magazine or a museum, with suggestions below it while someone types.">Search field</Title>
+
+<Poster art="poster" caption="A working search of the components on this site. Type car to find two of them." scale={0.5}>
+  <LargeSearch />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="basic" title="Plain" option="SearchField">
+
+A box, a button that searches, and a button that empties the box when there are words in it. Put it in a form, and in a Field for its
+label. On this page nothing is sent.
+
+</Work>
+
+<Work name="suggestions" title="With suggestions" option="suggestions">
+
+You choose what to show for the words so far. A suggestion with an `href` is a link to a page. One without searches for its words. A
+`note` stands below, small and soft. Try hiroshige or wave.
+
+</Work>
+
+<Work name="from-a-server" title="From your server" option="loading">
+
+The box says that it is searching when an answer takes longer than 300 milliseconds, and says so when there is nothing. Older
+suggestions stay until new ones come.
+
+</Work>
+
+<Work name="large" title="On a search page" option={'size="large"'}>
+
+For the one box at the top of a page that is made for searching.
+
+</Work>
+
+<Work name="in-a-header" title="In a header" option="SiteHeader actions">
+
+Give the form a width. With no room for a label, name the box with `aria-label`. Press the box to see suggestions before you type,
+such as the topics of this week.
+
+</Work>
+
+<Work name="in-a-dialog" title="In a dialog" option="Dialog, ref">
+
+For a header without room. The list is not cut off by the edge of the dialog. The first Escape closes the list, and not the dialog.
+
+</Work>
+
+<Work name="other-language" title="Another language" option="searchText, clearText, countText">
+
+Every word can be replaced, also the ones that are only read out.
+
+</Work>
+
+<Work name="on-a-block" title="On a block of colour" option="data-np-block">
+
+The box and the list stay white, so that the words are easy to read.
+
+</Work>
+
+</Gallery>
+
+## Light and dark
+
+<LightAndDark />
+
+<Section title="When to use it">
+
+- Use it to search a site, an archive or a collection.
+- To fill in one line of a form, use a [Text input](/components/text-input).
+- To choose from a short list that everybody can see, use a [Select](/components/select) or a
+  [Radio group](/components/radio-group). A search field sends any words, not only the ones it suggests.
+- Suggestions help when names are hard to spell, such as those of artists. If you have none, leave them out. The box works alone.
+
+</Section>
+
+<Section title="The form around it">
+
+It sends its words with the form around it, with Enter, with the button, or when someone chooses words from the list. Put that form
+in a `<search>`, so that screen readers can jump to it.
+
+```tsx
+<search>
+  <form action="/search">
+    <Field label="Search the collection">
+      <SearchField name="q" />
+    </Field>
+  </form>
+</search>
+```
+
+The reader goes to `/search?q=wave`, also before JavaScript starts. The form of a router works too, and does not load the whole page
+again: `Form` from `next/form` or from `react-router`.
+
+</Section>
+
+<Section title="Suggestions">
+
+It does not fetch or filter. Listen to `onChange`, and give it the `suggestions` for the words in the box.
+
+```tsx
+const [search, setSearch] = useState("");
+const { data, isLoading } = useSuggestions(search); // your own
+
+<SearchField
+  name="q"
+  value={search}
+  onChange={(event) => setSearch(event.target.value)}
+  suggestions={data ?? []}
+  loading={isLoading}
+/>
+```
+
+- Start with an empty list, not with nothing. Without a list it is a plain search box, and screen readers are told so.
+- Set `loading` as soon as someone types. Until then an empty list means that nothing was found.
+- Ignore an answer to older words. The code of "From your server" shows how.
+- Give five to eight, with the best one first. The list scrolls when it is longer than the room for it.
+- To show something before anyone types, such as topics, give suggestions for an empty box. They show after a press or the down arrow.
+
+With a router, draw the links with its `Link`:
+
+```tsx
+<SearchField
+  suggestions={suggestions}
+  renderLink={({ href, ...props }) => <Link to={href} {...props} />}
+/>
+```
+
+With Next.js it is `(props) => <Link {...props} />`. Pass on everything, because the link itself is the option in the list.
+
+</Section>
+
+<Section title="Keys">
+
+| Key | What it does |
+|---|---|
+| Down and up | Go through the suggestions. Past the last one, back to the words that were typed |
+| Enter | Opens the active suggestion. When there is none, searches for the words that were typed |
+| Control or Command and Enter | Opens a page in a new tab, as a click with that key does. Safari opens it in the same tab |
+| Escape | Closes the list. A second time, empties the box |
+| Alt and down, Alt and up | Open and close the list |
+| Left, right, Home and End | Move in the words, as in every box |
+| Tab | Closes the list and goes on to the buttons |
+
+Nothing is ever chosen for the reader. While someone writes Japanese, Chinese or Korean with an input method, Enter and the arrows
+belong to that.
+
+</Section>
+
+<Section title="Writing">
+
+- **Label:** say what is searched: "Search the collection", not only "Search".
+- **Note:** say what a suggestion is, such as "Artist" or "Woodcut, 1857". Works often have the same title.
+- **Nothing found:** the list says "No suggestions", because the search itself can still find something. Use `countText` for other words.
+- Use a placeholder only for an example.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is a combobox with a listbox, as ARIA describes it. Focus stays in the box, and the active suggestion is read out.
+- The number of suggestions is read out when someone stops typing for a second, and not after each letter.
+- The active suggestion is filled with ink and its words are underlined, so it does not depend on colour.
+- Every row and button is at least 44px high.
+- The list ends above the keyboard of a phone, and goes above the box when there is more room.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<input>` also work, including `ref`, `name`, `value`, `defaultValue`, `onChange` and `placeholder`. They go
+to the box itself, and so do `className` and `style`. To make it narrower, set the width of the Field or the form.
+
+<Props />
+
+`countText` starts as "No suggestions", "1 suggestion" or "5 suggestions". A suggestion has a `text`, and can have a `note` and an
+`href`.
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-search-field` is around everything, and `np-search-field-box` is the box, with `np-search-field-input`,
+`np-search-field-clear` and `np-search-field-submit` inside. The list is `np-search-field-panel`, and each row
+`np-search-field-option`, with `np-search-field-option-text` and `np-search-field-option-note`. The active row has
+`aria-selected="true"`.
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/search-field`. To see every state in Storybook, run `pnpm storybook` and open Search field,
+Every State.
+
+</Section>

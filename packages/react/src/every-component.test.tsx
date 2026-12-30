@@ -212,6 +212,7 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
       <Radio value="weekly">Weekly</Radio>
     </RadioGroup>
   ),
+  SearchField: (props) => <library.SearchField aria-label="Search" suggestions={[]} {...props} />,
   SearchIcon: (props) => <library.SearchIcon {...props} />,
   Select: (props) => (
     <Select aria-label="Topic" {...props}>

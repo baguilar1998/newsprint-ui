@@ -292,6 +292,10 @@ These are not in the mockup. Brian judges each one when it is first built.
 - Carousel. Asked for by Brian on 29 December 2026 and built without a mockup: a row at one height, 375px on desktop, that scrolls to
   the edges of the screen, or one picture at a time on wall grey. Two square arrows and a count stand below, at the left. Approved
   by Brian the same day.
+- Search field. Asked for by Brian on 30 December 2026 and built without a mockup: a text box with a square ink button at its end that
+  shows a magnifying glass, and a small cross beside it while there are words. A large one is 64px high. The suggestions follow
+  "Lists that open", as wide as the box, with a small soft line under a name. The active one is filled with ink and underlined.
+  Nothing slides. Brian has not judged it yet.
 - Poll. Asked for by Brian on 29 December 2026 and built without a mockup: the question at heading size, radios and a Vote button, and
   then the results in the same place. A result is a flat ink bar, 12px high, with the words and the percentage above it and a thin line
   under its whole width. When the reader has voted, the other bars are ink at 55%, which is at least 3:1 on the page and on every block.

@@ -1,0 +1,166 @@
+@layer newsprint.components {
+  .np-search-field {
+    position: relative;
+    anchor-scope: --np-search-field;
+    width: 100%;
+    min-width: 0;
+    color: var(--np-color-ink);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-base);
+    font-weight: var(--np-weight-text);
+    line-height: var(--np-line-height-base);
+    letter-spacing: normal;
+    text-align: start;
+  }
+
+  .np-search-field-box {
+    --np-search-field-button: var(--np-control-size);
+    anchor-name: --np-search-field;
+  }
+
+  .np-search-field-large {
+    --np-search-field-button: var(--np-space-16);
+    font-size: var(--np-text-large);
+    line-height: var(--np-line-height-large);
+  }
+
+  .np-search-field-input {
+    padding-block: calc(var(--np-space-2) - 2px);
+    padding-inline-start: var(--np-space-3);
+    text-overflow: ellipsis;
+  }
+
+  .np-search-field-large > .np-search-field-input {
+    padding-inline-start: var(--np-space-4);
+  }
+
+  .np-search-field-buttons {
+    display: flex;
+    flex: none;
+    margin: calc(-1 * var(--np-line-width));
+  }
+
+  .np-search-field-box:has(> [aria-invalid="true"]) > .np-search-field-buttons {
+    margin: -2px;
+  }
+
+  .np-search-field-buttons > .np-button {
+    width: var(--np-search-field-button);
+    height: var(--np-search-field-button);
+  }
+
+  .np-search-field-large .np-icon-button > svg {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .np-search-field-input:placeholder-shown + .np-search-field-buttons > .np-search-field-clear {
+    display: none;
+  }
+
+  @media (scripting: none) {
+    .np-search-field-clear {
+      display: none;
+    }
+  }
+
+  .np-search-field-panel {
+    position: absolute;
+    inset-block: 100% auto;
+    inset-inline: 0;
+    z-index: 2;
+    box-sizing: border-box;
+    width: auto;
+    height: auto;
+    max-block-size: min(var(--np-search-field-room, 27rem), 27rem);
+    margin: var(--np-space-2) 0;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: var(--np-line-width) solid var(--np-color-field);
+    border-radius: var(--np-corner);
+    outline: none;
+    background-color: var(--np-color-page);
+    color: var(--np-color-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .np-search-field-panel:popover-open {
+    position: fixed;
+    inset: var(--np-search-field-block) auto auto var(--np-search-field-left);
+    width: var(--np-search-field-width);
+  }
+
+  .np-search-field-panel[data-above]:popover-open {
+    inset-block: auto var(--np-search-field-block);
+  }
+
+  @supports (inset-block-start: anchor(self-end)) {
+    .np-search-field-panel:popover-open {
+      position-anchor: --np-search-field;
+      inset-block: anchor(self-end) auto;
+      inset-inline: anchor(self-start) anchor(self-end);
+      width: auto;
+    }
+
+    .np-search-field-panel[data-above]:popover-open {
+      inset-block: auto anchor(self-start);
+    }
+  }
+
+  .np-search-field-panel[aria-hidden] {
+    padding: calc((var(--np-control-size) - 1lh) / 2 - var(--np-line-width)) var(--np-space-3);
+    color: var(--np-color-soft);
+  }
+
+  .np-search-field-option {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    min-block-size: var(--np-control-size);
+    padding: var(--np-space-2) var(--np-space-3);
+    outline: none;
+    color: inherit;
+    text-decoration: none;
+    text-decoration-thickness: 1px;
+    cursor: pointer;
+  }
+
+  .np-search-field-option-text {
+    text-underline-offset: 3px;
+  }
+
+  .np-search-field-option-note {
+    color: var(--np-color-soft);
+    font-size: var(--np-text-small);
+    line-height: var(--np-line-height-small);
+  }
+
+  @media (hover: hover) {
+    .np-search-field-option:hover > .np-search-field-option-text {
+      text-decoration: underline 1px;
+    }
+  }
+
+  .np-search-field-option[aria-selected="true"] {
+    background-color: var(--np-color-ink);
+    color: var(--np-color-page);
+  }
+
+  .np-search-field-option[aria-selected="true"] > .np-search-field-option-text {
+    text-decoration: underline 1px;
+  }
+
+  .np-search-field-option[aria-selected="true"] > .np-search-field-option-note {
+    color: inherit;
+  }
+
+  @media (forced-colors: active) {
+    .np-search-field-option[aria-selected="true"] {
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
+}

@@ -15,6 +15,7 @@
 @import "../field/field.css";
 @import "../text-input/text-input.css";
 @import "../text-area/text-area.css";
+@import "../search-field/search-field.css";
 @import "../select/select.css";
 @import "../checkbox/checkbox.css";
 @import "../radio-group/radio-group.css";

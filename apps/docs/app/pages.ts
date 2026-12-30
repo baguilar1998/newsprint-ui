@@ -42,6 +42,7 @@ const groups: PageGroup[] = [
       { slug: "field", name: "Field", words: "form label hint error" },
       { slug: "text-input", name: "Text input", words: "form email search" },
       { slug: "text-area", name: "Text area", words: "form multiline" },
+      { slug: "search-field", name: "Search field", words: "combobox autocomplete suggestions typeahead find box" },
       { slug: "select", name: "Select", words: "form dropdown menu" },
       { slug: "checkbox", name: "Checkbox", words: "form tick" },
       { slug: "radio-group", name: "Radio group", words: "form choice" },

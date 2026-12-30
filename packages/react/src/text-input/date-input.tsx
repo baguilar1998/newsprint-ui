@@ -7,6 +7,7 @@ import { CalendarIcon } from "../icons/index.ts";
 import { Calendar } from "./calendar.tsx";
 import { type Day, readLimits, toDay, todayHere, toText } from "./calendar-days.ts";
 import { readLanguage } from "./calendar-language.ts";
+import { typeInto } from "./type-into.ts";
 
 export interface DateWords {
   /** The button in the field, and the name of the calendar. */
@@ -29,14 +30,6 @@ const readInput = (input: HTMLInputElement) => ({
   limits: readLimits(input),
   language: readLanguage(input.closest<HTMLElement>("[lang]")?.lang),
 });
-
-/** As if someone typed it. React only notices a value that was set around its own setter. */
-function typeInto(input: HTMLInputElement, text: string) {
-  if (input.value === text) return;
-  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, text);
-  input.dispatchEvent(new Event("input", { bubbles: true }));
-  input.dispatchEvent(new Event("change", { bubbles: true }));
-}
 
 const opensCalendar = ({ key, altKey, ctrlKey, metaKey, shiftKey }: KeyboardEvent) =>
   !ctrlKey && !metaKey && !shiftKey && (altKey ? key === "ArrowDown" : key === " " || key === "F4");
