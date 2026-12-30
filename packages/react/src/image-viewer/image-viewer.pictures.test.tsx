@@ -58,7 +58,7 @@ test.each([
 });
 
 test("on the page and on a block, with focus on a button", async () => {
-  await page.viewport(700, 700);
+  await page.viewport(700, 800);
   await render(
     <div data-testid="picture" style={{ width: 700 }}>
       <div style={{ padding: 24 }}>
