@@ -58,61 +58,53 @@ export async function findHomeProblems(type: BrowserType, site: string) {
   });
   check(await changes(page, ".stage", firstReason), "the picture does not follow the reasons");
 
-  const slider = page.getByRole("slider", { name: "How much of the app you see" });
-  const compare = page.locator(".compare");
-  const missedBy = async (place: number) => {
-    const line = await compare.evaluate((part) => Number.parseFloat(getComputedStyle(part, "::after").left));
-    return Math.abs(line - place);
-  };
-  await compare.evaluate((part) => part.scrollIntoView({ block: "center" }));
-  const { x, y, width: space, height } = (await compare.boundingBox())!;
-  const start = await slider.inputValue();
-  await page.mouse.move(x + 22 + ((space - 44) * Number(start)) / 100, y + height / 2);
-  await page.mouse.down();
-  await page.mouse.move(x + space / 5, y + height / 2, { steps: 5 });
-  await page.mouse.up();
-  check((await missedBy(space / 5)) < 10, "the line does not follow the mouse");
-  const cut = await page.locator(".compare-story").evaluate((part) => getComputedStyle(part).clipPath);
-  check(cut !== "none", "the two pages do not meet at the line");
-  const dragged = Number(await slider.inputValue());
-  await slider.focus();
-  await page.keyboard.press("ArrowRight");
-  check(Number(await slider.inputValue()) === dragged + 1, "the arrow keys do not move the line");
-  const spoken = await slider.getAttribute("aria-valuetext");
-  check(spoken === `${dragged + 1}% app, ${99 - dragged}% Newsprint UI`, `the slider says ${spoken}`);
+  const show = page.locator(".show-page");
+  const showWidth = async () => (await show.boundingBox())!.width;
+  const choose = (name: string) => page.getByRole("checkbox", { name }).check();
+  const says = (words: string) => comes(page.getByRole("status").filter({ hasText: words }));
+  const pageColour = () => show.evaluate((part) => getComputedStyle(part).backgroundColor);
+  check(await says("Nothing has happened yet."), "something happened before anyone chose it");
+  const title = show.getByRole("heading");
+  const shortTitle = await title.innerText();
+  await choose("The editor could not cut the headline");
+  check((await title.innerText()).length > 5 * shortTitle.length, "the headline does not get longer");
+  await choose("The picture never arrived");
+  check(await comes(show.locator("article:not([data-picture])")), "a lost picture leaves a hole");
+  const links = await show.getByRole("link").count();
+  await choose("Marketing wants ten more links");
+  check((await show.getByRole("link").count()) === links + 10, "the menu does not get ten more links");
+  check(await says("3 of 6 things happened."), "the count is wrong");
+  const wide = await showWidth();
+  await choose("The reader has a very small phone");
+  check(wide > 1000 && (await showWidth()) === 320, "the page does not get as small as a phone");
   await page.getByRole("button", { name: "Dark" }).click();
-  await slider.evaluate((part) => part.focus({ focusVisible: true } as FocusOptions));
-  await page.keyboard.press("ArrowRight");
-  const ring = await compare.evaluate((part) => {
-    const focus = document.createElement("i");
-    focus.style.color = "var(--np-color-focus)";
-    document.body.append(focus);
-    const { outlineStyle, outlineColor } = getComputedStyle(part);
-    return outlineStyle === "solid" && outlineColor === getComputedStyle(focus).color;
-  });
-  check(ring, "the slider has no clear focus in dark");
-  const reachable = await compare.locator(":is(a, button)").evaluateAll((parts) =>
-    parts.filter((part) => {
-      (part as HTMLElement).focus();
-      return document.activeElement === part;
-    }),
-  );
-  check(reachable.length === 0, "Tab goes into the pictures of the two pages");
-  const headerOnTop = await slider.evaluate((part) => {
-    const header = document.querySelector(".top")!;
-    const middle = header.getBoundingClientRect().height / 2;
-    const { top, left, width, height } = part.getBoundingClientRect();
-    scrollBy({ top: top + height / 2 - middle, behavior: "instant" });
-    return header.contains(document.elementFromPoint(left + width / 2, middle));
-  });
-  check(headerOnTop, "the slider covers the header");
+  const day = await pageColour();
+  await choose("It is two in the morning");
+  check(day !== (await pageColour()), "night looks like day on the dark site");
+  await choose("The print room opens in Cairo");
+  const direction = await show.evaluate((part) => getComputedStyle(part).direction);
+  check(direction === "rtl", "Arabic does not read from the right");
+  check(await says("You can still book a ticket."), "it does not say that everything happened");
+  await page.getByRole("button", { name: "Put it all back" }).click();
+  check((await page.locator(".twists :checked").count()) === 0, "some things stay after all is put back");
+  check((await title.innerText()) === shortTitle, "the headline does not come back");
 
-  for (const width of [320, 640, 720, 1040, 1440, 1920]) {
-    await page.setViewportSize({ width, height: 900 });
-    const sticksOut = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
-    check(!sticksOut, `at ${width}px the page scrolls sideways`);
-    const broken = await page.locator(".not-an-app > h2").evaluateAll(findBrokenWords);
-    check(broken.length === 0, `at ${width}px a line breaks inside ${broken}`);
+  for (const button of ["All at once", "Put it all back"]) {
+    await page.getByRole("button", { name: button }).click();
+    for (const width of [320, 640, 720, 1040, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const sticksOut = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+      check(!sticksOut, `at ${width}px, after "${button}", the page scrolls sideways`);
+      const spills = await show.evaluate((part) =>
+        [...part.querySelectorAll("a, button, h3, p")].some((child) => {
+          const [inside, around] = [child.getBoundingClientRect(), part.getBoundingClientRect()];
+          return inside.left < around.left - 1 || inside.right > around.right + 1;
+        }),
+      );
+      check(!spills, `at ${width}px, after "${button}", something sticks out of the print room`);
+      const broken = await page.locator(".break-it > h2, .show-page h3 a").evaluateAll(findBrokenWords);
+      check(broken.length === 0, `at ${width}px, after "${button}", a line breaks inside ${broken}`);
+    }
   }
 
   const still = await open(390, "reduce");
