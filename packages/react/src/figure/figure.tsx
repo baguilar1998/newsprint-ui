@@ -2,6 +2,7 @@
 
 import { type ComponentProps, type ReactNode, useImperativeHandle, useRef } from "react";
 import { useMissingPicture } from "../picture/use-missing-picture.ts";
+import { FigureWords } from "./figure-words.ts";
 
 export type FigureWidth = "column" | "full";
 
@@ -32,7 +33,7 @@ export function Figure({ caption, credit, width = "column", className, hidden, r
       hidden={hidden || missing || !children}
       className={["np-figure", `np-figure-${width}`, isFull && "np-layout", className].filter(Boolean).join(" ")}
     >
-      {children}
+      <FigureWords value={{ caption, credit }}>{children}</FigureWords>
       {(caption || credit) && (
         <figcaption className={isFull ? "np-grid" : undefined}>{isFull ? <div>{words}</div> : words}</figcaption>
       )}

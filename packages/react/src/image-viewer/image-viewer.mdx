@@ -1,0 +1,160 @@
+<Title summary="Opens a picture over the whole window, to look at it closely. Nothing is cropped, and nothing moves by itself.">Image viewer</Title>
+
+<Poster art="poster" caption="A working viewer. Press the picture, then zoom in until you see how it was made." scale={0.4}>
+  <LargeImageViewer />
+</Poster>
+
+## Options
+
+<Gallery>
+
+<Work name="one-artwork" title="One artwork" option="caption, credit">
+
+Put `ImageViewer` around the page, and `ImageViewerPicture` around the picture. With one picture there are no arrows and no count.
+
+</Work>
+
+<Work name="in-a-story" title="A story with figures" option="<Figure>">
+
+In a Figure, the viewer takes the caption and the credit from it. Readers go from one picture to the next in the order of the page.
+
+</Work>
+
+<Work name="in-a-carousel" title="A carousel" option="<Carousel>">
+
+The same parts work in a Carousel. The viewer opens at the picture that was pressed.
+
+</Work>
+
+<Work name="larger-file" title="A larger file" option="large">
+
+Give the viewer its own image, with more detail than the page needs. It loads only when a reader opens it, and the picture of the
+page fills its place until then.
+
+</Work>
+
+<Work name="own-button" title="A button of your own" option="ref">
+
+Give the viewer a ref and call the browser's own `showModal()`. It opens at the first picture.
+
+</Work>
+
+<Work name="other-language" title="Other words" option="openText, countText, …">
+
+Every word can be replaced. In a language that is read from right to left, the arrows trade places.
+
+</Work>
+
+</Gallery>
+
+## Light and dark
+
+<LightAndDark />
+
+<Section title="When to use it">
+
+- Use it when a closer look tells the reader more: brush marks, a map, a crowded photograph, a page with handwriting.
+- Not for every picture. A portrait beside a byline or a picture that only decorates needs no viewer.
+- To show several pictures on the page itself, use a [Carousel](/components/carousel) or figures under each other. Put the viewer around them.
+- For a question or a short task over the page, use a [Dialog](/components/dialog).
+- When a picture is a link to a story, leave the viewer out. One picture should do one thing.
+- Use one viewer for the pictures that belong together. A page can have more than one viewer.
+
+</Section>
+
+<Section title="How readers use it">
+
+| To | Mouse or finger | Keyboard |
+|---|---|---|
+| Open | Press the picture, or the button in its corner | Enter on the button |
+| Zoom | The two buttons, a double click, a pinch, or Ctrl or Command with the wheel | Enter on the two buttons |
+| Move around a zoomed picture | Drag it, or press a spot to bring it to the middle | The four arrow keys |
+| See another picture | The two arrows, or push it aside with a finger | Left and right arrow keys, or Enter on the two arrows |
+| Close | The close button | Escape |
+
+**The arrow keys do one thing at a time.** While the whole picture shows, left and right go to the picture on that side. While it is
+zoomed, all four move around in it and never change the picture. Zoom out first, or use the Previous and Next buttons, which always work.
+
+Each picture starts whole, also when the reader comes back to it.
+
+</Section>
+
+<Section title="Your own picture">
+
+`ImageViewerPicture` takes `<img>`, `<picture>`, `<svg>` or the `Image` of Next.js. Without `large`, the viewer shows the same one again.
+
+```tsx
+<ImageViewerPicture large={<Image src="/wave.jpg" alt={alt} width={4000} height={2690} sizes="100vw" />}>
+  <Image src="/wave.jpg" alt={alt} width={1600} height={1075} sizes="50vw" />
+</ImageViewerPicture>
+```
+
+- Always give `width` and `height`. The viewer then knows the shape before the file is there.
+- The viewer makes a picture as large as the window allows, and up to six times larger. Use a file of at least 2000px, or 4000px for
+  an artwork, so that a closer look shows more and not only larger dots.
+- With `srcset` and `sizes`, the browser chooses a file for the page. Give `large` with `sizes="100vw"` for a sharper one.
+- If the larger file is missing, the viewer shows the picture of the page.
+- A picture that is missing on the page has no button, and is not counted.
+
+`ImageViewer` adds no element around your page, so it can also stand inside an `ArticleText`. Around a `Carousel`, put it on the
+outside, because everything inside a carousel becomes a slide.
+
+</Section>
+
+<Section title="Writing">
+
+- **`label`:** what the pictures are, such as "Pictures in this story". Screen readers read it when the viewer opens.
+- **Description (`alt`):** it is also the end of the button's name: "Look closer, a tall blue wave". Keep it short enough to hear twice.
+- **`caption` and `credit`:** only needed outside a Figure, such as in an ArtworkLabel.
+
+</Section>
+
+<Section title="Accessibility">
+
+- It is made from a [Dialog](/components/dialog), so the page behind cannot be reached or scrolled, Escape closes it, and focus goes
+  back to the button of the picture that was opened.
+- The picture on the page stays a picture with its own description. The button beside it is a real button with a name of its own.
+- Everything that a drag, a pinch or a push does can also be done with single presses and with the keyboard.
+- After a move, screen readers get the count and what the new picture shows, such as "2 of 5. A stone stair".
+- It fades in, like a dialog. A press on a spot of a zoomed picture slides there. People who ask for less motion get neither.
+- Before JavaScript starts, or without it, the page has all its pictures and captions, and no buttons.
+- Nobody has tested it with a screen reader by hand yet. What was checked is in `accessibility.md`, beside the code.
+
+</Section>
+
+<Section title="Props">
+
+All attributes of a normal `<dialog>` also work on `ImageViewer`, including `ref`, `className` and `onClose`. Your page goes inside it.
+
+<Props />
+
+`ImageViewerPicture` takes all attributes of a `<span>`, and:
+
+<Props of="ImageViewerPicture" />
+
+</Section>
+
+<Section title="Your own CSS">
+
+The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
+versions: `np-image-viewer`, `np-image-viewer-stage`, `np-image-viewer-caption`, `np-image-viewer-credit`, `np-image-viewer-count`,
+and on the page `np-image-viewer-picture` and `np-image-viewer-open`.
+
+One thing cannot be changed: the size of a picture in the viewer. A size in the `style` of your picture counts on the page only.
+
+A viewer is made from a Dialog, so it also has the class `np-dialog`. A rule of your own for `.np-dialog` reaches viewers too.
+
+For a dark wall around the pictures, also on a light page, give the viewer the dark colours:
+
+```tsx
+<ImageViewer data-np-scheme="dark">…</ImageViewer>
+```
+
+</Section>
+
+<Section title="Source">
+
+The component is in `packages/react/src/image-viewer`. To see every state in Storybook, run `pnpm storybook` and open ImageViewer,
+Every State.
+
+</Section>

@@ -1,0 +1,277 @@
+@layer newsprint.components {
+  .np-image-viewer-picture {
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .np-image-viewer-picture[hidden] {
+    display: none;
+  }
+
+  .np-image-viewer-picture[data-ready] {
+    cursor: zoom-in;
+  }
+
+  .np-image-viewer-page-picture {
+    display: block;
+  }
+
+  .np-image-viewer-page-picture > :is(img, video, svg, picture) {
+    display: block;
+    max-width: 100%;
+  }
+
+  .np-image-viewer-page-picture > img {
+    height: auto;
+  }
+
+  :is(.np-figure-full, .np-carousel-one) .np-image-viewer-picture {
+    width: 100%;
+  }
+
+  .np-artwork-label-picture > .np-image-viewer-picture {
+    margin-inline: auto;
+  }
+
+  /* The corner of the picture, cut out in the colour of the page. The outline stays inside, so any picture can be around it. */
+  .np-image-viewer-open.np-button {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    background-color: var(--np-color-page);
+    cursor: zoom-in;
+  }
+
+  .np-image-viewer-open.np-button:focus-visible {
+    outline-offset: calc(-1 * var(--np-focus-width));
+    box-shadow: none;
+  }
+
+  /* Two classes, so that the space of an article around it does not count. */
+  .np-dialog.np-image-viewer {
+    --np-dialog-background: var(--np-color-wall);
+    --np-image-viewer-space: max(var(--np-space-3), var(--np-layout-margin) / 2);
+    --np-image-viewer-gap: min(var(--np-space-2), 2vw);
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px)
+      env(safe-area-inset-left, 0px);
+  }
+
+  .np-image-viewer[open] {
+    display: grid;
+    grid-template-areas:
+      "zoom zoom close"
+      "stage stage stage"
+      "moves words words";
+    grid-template-rows: auto minmax(10rem, 1fr) auto;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr) auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .np-image-viewer[open] {
+      animation-name: np-dialog-backdrop;
+    }
+  }
+
+  .np-image-viewer > .np-dialog-content,
+  .np-image-viewer-figure {
+    display: contents;
+  }
+
+  /* The viewer is wall grey itself, so its buttons take the colour of the page. */
+  .np-image-viewer > .np-dialog-top,
+  .np-image-viewer-zoom,
+  .np-image-viewer-moves {
+    --np-color-wall: var(--np-color-page);
+  }
+
+  .np-image-viewer > .np-dialog-top {
+    grid-area: close;
+    position: static;
+    gap: 0;
+    padding: var(--np-image-viewer-space);
+    padding-inline-start: var(--np-image-viewer-gap);
+  }
+
+  .np-image-viewer .np-dialog-close {
+    margin: 0;
+    border: var(--np-line-width) solid var(--np-button-quiet-line, transparent);
+    background-color: var(--np-color-page);
+  }
+
+  .np-image-viewer-zoom {
+    grid-area: zoom;
+    display: flex;
+    gap: var(--np-image-viewer-gap);
+    justify-content: flex-end;
+    padding-block: var(--np-image-viewer-space);
+  }
+
+  .np-image-viewer-stage {
+    grid-area: stage;
+    position: relative;
+    container-type: size;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    user-select: none;
+    outline: none;
+  }
+
+  .np-image-viewer-stage[data-zoomed] {
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--np-color-field) transparent;
+    touch-action: pan-x pan-y;
+    cursor: grab;
+  }
+
+  .np-image-viewer-stage[data-zoomed]:active {
+    cursor: grabbing;
+  }
+
+  .np-image-viewer-stage:focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+    outline-offset: calc(-1 * var(--np-focus-width));
+  }
+
+  .np-image-viewer-room {
+    display: grid;
+    place-items: center;
+    width: max-content;
+    min-width: 100%;
+    height: max-content;
+    min-height: 100%;
+  }
+
+  .np-image-viewer-room[hidden] {
+    display: none;
+  }
+
+  .np-image-viewer-sheet {
+    display: grid;
+    width: calc(100cqw * var(--np-image-viewer-zoom));
+    height: calc(100cqh * var(--np-image-viewer-zoom));
+  }
+
+  .np-image-viewer-sheet[data-fitted] {
+    width: calc(min(100cqw, 100cqh * var(--np-image-viewer-shape)) * var(--np-image-viewer-zoom));
+    height: calc(min(100cqh, 100cqw / var(--np-image-viewer-shape)) * var(--np-image-viewer-zoom));
+  }
+
+  .np-image-viewer-sheet > div {
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .np-image-viewer-sheet picture {
+    display: contents;
+  }
+
+  /* biome-ignore-start lint/complexity/noImportantStyles: the same picture stands on the page, often with a size in its style attribute */
+  .np-image-viewer-sheet :is(img, video, svg) {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    max-height: none !important;
+    object-fit: contain !important;
+  }
+  /* biome-ignore-end lint/complexity/noImportantStyles: the same picture stands on the page, often with a size in its style attribute */
+
+  /* Some browsers write the description while a picture loads, over the words that say so. */
+  .np-image-viewer-sheet img {
+    color: transparent;
+  }
+
+  .np-image-viewer-message {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    margin: 0;
+    padding: var(--np-space-4);
+    text-align: center;
+  }
+
+  .np-image-viewer-caption,
+  .np-image-viewer-moves {
+    padding: var(--np-image-viewer-space);
+  }
+
+  .np-image-viewer-caption {
+    grid-area: words;
+    align-self: center;
+    max-width: var(--np-layout-article-width);
+    color: var(--np-color-soft);
+    font-size: var(--np-text-small);
+    line-height: var(--np-line-height-small);
+  }
+
+  .np-image-viewer-caption a:not([class^="np-"]) {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--np-link-line-color, currentColor);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    .np-image-viewer-caption a:not([class^="np-"]):hover {
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .np-image-viewer-caption a:not([class^="np-"]):focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+  }
+
+  .np-image-viewer-moves {
+    grid-area: moves;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-self: end;
+    gap: var(--np-space-2);
+  }
+
+  .np-image-viewer-moves > .np-icon-button:last-of-type {
+    margin-inline-end: var(--np-space-2);
+  }
+
+  .np-image-viewer-moves svg:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  .np-image-viewer-count {
+    min-width: 0;
+    color: var(--np-color-soft);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  /* A phone on its side has room for the words beside the arrows. */
+  @media (max-width: 30rem), (max-width: 53.75rem) and (min-height: 30rem) {
+    .np-image-viewer[open] {
+      grid-template-areas:
+        "zoom close"
+        "stage stage"
+        "words words"
+        "moves moves";
+      grid-template-rows: auto minmax(10rem, 1fr) auto auto;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .np-image-viewer-figure:has(+ .np-image-viewer-moves) > .np-image-viewer-caption {
+      padding-block-end: 0;
+    }
+  }
+}

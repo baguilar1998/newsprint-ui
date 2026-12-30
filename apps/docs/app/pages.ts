@@ -88,6 +88,11 @@ const groups: PageGroup[] = [
     name: "Art",
     pages: [
       { slug: "artwork-label", name: "Artwork label", words: "museum wall label" },
+      {
+        slug: "image-viewer",
+        name: "Image viewer",
+        words: "lightbox zoom gallery fullscreen enlarge magnify photo picture modal",
+      },
       { slug: "artwork-facts", name: "Artwork facts", words: "details description list" },
     ],
   },

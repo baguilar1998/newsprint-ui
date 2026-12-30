@@ -17,6 +17,7 @@ export * from "./figure/index.ts";
 export * from "./heading/index.ts";
 export * from "./icon-button/index.ts";
 export * from "./icons/index.ts";
+export * from "./image-viewer/index.ts";
 export * from "./notice/index.ts";
 export * from "./page-section/index.ts";
 export * from "./pagination/index.ts";
