@@ -474,20 +474,21 @@ describe("zoom", () => {
   test("Tab reaches the picture only when it is zoomed, and its focus shows", async () => {
     await render(<One />);
     await openAt("Two hills");
-    const walk = async () => {
-      const seen = new Set<string>();
-      for (let step = 0; step < 6; step++) {
+    // One way only: in WebKit on Linux, Tab does not come back once it has left the page.
+    const walkFromClose = async () => {
+      (button("Close").element() as HTMLElement).focus();
+      const order: string[] = [];
+      for (let step = 0; step < 3; step++) {
         await pressTab();
         const active = document.activeElement!;
-        if (active === stage()) seen.add("the picture");
-        else if (active !== document.body && active !== element()) seen.add(active.textContent!);
+        if (active === stage()) order.push("the picture");
+        else if (active !== document.body && active !== element()) order.push(active.textContent!);
       }
-      return [...seen].sort();
+      return order;
     };
-    expect(await walk()).toEqual(["Close", "Zoom in", "Zoom out"]);
+    expect(await walkFromClose()).toEqual(["Zoom out", "Zoom in"]);
     await button("Zoom in").click();
-    expect(await walk()).toEqual(["Close", "Zoom in", "Zoom out", "the picture"]);
-    while (document.activeElement !== stage()) await pressTab();
+    expect(await walkFromClose()).toEqual(["Zoom out", "Zoom in", "the picture"]);
     expect(getComputedStyle(stage()).outlineStyle).toBe("solid");
     await expect.element(page.getByRole("group", { name: "Pictures" })).toBeVisible();
   });
