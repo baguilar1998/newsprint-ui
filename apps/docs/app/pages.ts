@@ -211,6 +211,13 @@ export const patternsPage: SitePage = {
   summary: "Whole pages, made only from the components. Take one and change it.",
 };
 
+export const playgroundPage: SitePage = {
+  path: "/playground",
+  name: "Playground",
+  summary: "Change the code of any example, and see it at once. There is nothing to install.",
+  words: "try live editor sandbox repl demo code",
+};
+
 export const releasesPage: SitePage = {
   path: "/releases",
   name: "Releases",
@@ -223,10 +230,17 @@ export const sitePages = [
   ...guidePages,
   foundationsPage,
   ...foundationPages,
+  playgroundPage,
   patternsPage,
   ...patternPages,
   releasesPage,
 ];
+
+/** Runs the code of the playground. It is a window of its own, with its own width. */
+export const previewPath = `${playgroundPage.path}/preview`;
+
+/** Opens an example, such as "button/hover-line", in the playground. */
+export const playgroundPathOf = (example: string) => `${playgroundPage.path}?example=${example}`;
 
 /** Shows a whole page alone, without the docs around it. */
 export const fullPathOf = (path: string) => `${path}/full`;

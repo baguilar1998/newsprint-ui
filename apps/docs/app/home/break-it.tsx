@@ -12,6 +12,7 @@ import {
 } from "newsprint-ui";
 import { useState } from "react";
 import { Link } from "react-router";
+import { playgroundPage } from "../pages.ts";
 
 const twists = {
   headline: "The editor could not cut the headline",
@@ -169,6 +170,9 @@ export function BreakIt() {
         <div className="hero-links">
           <Link className={buttonClass({ variant: "main" })} to="/start">
             Get started
+          </Link>
+          <Link className={buttonClass()} to={playgroundPage.path}>
+            Try the playground
           </Link>
           <a className={buttonClass()} href="https://github.com/baguilar1998/newsprint-ui">
             See the code on GitHub

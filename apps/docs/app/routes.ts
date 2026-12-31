@@ -1,5 +1,5 @@
 import { index, layout, type RouteConfig, route } from "@react-router/dev/routes";
-import { componentPages, foundationPages, fullPathOf, guidePages, pathOf, patternPages } from "./pages.ts";
+import { componentPages, foundationPages, fullPathOf, guidePages, pathOf, patternPages, previewPath } from "./pages.ts";
 
 const fileOf = (path: string) => `routes${path}.tsx`;
 
@@ -16,6 +16,8 @@ export default [
     route("releases", "routes/releases.tsx"),
     route("*", "routes/not-found.tsx"),
   ]),
+  route("playground", "routes/playground.tsx"),
+  route(previewPath, "routes/playground-preview.tsx"),
   route(fullPathOf("/start"), "start/first-article.tsx"),
   ...patternPages.map(({ path }) => route(fullPathOf(path), `.${path}.tsx`)),
 ] satisfies RouteConfig;

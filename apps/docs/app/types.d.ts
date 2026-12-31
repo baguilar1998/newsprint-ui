@@ -11,6 +11,16 @@ declare module "docs-data:search" {
   export default entries;
 }
 
+declare module "docs-data:examples" {
+  const examples: import("./site-data.ts").ExampleGroup[];
+  export default examples;
+}
+
+declare module "docs-data:parts" {
+  const parts: Record<string, import("./site-data.ts").PartProp[]>;
+  export default parts;
+}
+
 declare module "docs-data:summaries" {
   const summaries: Record<string, string | undefined>;
   export default summaries;

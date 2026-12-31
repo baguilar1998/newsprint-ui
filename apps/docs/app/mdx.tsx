@@ -59,23 +59,16 @@ export function CodeBlock(props: ComponentProps<"pre">) {
   return <pre tabIndex={0} {...props} />;
 }
 
-interface CodeProps extends ComponentProps<"pre"> {
-  /** The file that this code belongs in. */
-  file?: string;
-}
-
-export function Code({ file, ...props }: CodeProps) {
-  const block = useRef<HTMLDivElement>(null);
+/** What it copies is read at the moment of the click. */
+export function CopyButton({ text }: { text: () => string }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
-    await navigator.clipboard.writeText(block.current?.querySelector("pre")?.textContent?.trim() ?? "");
+    await navigator.clipboard.writeText(text());
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
   return (
-    <div className="code" ref={block}>
-      {file && <div className="code-file">{file}</div>}
-      <CodeBlock {...props} />
+    <>
       <Button variant="text" onClick={copy}>
         {copied ? (
           "Copied"
@@ -88,6 +81,22 @@ export function Code({ file, ...props }: CodeProps) {
       <span role="status" className="np-visually-hidden">
         {copied && "Copied"}
       </span>
+    </>
+  );
+}
+
+interface CodeProps extends ComponentProps<"pre"> {
+  /** The file that this code belongs in. */
+  file?: string;
+}
+
+export function Code({ file, ...props }: CodeProps) {
+  const block = useRef<HTMLDivElement>(null);
+  return (
+    <div className="code" ref={block}>
+      {file && <div className="code-file">{file}</div>}
+      <CodeBlock {...props} />
+      <CopyButton text={() => block.current?.querySelector("pre")?.textContent?.trim() ?? ""} />
     </div>
   );
 }
