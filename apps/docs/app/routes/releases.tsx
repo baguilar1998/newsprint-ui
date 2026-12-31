@@ -69,40 +69,38 @@ export default function ReleasesPage() {
   return (
     <article className="page">
       <Title summary={releasesPage.summary}>{releasesPage.name}</Title>
-      <Section title="Before 1.0">
-        <p>
-          While the version starts with 0, names and options may still change. Every change that can break your site is
-          listed here, with how to fix it.
-        </p>
+      <Section title="From 0.x to 1.0">
+        <ol>
+          <li>
+            Install it with <code>npm install newsprint-ui@1</code>. npm does not go from 0.4 to 1.0 by itself.
+          </li>
+          <li>Coming from 0.4, you have nothing to change. No version before 1.0 renamed or removed anything.</li>
+          <li>Coming from an older one, read what was added since, below, and look at your pages once.</li>
+        </ol>
       </Section>
       <Section title="What the numbers mean">
         <table>
           <thead>
             <tr>
               <th scope="col">The change</th>
-              <th scope="col">Before 1.0</th>
-              <th scope="col">From 1.0</th>
+              <th scope="col">The version</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>A fix</td>
-              <td>0.1.0 to 0.1.1</td>
               <td>1.0.0 to 1.0.1</td>
             </tr>
             <tr>
               <td>A small addition that breaks nothing, such as an option</td>
-              <td>0.1.0 to 0.1.1</td>
               <td>1.0.0 to 1.1.0</td>
             </tr>
             <tr>
               <td>A new component, or a new look on purpose</td>
-              <td>0.1.0 to 0.2.0</td>
               <td>1.0.0 to 1.1.0</td>
             </tr>
             <tr>
               <td>Something that can break your site</td>
-              <td>0.1.0 to 0.2.0</td>
               <td>1.0.0 to 2.0.0</td>
             </tr>
           </tbody>
@@ -110,7 +108,7 @@ export default function ReleasesPage() {
         <p>
           A change breaks your site if it renames or removes a component, option, CSS class, data attribute, CSS
           variable or file that you use, or needs a newer React. It starts with the word Breaking, and says what to do.
-          Until 1.0, npm does not go from 0.1 to 0.2 unless you ask for it.
+          npm does not go to a new major version unless you ask for it.
         </p>
       </Section>
       {releases.map(({ name, changes }) => (

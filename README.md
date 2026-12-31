@@ -34,7 +34,8 @@ a theme is one short CSS file.
 
 ## Use it
 
-It is early work: while the version starts with 0, things may change.
+A change that can break your site comes only in a new major version, such as 2.0. The
+[Releases](https://newsprint-ui.netlify.app/releases/) page says what to do for each one.
 
 ```bash
 npm install newsprint-ui

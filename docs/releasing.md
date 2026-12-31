@@ -69,5 +69,6 @@ a new one. A new one stops working if nothing is published with it within two da
 
 ## Version 1.0
 
-A check stops "major" before 1.0. When you are ready, set `planned1` to `true` in `scripts/check-changesets.ts`, in the same pull
-request as the "major" changeset. Set it back after the release.
+A check stops "major" before 1.0, unless `planned1` is `true` in `scripts/check-changesets.ts`. The pull request with the "major"
+changeset turned it on. Once that is on `main`, "Prepare the next release" holds 1.0.0, and merging that one publishes it. After the
+release, set `planned1` back to `false`.
