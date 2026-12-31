@@ -115,8 +115,9 @@ you make on a Mac or Windows stay on your computer. To make new ones without Lin
 | A new look on purpose: other colours, sizes, space or type  | minor  |
 | Something that can break a site                             | major  |
 
-**It breaks a site** if it renames or removes a component, option, CSS class, data attribute, token or file that people import, or
-if it needs a newer React. Start that changeset with `Breaking:` and say how to update, with the old and the new code.
+**It breaks a site** if it renames or removes a component, an option or a file that people import, or a CSS class, data attribute or
+CSS variable that the docs name, or if it needs a newer React. Classes and variables that the docs do not name can change in any
+version, so name one in the docs only if it should stay. Start that changeset with `Breaking:` and say how to update, with the old and the new code.
 
 **A change people can see** is a fix when the old look was a mistake: it did not match the docs or the design, or it was hard to
 read. If the old look was right and we now want another, it is a new look. Say in the changeset what people will see. If a new look

@@ -18,6 +18,20 @@ const withCode = (text: string) =>
     index % 2 ? <code key={index}>{part}</code> : <Fragment key={index}>{part}</Fragment>,
   );
 
+const renamed = [
+  ['`<StoryTeaser variant="row">`', '`<StoryTeaser variant="list">`'],
+  ['`<Avatar size="medium">`', '`<Avatar size="base">`'],
+  ["`<TextInput dateWords={{ open }}>`", "`<TextInput calendarText>`"],
+  ["`<TextInput dateWords={{ previousMonth, nextMonth }}>`", "`<TextInput previousMonthText nextMonthText>`"],
+  ["`<SearchField countText={(count) => …}>`", "`<SearchField countText={({ total }) => …}>`"],
+  ["Type `DateWords`", "Gone"],
+  ["Type `SearchSuggestion`", "`SearchFieldSuggestion`"],
+  ["Type `SuggestionLinkProps`", "`SearchFieldLinkProps`"],
+  ["Type `ControlProps`", "`FieldControlProps`"],
+  ["CSS class `np-story-teaser-row`", "`np-story-teaser-list`"],
+  ["CSS class `np-avatar-medium`", "`np-avatar-base`"],
+] as const;
+
 const isBreaking = ({ text }: Change) => text.startsWith("Breaking:");
 
 function Words({ text, pull }: Change) {
@@ -72,11 +86,35 @@ export default function ReleasesPage() {
       <Section title="From 0.x to 1.0">
         <ol>
           <li>
+            Before you update, if you import <code>newsprint-ui/themes/bevy.css</code>, copy that file from{" "}
+            <code>node_modules/newsprint-ui/dist/themes</code> into your own project. It is not in 1.0.
+          </li>
+          <li>
             Install it with <code>npm install newsprint-ui@1</code>. npm does not go from 0.4 to 1.0 by itself.
           </li>
-          <li>Coming from 0.4, you have nothing to change. No version before 1.0 renamed or removed anything.</li>
-          <li>Coming from an older one, read what was added since, below, and look at your pages once.</li>
+          <li>Change the names in this table. TypeScript finds all of them except the CSS classes.</li>
         </ol>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">In 0.x</th>
+              <th scope="col">In 1.0</th>
+            </tr>
+          </thead>
+          <tbody>
+            {renamed.map(([before, now]) => (
+              <tr key={before}>
+                <td>{withCode(before)}</td>
+                <td>{withCode(now)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          {withCode(
+            "TypeScript now also stops a `Footnote` without a `number` or a `word`, and a `Skeleton` with only one of `width` and `height`. `FootnoteProps` and `SkeletonProps` are types, so an interface cannot extend them.",
+          )}
+        </p>
       </Section>
       <Section title="What the numbers mean">
         <table>
@@ -106,9 +144,13 @@ export default function ReleasesPage() {
           </tbody>
         </table>
         <p>
-          A change breaks your site if it renames or removes a component, option, CSS class, data attribute, CSS
-          variable or file that you use, or needs a newer React. It starts with the word Breaking, and says what to do.
-          npm does not go to a new major version unless you ask for it.
+          A change breaks your site if it renames or removes a component, an option or a file, or a CSS class, data
+          attribute or CSS variable that these docs name, or needs a newer React. It starts with the word Breaking, and
+          says what to do. npm does not go to a new major version unless you ask for it.
+        </p>
+        <p>
+          Your browser shows more classes and variables than these docs name. Those can change in any version, so do not
+          build on them.
         </p>
       </Section>
       {releases.map(({ name, changes }) => (
