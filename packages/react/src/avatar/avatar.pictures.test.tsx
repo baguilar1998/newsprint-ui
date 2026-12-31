@@ -7,7 +7,7 @@ import { ines, marc, tomas } from "./examples/people.ts";
 import { Avatar } from "./index.ts";
 
 const row = { display: "flex", alignItems: "center", gap: 12 };
-const sizes = ["small", "medium", "large"] as const;
+const sizes = ["small", "base", "large"] as const;
 const authors = [
   { name: "Ines Calloway", picture: <img {...ines} alt="" /> },
   { name: "Marc Oyelaran", picture: <img {...marc} alt="" /> },

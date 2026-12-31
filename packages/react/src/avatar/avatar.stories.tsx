@@ -23,7 +23,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const sizes: AvatarSize[] = ["small", "medium", "large"];
+const sizes: AvatarSize[] = ["small", "base", "large"];
 const row = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--np-space-3)" } as const;
 const broken = <img src="data:image/png;base64,broken" width={300} height={300} alt="" />;
 const logo = (

@@ -60,7 +60,7 @@ describe("initials", () => {
     expect(initials().textContent).toBe("P");
   });
 
-  test.each(["small", "medium", "large"] as const)("the widest two fit in %s, also with large text", async (size) => {
+  test.each(["small", "base", "large"] as const)("the widest two fit in %s, also with large text", async (size) => {
     onTestFinished(() => {
       document.documentElement.style.fontSize = "";
     });
@@ -111,7 +111,7 @@ describe("initials", () => {
 describe("picture", () => {
   test.each([
     ["small", 32],
-    ["medium", 48],
+    ["base", 48],
     ["large", 96],
   ] as const)("%s is a square of %ipx, whatever the shape of the picture", async (size, side) => {
     for (const person of [ines, tomas]) {

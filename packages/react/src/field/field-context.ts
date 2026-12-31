@@ -17,7 +17,7 @@ export const FoundErrorsContext = createContext<Record<string, string>>({});
 export const foundErrorKey = ({ type, name, id }: { type?: string; name?: string; id: string }) =>
   type === "radio" ? `radio ${name}` : id;
 
-export interface ControlProps {
+export interface FieldControlProps {
   id?: string;
   required?: boolean;
   "aria-describedby"?: string;
@@ -25,7 +25,7 @@ export interface ControlProps {
 }
 
 /** Adds what ties a control to the Field around it. Use it for your own controls. */
-export function useFieldControl<Props extends ControlProps>(props: Props): Props {
+export function useFieldControl<Props extends FieldControlProps>(props: Props): Props {
   const field = useContext(FieldContext);
   if (!field) return props;
   return {

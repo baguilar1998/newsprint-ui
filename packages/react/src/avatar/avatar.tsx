@@ -4,14 +4,14 @@ import { type ComponentProps, type ReactNode, useImperativeHandle, useRef } from
 import { useMissingPicture } from "../picture/use-missing-picture.ts";
 import { initialsOf } from "./initials.ts";
 
-export type AvatarSize = "small" | "medium" | "large";
+export type AvatarSize = "small" | "base" | "large";
 
 export interface AvatarProps extends Omit<ComponentProps<"span">, "children"> {
   /** The name of the person or the publication. Its initials show when there is no picture. */
   name: string;
   /** An image, with an empty alt. It fills a square and may be cropped. */
   picture?: ReactNode;
-  /** Small stands beside one line, medium beside two, and large in a text about the person. */
+  /** Small stands beside one line, base beside two, and large in a text about the person. */
   size?: AvatarSize;
   /** Other letters than the ones taken from the name. One or two fit. */
   initials?: string;
@@ -22,7 +22,7 @@ export interface AvatarProps extends Omit<ComponentProps<"span">, "children"> {
 export function Avatar({
   name,
   picture,
-  size = "medium",
+  size = "base",
   initials = initialsOf(name),
   alone = false,
   className,
