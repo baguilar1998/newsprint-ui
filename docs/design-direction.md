@@ -193,6 +193,8 @@ Asked for by Brian on 26 December 2026. Components stand still, apart from these
 
 - **Dialog** fades in and rises 12px in 200ms. It closes at once.
 - **Drawer** slides in from its side of the window in 250ms, so that people see where it belongs. It closes at once.
+- **Image viewer** fades in in 200ms and closes at once. A press on a spot of a zoomed picture slides it to the middle, at the speed
+  of the browser. Zooming and going to another picture happen at once.
 - **Accordion** opens and closes in 250ms, and the title that was pressed stays in place.
 - **Button** can draw its hover line in 200ms.
 - **Carousel** slides to the next pictures when an arrow is pressed, at the speed of the browser. It never moves by itself.
@@ -274,6 +276,10 @@ These are not in the mockup. Brian judges each one when it is first built.
 - Dialog, tabs and accordion. Built without a mockup: a flat grey behind the dialog, a 3px line under the chosen tab, and thin lines
   between the accordion's parts. On 26 December 2026 Brian asked for movement in the dialog and the accordion, and for one line
   under every tab.
+- Image viewer. Asked for by Brian on 30 December 2026 and built without a mockup: one picture on wall grey over the whole window,
+  uncropped, with square buttons in the page colour. Zoom and close stand at the top right, the arrows and the count below at the
+  left, and the caption below from column 5. On the page, a square with a magnifying glass is cut out of the corner of the picture.
+  It covers a little of an artwork, because readers on a phone would not know otherwise. Brian has not judged it yet.
 - Card. Asked for by Brian on 29 December 2026 and built without a mockup: a flat, square area of wall grey or one block colour, for
   one thing that is not a story, such as a ticket. A picture reaches its edges, and may be cropped when it stands beside the words.
   Quiet buttons on it are page coloured. On a block the card is white, and its quiet buttons are wall grey. Stories stay without a

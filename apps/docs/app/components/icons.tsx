@@ -10,6 +10,8 @@ import {
   CloseIcon,
   SearchIcon,
   ShareIcon,
+  ZoomInIcon,
+  ZoomOutIcon,
 } from "newsprint-ui";
 import { ComponentPage } from "../component-page.tsx";
 import type { Prints } from "../print.tsx";
@@ -71,6 +73,8 @@ const sample = (
 const icons = [
   { name: "CloseIcon", Icon: CloseIcon, use: "Closing or removing something" },
   { name: "SearchIcon", Icon: SearchIcon, use: "Opening a search, or sending one" },
+  { name: "ZoomInIcon", Icon: ZoomInIcon, use: "Looking closer at a picture" },
+  { name: "ZoomOutIcon", Icon: ZoomOutIcon, use: "Seeing more of a picture at once" },
   { name: "ShareIcon", Icon: ShareIcon, use: "Sharing a page or a picture" },
   { name: "ChevronDownIcon", Icon: ChevronDownIcon, use: "Something that opens below" },
   { name: "ArrowLeftIcon", Icon: ArrowLeftIcon, use: "Going to the page or month before" },

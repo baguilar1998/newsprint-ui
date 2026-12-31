@@ -9,4 +9,6 @@ export {
   type IconProps,
   SearchIcon,
   ShareIcon,
+  ZoomInIcon,
+  ZoomOutIcon,
 } from "./icons.tsx";

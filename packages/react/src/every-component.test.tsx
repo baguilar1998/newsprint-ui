@@ -101,6 +101,20 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
     </library.Figure>
   ),
   PageSection: (props) => <library.PageSection title="More stories" {...props} />,
+  ImageViewer: (props) => (
+    <library.ImageViewer {...props}>
+      <library.ImageViewerPicture>
+        <svg aria-hidden="true" />
+      </library.ImageViewerPicture>
+    </library.ImageViewer>
+  ),
+  ImageViewerPicture: (props) => (
+    <library.ImageViewer>
+      <library.ImageViewerPicture {...props}>
+        <svg aria-hidden="true" />
+      </library.ImageViewerPicture>
+    </library.ImageViewer>
+  ),
   Pagination: (props) => <library.Pagination current={2} total={10} linkTo={(page) => `#page-${page}`} {...props} />,
   Poll: (props) => (
     <library.Poll
@@ -235,6 +249,8 @@ const components: Record<ComponentName, (props: SharedProps) => ReactElement> = 
       Blue
     </TextLink>
   ),
+  ZoomInIcon: (props) => <library.ZoomInIcon {...props} />,
+  ZoomOutIcon: (props) => <library.ZoomOutIcon {...props} />,
 };
 
 test("every component is in this check", () => {

@@ -15,11 +15,15 @@ import {
   CloseIcon,
   SearchIcon,
   ShareIcon,
+  ZoomInIcon,
+  ZoomOutIcon,
 } from "./index.ts";
 
 const icons = [
   { name: "CloseIcon", Icon: CloseIcon },
   { name: "SearchIcon", Icon: SearchIcon },
+  { name: "ZoomInIcon", Icon: ZoomInIcon },
+  { name: "ZoomOutIcon", Icon: ZoomOutIcon },
   { name: "ShareIcon", Icon: ShareIcon },
   { name: "ChevronDownIcon", Icon: ChevronDownIcon },
   { name: "ArrowLeftIcon", Icon: ArrowLeftIcon },
