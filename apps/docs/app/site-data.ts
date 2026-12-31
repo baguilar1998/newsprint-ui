@@ -4,6 +4,12 @@ export interface ThemeValues {
   phone: Record<string, string>;
 }
 
+/** The examples on the page of one component, with their code. */
+export interface ExampleGroup {
+  name: string;
+  examples: { id: string; title: string; code: string }[];
+}
+
 export interface Change {
   text: string;
   /** The pull request that made the change. Old changes went straight to main and have none. */

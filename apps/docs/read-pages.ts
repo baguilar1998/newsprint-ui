@@ -2,6 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { componentPages, idOf, pathOf, sitePages } from "./app/pages.ts";
 import type { SearchEntry } from "./app/search/find.ts";
+import type { ExampleGroup } from "./app/site-data.ts";
 import { readProps } from "./component-docs-plugin.ts";
 
 const components = fileURLToPath(new URL("../../packages/react/src/", import.meta.url));
@@ -87,6 +88,20 @@ async function readVariables(): Promise<SearchEntry[]> {
 export async function readSearch() {
   const pages = [...componentPages.map(readComponent), ...sitePages.map(readSitePage), readVariables()];
   return (await Promise.all(pages)).flat();
+}
+
+/** Every example that a component's page shows, for the playground. */
+export function readExamples(): Promise<ExampleGroup[]> {
+  return Promise.all(
+    componentPages.map(async ({ slug, name }) => {
+      const works = readTags(await readText(`${components}${slug}/${slug}.mdx`), "Work");
+      const examples = works.map(async ({ name: work = "", title = "" }) => {
+        const code = await readFile(`${components}${slug}/examples/${work}.tsx`, "utf8");
+        return { id: `${slug}/${work}`, title, code: code.trim() };
+      });
+      return { name, examples: await Promise.all(examples) };
+    }),
+  );
 }
 
 export async function readSummaries() {

@@ -1,11 +1,19 @@
 import { ChevronDownIcon } from "newsprint-ui";
 import { NavLink } from "react-router";
-import { foundationsPage, type PageGroup, pageGroups, pathOf, patternsPage, releasesPage } from "./pages.ts";
+import {
+  foundationsPage,
+  type PageGroup,
+  pageGroups,
+  pathOf,
+  patternsPage,
+  playgroundPage,
+  releasesPage,
+} from "./pages.ts";
 import { SchemeSwitch } from "./scheme.tsx";
 import { useMenu } from "./use-menu.ts";
 
 const before = [{ path: "/start", name: "Start" }, foundationsPage];
-const after = [patternsPage, releasesPage];
+const after = [playgroundPage, patternsPage, releasesPage];
 
 const columnCount = 4;
 

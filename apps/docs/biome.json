@@ -3,7 +3,7 @@
   "extends": "//",
   "overrides": [
     {
-      "includes": ["app/patterns/*.tsx", "app/start/*.tsx"],
+      "includes": ["app/patterns/*.tsx", "app/start/*.tsx", "app/playground/starter.tsx"],
       "formatter": {
         "lineWidth": 70
       }
