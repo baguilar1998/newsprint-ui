@@ -2,7 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { componentPages, idOf, pathOf, sitePages } from "./app/pages.ts";
 import type { SearchEntry } from "./app/search/find.ts";
-import type { ExampleGroup } from "./app/site-data.ts";
+import type { ExampleGroup, PartProp } from "./app/site-data.ts";
 import { readProps } from "./component-docs-plugin.ts";
 
 const components = fileURLToPath(new URL("../../packages/react/src/", import.meta.url));
@@ -99,9 +99,21 @@ export function readExamples(): Promise<ExampleGroup[]> {
         const code = await readFile(`${components}${slug}/examples/${work}.tsx`, "utf8");
         return { id: `${slug}/${work}`, title, code: code.trim() };
       });
-      return { name, examples: await Promise.all(examples) };
+      return { slug, name, examples: await Promise.all(examples) };
     }),
   );
+}
+
+/** The props of every component that people can import, for the suggestions in the playground. */
+export async function readParts(): Promise<Record<string, PartProp[]>> {
+  const parts = componentPages.map(async ({ slug }) => {
+    const folder = `${components}${slug}/`;
+    const exported = await readText(`${folder}index.ts`);
+    const files = (await readdir(folder)).filter((file) => /^[\w-]+\.tsx$/.test(file));
+    const found = (await Promise.all(files.map((file) => readProps(folder + file)))).flat();
+    return found.filter(([name]) => new RegExp(`\\b${name}\\b`).test(exported));
+  });
+  return Object.fromEntries((await Promise.all(parts)).flat());
 }
 
 export async function readSummaries() {

@@ -5,14 +5,14 @@ import { describeProblem, runCode } from "../playground/run-code.ts";
 export const meta = () => [{ title: "Playground, Newsprint UI" }, { name: "robots", content: "noindex" }];
 
 const tell = (message: PreviewMessage) => window.parent.postMessage(message, window.location.origin);
-const tellProblem = (error: unknown) => tell({ kind: "result", problem: describeProblem(error) });
+const tellProblem = (id: string, error: unknown) => tell({ kind: "result", id, problem: describeProblem(error) });
 
 /** The work disappears when it breaks, and the playground says why. */
-class Guard extends Component<{ children: ReactNode }> {
+class Guard extends Component<{ id: string; children: ReactNode }> {
   override state = { isBroken: false };
   static getDerivedStateFromError = () => ({ isBroken: true });
   override componentDidCatch(error: unknown) {
-    tellProblem(error);
+    tellProblem(this.props.id, error);
   }
   override render() {
     return this.state.isBroken ? null : this.props.children;
@@ -26,21 +26,23 @@ function stayHere(event: MouseEvent) {
 }
 
 export default function PlaygroundPreview() {
-  const [run, setRun] = useState<{ count: number; Work: ComponentType }>();
+  const [run, setRun] = useState<{ id: string; count: number; Work: ComponentType }>();
 
   useEffect(() => {
+    let id = "";
     const listen = ({ data, origin }: MessageEvent<CodeMessage>) => {
       // This page runs the code, so only our own site may send it. Safari does not say which window did.
       if (origin !== window.location.origin || data?.kind !== "code") return;
+      id = data.id;
       try {
-        const Work = runCode(data.code, data.folder);
-        tell({ kind: "result" });
-        setRun((last) => ({ count: (last?.count ?? 0) + 1, Work }));
+        const Work = runCode(data.code, id);
+        tell({ kind: "result", id });
+        setRun((last) => ({ id: data.id, count: (last?.count ?? 0) + 1, Work }));
       } catch (error) {
-        tellProblem(error);
+        tellProblem(id, error);
       }
     };
-    const listenToErrors = ({ error, message }: ErrorEvent) => tellProblem(error ?? message);
+    const listenToErrors = ({ error, message }: ErrorEvent) => tellProblem(id, error ?? message);
     window.addEventListener("message", listen);
     window.addEventListener("error", listenToErrors);
     tell({ kind: "ready" });
@@ -54,7 +56,7 @@ export default function PlaygroundPreview() {
     // biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: Enter on a link is a click too
     <div className="preview" onClick={stayHere} onSubmit={(event) => event.preventDefault()}>
       {run && (
-        <Guard key={run.count}>
+        <Guard key={run.count} id={run.id}>
           <run.Work />
         </Guard>
       )}

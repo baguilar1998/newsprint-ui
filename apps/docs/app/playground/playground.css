@@ -1,0 +1,494 @@
+.ide {
+  --bar: calc(var(--np-control-size) + var(--np-line-width));
+  --code-font: ui-monospace, Menlo, Consolas, monospace;
+  --code-word: light-dark(#a3195b, #f5a3bd);
+  --code-text: light-dark(#1d6b45, #a3d8b0);
+  --code-tag: light-dark(#1b4fd8, #9cb8ff);
+  --code-prop: light-dark(#8a4b00, #f5b27a);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+  min-height: 26rem;
+  font-size: var(--np-text-small);
+}
+
+.ide .np-button {
+  font-size: var(--np-text-small);
+}
+
+.ide :where(a) {
+  text-decoration: none;
+}
+
+.ide :where(a:hover) {
+  text-decoration: underline;
+}
+
+.ide p,
+.ide ul,
+.ide fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+/* Panes cut off what is outside them, so the ring goes inside. */
+.ide :is(main, .ide-switch) :focus-visible {
+  outline-offset: calc(-1 * var(--np-focus-width));
+}
+
+.ide-top {
+  display: flex;
+  gap: var(--np-space-4);
+  align-items: center;
+  padding: var(--np-space-1) var(--np-space-4);
+  border-bottom: var(--np-line-width) solid var(--np-color-line);
+}
+
+.ide-top .name {
+  flex: none;
+}
+
+.ide-top h1 {
+  margin: 0;
+  padding-inline-start: var(--np-space-4);
+  border-inline-start: var(--np-line-width) solid var(--np-color-line);
+  font: var(--np-weight-control) var(--np-text-base) / var(--np-line-height-base) var(--np-font-control);
+}
+
+.ide-top .tools {
+  margin-inline-start: auto;
+}
+
+.ide main {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  min-height: 0;
+}
+
+.ide-examples {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ide-examples .np-field {
+  padding: var(--np-space-3) var(--np-space-4);
+}
+
+.ide-list {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: var(--np-space-6);
+  overflow-y: auto;
+}
+
+.ide-list p {
+  padding: var(--np-space-4) var(--np-space-4) var(--np-space-1);
+  color: var(--np-color-soft);
+}
+
+.ide-list :is(a, summary) {
+  display: flex;
+  gap: var(--np-space-1);
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2rem;
+  padding: var(--np-space-1) var(--np-space-4);
+  line-height: 1.3;
+  list-style: none;
+}
+
+.ide-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.ide-list :is(summary svg) {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  rotate: -90deg;
+}
+
+.ide-list :is([open] > summary svg) {
+  rotate: none;
+}
+
+.ide-list :is(li a) {
+  padding-inline-start: calc(var(--np-space-4) + 1.25rem);
+}
+
+.ide-list :is(a, summary):hover {
+  background: var(--np-color-wall);
+}
+
+.ide-list a[aria-current] {
+  background: var(--np-color-ink);
+  color: var(--np-color-page);
+}
+
+.ide-changed::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline-start: var(--np-space-1);
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ide-panes {
+  display: grid;
+  border-inline-start: var(--np-line-width) solid var(--np-color-line);
+  grid-template-columns: minmax(0, var(--code)) auto minmax(0, var(--result));
+  min-height: 0;
+}
+
+.ide-code,
+.ide-result {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.ide-bar {
+  display: flex;
+  flex: none;
+  gap: var(--np-space-4);
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--bar);
+  padding-inline-end: var(--np-space-4);
+  border-bottom: var(--np-line-width) solid var(--np-color-line);
+}
+
+.ide-result .ide-bar {
+  justify-content: space-between;
+}
+
+.ide-bar > .np-button {
+  flex: none;
+}
+
+.ide-tabs {
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ide-tabs li {
+  display: flex;
+  flex: none;
+  align-items: center;
+  border-inline-end: var(--np-line-width) solid var(--np-color-line);
+}
+
+.ide-tabs li[data-current] {
+  box-sizing: border-box;
+  border-block-end: var(--np-line-current-width) solid var(--np-color-ink);
+}
+
+.ide-tabs a {
+  padding-inline: var(--np-space-4);
+  color: var(--np-color-soft);
+  line-height: var(--np-control-size);
+  white-space: nowrap;
+}
+
+.ide-tabs a[aria-current] {
+  color: var(--np-color-ink);
+  font-weight: var(--np-weight-control);
+}
+
+.ide-tabs a:not(:only-child) {
+  padding-inline-end: 0;
+}
+
+.ide-tabs svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ide-divider {
+  position: relative;
+  width: var(--np-line-width);
+  background: var(--np-color-line);
+  cursor: col-resize;
+  touch-action: none;
+}
+
+/* The line is thin, but the place to take it is not. */
+.ide-divider::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline: -0.75rem;
+}
+
+.ide-divider:is(:hover, :active, :focus-visible)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline: -1px;
+  background: var(--np-color-focus);
+}
+
+.ide-screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--np-color-wall);
+}
+
+.ide-screen iframe {
+  position: absolute;
+  top: 0;
+  border: 0;
+  background: var(--np-color-page);
+  transform-origin: 0 0;
+}
+
+.ide-panes:has(.ide-divider:active) iframe {
+  pointer-events: none;
+}
+
+.ide-status {
+  display: flex;
+  gap: var(--np-space-6);
+  align-items: center;
+  min-height: 2rem;
+  padding-inline: var(--np-space-4);
+  border-top: var(--np-line-width) solid var(--np-color-line);
+  color: var(--np-color-soft);
+}
+
+.ide-status [role="status"] {
+  display: flex;
+  flex: 1;
+  gap: var(--np-space-2);
+  align-items: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ide-status[data-problem] {
+  border-top: var(--np-line-current-width) solid var(--np-color-error);
+}
+
+.ide-status[data-problem] [role="status"] {
+  color: var(--np-color-ink);
+  font-weight: var(--np-weight-control);
+}
+
+.ide-status svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--np-color-error);
+}
+
+.ide-status .np-button {
+  min-height: 2rem;
+  padding-block: 0;
+}
+
+.ide-switch {
+  display: none;
+}
+
+.ide-start {
+  padding: var(--np-space-6);
+}
+
+.ide-editor {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ide-editor .cm-editor {
+  height: 100%;
+  background: var(--np-color-page);
+  color: var(--np-color-ink);
+}
+
+.ide-editor .cm-editor.cm-focused {
+  outline: none;
+}
+
+.ide-editor .cm-editor .cm-scroller {
+  font: var(--np-text-small) / 1.6 var(--code-font);
+}
+
+.ide-editor .cm-editor .cm-content {
+  padding-block: var(--np-space-3);
+  caret-color: var(--np-color-ink);
+}
+
+.ide-editor .cm-editor .cm-gutters {
+  border: 0;
+  background: var(--np-color-page);
+  color: var(--np-color-soft);
+}
+
+.ide-editor .cm-editor .cm-lineNumbers .cm-gutterElement {
+  min-width: 2.5rem;
+  padding-inline: var(--np-space-2) var(--np-space-3);
+}
+
+.ide-editor .cm-editor .cm-activeLineGutter {
+  background: none;
+  color: var(--np-color-ink);
+}
+
+/* It lies above the selection, so it is only a tint. */
+.ide-editor .cm-editor .cm-activeLine {
+  background: color-mix(in srgb, var(--np-color-ink) 4%, transparent);
+}
+
+.ide-editor .cm-editor .cm-cursor {
+  border-inline-start: 2px solid var(--np-color-ink);
+}
+
+.ide-editor .cm-editor .cm-scroller .cm-selectionLayer .cm-selectionBackground {
+  background: light-dark(#cfdcff, #2c3d6b);
+}
+
+.ide-editor .cm-editor .cm-matchingBracket {
+  background: none;
+  outline: 1px solid var(--np-color-field);
+}
+
+.ide-editor .tok-keyword,
+.ide-editor .tok-bool {
+  color: var(--code-word);
+}
+
+.ide-editor :is(.tok-string, .tok-string2) {
+  color: var(--code-text);
+}
+
+.ide-editor .tok-typeName {
+  color: var(--code-tag);
+}
+
+.ide-editor :is(.tok-propertyName, .tok-number) {
+  color: var(--code-prop);
+}
+
+.ide-editor .tok-comment {
+  color: var(--np-color-soft);
+  font-style: italic;
+}
+
+.ide-editor .cm-editor .cm-tooltip {
+  border: var(--np-line-width) solid var(--np-color-ink);
+  background: var(--np-color-page);
+  color: var(--np-color-ink);
+}
+
+.ide-editor .cm-editor .cm-tooltip-autocomplete > ul {
+  max-height: 16rem;
+  font: var(--np-text-small) / 1.6 var(--code-font);
+}
+
+.ide-editor .cm-editor .cm-tooltip-autocomplete > ul > li {
+  padding: var(--np-space-1) var(--np-space-3);
+}
+
+.ide-editor .cm-editor .cm-tooltip-autocomplete > ul > li[aria-selected] {
+  background: var(--np-color-ink);
+  color: var(--np-color-page);
+}
+
+.ide-editor .cm-editor .cm-completionInfo {
+  width: 18rem;
+  padding: var(--np-space-3);
+  font: var(--np-text-small) / var(--np-line-height-base) var(--np-font-control);
+}
+
+.ide-editor .cm-editor .cm-diagnostic {
+  padding: var(--np-space-2) var(--np-space-3);
+  border-inline-start: var(--np-line-current-width) solid var(--np-color-error);
+  font-family: var(--np-font-control);
+}
+
+@media (width > 60rem) {
+  .ide[data-examples="false"] main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ide[data-examples="false"] .ide-examples {
+    display: none;
+  }
+}
+
+@media (width <= 60rem) {
+  .ide-panes {
+    border: 0;
+  }
+
+  .ide .ide-wide,
+  .ide-divider {
+    display: none;
+  }
+
+  .ide main,
+  .ide-panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ide:not([data-pane="Examples"]) .ide-examples,
+  .ide[data-pane="Examples"] .ide-panes,
+  .ide:not([data-pane="Code"]) .ide-code,
+  .ide:not([data-pane="Result"]) .ide-result {
+    display: none;
+  }
+
+  .ide-list :is(a, summary) {
+    min-height: var(--np-control-size);
+  }
+
+  .ide-result .tools {
+    display: none;
+  }
+
+  .ide-switch {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: var(--np-line-width) solid var(--np-color-line);
+  }
+
+  /* The logo is enough to see, but the link still needs its words. */
+  .ide .name span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .ide-top {
+    gap: var(--np-space-2);
+  }
+
+  .ide-top h1 {
+    padding-inline-start: var(--np-space-2);
+  }
+
+  .ide .logo {
+    display: inline;
+    margin: 0;
+  }
+
+  /* Safari zooms into any field with smaller letters. */
+  .ide-editor .cm-editor .cm-scroller {
+    font-size: 1rem;
+  }
+}

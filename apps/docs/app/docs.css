@@ -798,82 +798,6 @@
   border-top: 0;
 }
 
-.playground {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: var(--np-space-6) var(--np-layout-gutter);
-}
-
-.playground-tools {
-  display: flex;
-  flex-wrap: wrap;
-  grid-column: 1 / -1;
-  gap: var(--np-space-4) var(--np-layout-gutter);
-  align-items: end;
-  justify-content: space-between;
-}
-
-.playground-tools .np-field {
-  flex: 0 1 24rem;
-  min-width: 0;
-}
-
-.playground-tools fieldset {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.playground-code {
-  display: grid;
-  gap: var(--np-space-2);
-  align-content: start;
-  min-width: 0;
-}
-
-.playground-buttons {
-  display: flex;
-  gap: var(--np-space-4);
-}
-
-.playground .np-text-area {
-  height: max(24rem, 100vh - 30rem);
-  font:
-    var(--np-text-small) / var(--np-line-height-base) ui-monospace,
-    Menlo,
-    Consolas,
-    monospace;
-}
-
-/* A problem takes its room from the result, so the code does not move while someone types. */
-.playground-result {
-  display: flex;
-  flex-direction: column;
-  gap: var(--np-space-2);
-  min-width: 0;
-  min-height: max(30rem, 100vh - 24rem);
-}
-
-.playground iframe {
-  box-sizing: border-box;
-  flex: 1;
-  width: 100%;
-  border: var(--np-line-width) solid var(--np-color-line);
-}
-
-.playground[data-size="Phone"] iframe {
-  align-self: center;
-  width: min(100%, 390px);
-}
-
-.playground[data-size="Full"] {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.playground[data-size="Full"] .np-text-area {
-  height: 20rem;
-}
-
 /* A part of a page touches the edges, as it does on a site. Everything else has some room. */
 .preview:not(:has(> .np-layout:not(.np-artwork-facts))) {
   display: flex;
@@ -989,17 +913,8 @@
 @media (max-width: 53.75rem) {
   .title,
   .section,
-  .playground,
   .maker {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .playground .np-text-area {
-    height: 20rem;
-  }
-
-  .playground-sizes {
-    display: none;
   }
 
   .gallery {

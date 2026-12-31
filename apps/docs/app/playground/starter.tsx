@@ -2,6 +2,7 @@ import { Button, StoryTeaser } from "newsprint-ui";
 import { useState } from "react";
 
 // Change yellow to pink, teal or lime.
+// Or type < to add another component.
 export default function Playground() {
   const [saved, setSaved] = useState(false);
   return (

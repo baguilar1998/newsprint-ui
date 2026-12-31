@@ -3,7 +3,7 @@ import { checkMenu, checkSite } from "./around.ts";
 import { findProblems } from "./checks.ts";
 import { findHomeProblems } from "./home.ts";
 import { findLookProblems, paths, readerCount } from "./looks.ts";
-import { checkPlayground } from "./playground.ts";
+import { playgroundTests } from "./playground.ts";
 import { checkSearch } from "./search.ts";
 import { serveSite } from "./site.ts";
 import { checkStart } from "./start.ts";
@@ -17,7 +17,7 @@ const problems = await Promise.all(
     ...(await findProblems("Search", type, site, checkSearch)),
     ...(await findProblems("Get started", type, site, checkStart)),
     ...(await findProblems("Theme maker", type, site, checkThemeMaker)),
-    ...(await findProblems("The playground", type, site, checkPlayground)),
+    ...(await Promise.all(playgroundTests.map((test) => findProblems("The playground", type, site, test)))).flat(),
     ...(await findProblems("The menu", type, site, checkMenu)),
     ...(await findProblems("The site", type, site, checkSite)),
   ]),
