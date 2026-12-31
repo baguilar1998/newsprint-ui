@@ -15,8 +15,8 @@ export default function Home() {
       <section data-np-scheme="dark" style={{ padding: 32 }}>
         <Button>Dark section</Button>
       </section>
-      <section data-np-theme="bevy" style={{ padding: 32 }}>
-        <Button>Bevy section</Button>
+      <section data-np-theme="mine" style={{ padding: 32 }}>
+        <Button>Own theme</Button>
       </section>
       <section data-np-block="blue" style={{ padding: 32 }}>
         <Button>Blue block</Button>

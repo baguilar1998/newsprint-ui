@@ -105,7 +105,7 @@ async function checkPage(page: Page, url: string) {
     page.getByRole("button", { name }).evaluate((element) => getComputedStyle(element).backgroundColor);
   expectEqual(await background("Save"), "rgb(236, 235, 231)", "Default theme");
   expectEqual(await background("Dark section"), "rgb(34, 34, 33)", "Dark section");
-  expectEqual(await background("Bevy section"), "rgb(255, 255, 255)", "Bevy section");
+  expectEqual(await background("Own theme"), "rgb(220, 232, 223)", "Own theme");
   expectEqual(await background("Blue block"), "rgb(255, 255, 255)", "Blue block");
 
   await page.getByRole("button", { name: "Save" }).click();

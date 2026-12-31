@@ -1,7 +1,7 @@
 import "@fontsource/archivo/600.css";
 import "newsprint-ui/styles.css";
 import "newsprint-ui/categories.css";
-import "newsprint-ui/themes/bevy.css";
+import "./theme.css";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 
 export default function Root() {
