@@ -1,0 +1,97 @@
+/* On paper. Footnotes have their own rules, in popover/footnote.css. */
+
+@layer newsprint.schemes {
+  /* Printers leave out the dark page, so its pale words would be hard to read. */
+  @media print {
+    :root,
+    [data-np-scheme] {
+      color-scheme: light;
+    }
+  }
+}
+
+@layer newsprint.components {
+  @media print {
+    .np-heading,
+    .np-accordion-title,
+    .np-page-section-above > .np-page-section-title,
+    .np-article-text-content :is(h1, h2, h3, h4, h5, h6) {
+      break-after: avoid;
+    }
+
+    /* In a grid, a title can still be left alone at the bottom of a sheet. */
+    @container np-layout (max-width: 53.75rem) {
+      .np-page-section-title {
+        display: block;
+      }
+
+      .np-page-section-title > .np-page-section-content {
+        margin-block-start: var(--np-space-4);
+      }
+    }
+
+    .np-figure,
+    .np-story-teaser,
+    .np-card,
+    .np-artwork-label-wall,
+    .np-fact,
+    .np-byline,
+    .np-pull-quote,
+    .np-site-footer,
+    .np-article-text-content :is(figure, blockquote, tr, li) {
+      break-inside: avoid;
+    }
+
+    /* So that a picture and its caption fit on one sheet, and nothing is cropped. */
+    :is(.np-figure, .np-artwork-label-picture, .np-article-text-content figure)
+      :is(img, svg):not(figcaption *, .np-icon) {
+      width: auto;
+      max-height: 16cm;
+      object-fit: contain;
+    }
+
+    .np-carousel-one > .np-carousel-list .np-figure :is(img, svg):not(figcaption *, .np-icon) {
+      width: auto;
+      height: auto;
+      max-height: 10cm;
+    }
+
+    /* What scrolls sideways on a screen goes on in the next row. */
+    .np-story-grid-pictures,
+    .np-carousel-list {
+      flex-wrap: wrap;
+      row-gap: var(--np-space-8);
+      overflow: visible;
+    }
+
+    .np-article-text-content pre {
+      overflow: visible;
+      white-space: pre-wrap;
+    }
+
+    .np-article-text-content table {
+      overflow: visible;
+    }
+
+    /* A closed part cannot be opened on paper. */
+    .np-accordion-item::details-content {
+      display: block;
+      overflow: visible;
+      content-visibility: visible;
+      transition: none;
+    }
+
+    /* Nobody can press these. */
+    .np-button,
+    .np-icon-button,
+    .np-skip-link,
+    .np-pagination,
+    .np-carousel-controls,
+    .np-site-header-end,
+    .np-accordion-title > .np-icon,
+    .np-site-footer.np-layout > .np-grid > nav:not([hidden]),
+    .np-site-footer:not(:has(.np-site-footer-note)) {
+      display: none;
+    }
+  }
+}

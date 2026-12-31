@@ -318,6 +318,10 @@ These are not in the mockup. Brian judges each one when it is first built.
   colour, 320px wide at most, with the thin edge of the lists that open and no arrow. It opens at once, 8px below the start of its
   button. Links in it are rows without lines. A footnote is a small bold number in the control font, and a hard word has a dotted line
   under it, so that neither looks like a link. On paper, the note stands in brackets. Brian has not judged it yet.
+- Print. Asked for before version 1.0 and built without a mockup: ink on white, also when the page is dark on a screen. Pictures are
+  never cropped and are at most 16cm high, or 10cm in a carousel, so that the caption fits below. Rows that scroll sideways go on in
+  the next row, and the closed parts of an accordion are open. Tabs print only the chosen part. Buttons, the site's links and page
+  numbers are left out, and a footer prints only when it has a note. Brian has not judged it yet.
 
 ## What was checked
 
