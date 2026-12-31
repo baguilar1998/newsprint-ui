@@ -14,11 +14,9 @@ async function inlineImports(file: URL): Promise<string> {
   return imported.reduce((result, [rule, content]) => result.replace(rule, () => content), css);
 }
 
-await mkdir(new URL("themes/", dist), { recursive: true });
+await mkdir(dist, { recursive: true });
 await writeFile(new URL("styles.css", dist), await inlineImports(new URL("../src/styles/index.css", import.meta.url)));
 
-for (const file of ["categories.css", "themes/bevy.css"]) {
-  await copyFile(new URL(import.meta.resolve(`@newsprint-ui/tokens/${file}`)), new URL(file, dist));
-}
+await copyFile(new URL(import.meta.resolve("@newsprint-ui/tokens/categories.css")), new URL("categories.css", dist));
 
 await writeFile(new URL("css.d.ts", dist), "export {};\n");
