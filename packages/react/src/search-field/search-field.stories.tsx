@@ -11,7 +11,7 @@ import LargeExample from "./examples/large.tsx";
 import OnABlockExample from "./examples/on-a-block.tsx";
 import OtherLanguageExample from "./examples/other-language.tsx";
 import SuggestionsExample from "./examples/suggestions.tsx";
-import { SearchField, type SearchSuggestion } from "./index.ts";
+import { SearchField, type SearchFieldSuggestion } from "./index.ts";
 
 const meta = {
   title: "Components/Search field",
@@ -61,7 +61,7 @@ export const InADialog: Story = {
   },
 };
 
-const works: SearchSuggestion[] = Array.from({ length: 24 }, (_, index) => ({
+const works: SearchFieldSuggestion[] = Array.from({ length: 24 }, (_, index) => ({
   text: "Untitled",
   note: `Woodcut, number ${index + 1}`,
   href: `#untitled-${index + 1}`,
@@ -99,7 +99,7 @@ export const InADrawerFromRightToLeft: Story = {
           <SearchField
             searchText="بحث"
             clearText="مسح"
-            countText={(count) => `الاقتراحات: ${count}`}
+            countText={({ total }) => `الاقتراحات: ${total}`}
             suggestions={[{ text: "كاتسوشيكا هوكوساي", note: "فنان", href: "#hokusai" }, { text: "الموجة العظيمة" }]}
           />
         </Field>

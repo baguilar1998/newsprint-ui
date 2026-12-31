@@ -8,7 +8,7 @@ import { Dialog } from "../dialog/index.ts";
 import { Drawer } from "../drawer/index.ts";
 import { Field } from "../field/index.ts";
 import InAHeader from "./examples/in-a-header.tsx";
-import { SearchField, type SearchFieldProps, type SearchSuggestion } from "./index.ts";
+import { SearchField, type SearchFieldProps, type SearchFieldSuggestion } from "./index.ts";
 
 const html = document.documentElement;
 const combobox = () => page.getByRole("combobox");
@@ -24,7 +24,7 @@ const activeText = () => {
   return id === null ? null : document.getElementById(id)!.firstElementChild!.textContent;
 };
 
-const works: SearchSuggestion[] = [
+const works: SearchFieldSuggestion[] = [
   { text: "Katsushika Hokusai", note: "Artist", href: "#hokusai" },
   { text: "waves" },
   { text: "Under the Wave", note: "Woodcut", href: "#under-the-wave" },
@@ -478,7 +478,7 @@ describe("waiting, and finding nothing", () => {
       searchText: "Rechercher",
       clearText: "Effacer",
       loadingText: "Recherche en cours…",
-      countText: (count: number) => (count ? `${count} idées` : "Rien"),
+      countText: ({ total }: { total: number }) => (total ? `${total} idées` : "Rien"),
     };
     const screen = await render(<Search {...words} />);
     await userEvent.type(combobox(), "w");

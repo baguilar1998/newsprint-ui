@@ -1,7 +1,7 @@
 import {
   Field,
   SearchField,
-  type SearchSuggestion,
+  type SearchFieldSuggestion,
 } from "newsprint-ui";
 import { useEffect, useState } from "react";
 
@@ -24,9 +24,9 @@ async function askServer(words: string) {
 export default function FromAServer() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
-  const [found, setFound] = useState<SearchSuggestion[]>(
-    [],
-  );
+  const [found, setFound] = useState<
+    SearchFieldSuggestion[]
+  >([]);
   const words = search.trim().toLowerCase();
 
   useEffect(() => {

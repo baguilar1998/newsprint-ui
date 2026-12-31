@@ -11,10 +11,10 @@ export default function OtherLanguage() {
             searchText="Rechercher"
             clearText="Effacer"
             loadingText="Recherche en cours…"
-            countText={(count) =>
-              count === 0
+            countText={({ total }) =>
+              total === 0
                 ? "Aucune suggestion"
-                : `${count} suggestion${count > 1 ? "s" : ""}`
+                : `${total} suggestion${total > 1 ? "s" : ""}`
             }
             suggestions={[
               { text: "estampe japonaise" },

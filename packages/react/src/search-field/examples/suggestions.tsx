@@ -1,11 +1,11 @@
 import {
   Field,
   SearchField,
-  type SearchSuggestion,
+  type SearchFieldSuggestion,
 } from "newsprint-ui";
 import { useState } from "react";
 
-const collection: SearchSuggestion[] = [
+const collection: SearchFieldSuggestion[] = [
   {
     text: "Katsushika Hokusai",
     note: "Artist, 1760 to 1849",
@@ -36,8 +36,9 @@ const collection: SearchSuggestion[] = [
   { text: "views of Mount Fuji" },
 ];
 
-const has = (words: string) => (one: SearchSuggestion) =>
-  `${one.text} ${one.note}`.toLowerCase().includes(words);
+const has =
+  (words: string) => (one: SearchFieldSuggestion) =>
+    `${one.text} ${one.note}`.toLowerCase().includes(words);
 
 export default function Suggestions() {
   const [search, setSearch] = useState("");
