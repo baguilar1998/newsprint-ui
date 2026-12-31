@@ -63,10 +63,6 @@ Bug reports, better words and small fixes are all welcome. For a new component, 
   <img src="https://contrib.rocks/image?repo=baguilar1998/newsprint-ui&max=100" alt="Everyone who has contributed to Newsprint UI">
 </a>
 
-## Support
-
-If Newsprint UI helps you, you can [buy me a coffee](https://buymeacoffee.com/YOUR-USERNAME).
-
 ## Licence
 
 The code is under the [MIT licence](LICENSE). The pictures come from [museums and photographers](mockups/SOURCES.md) that share them
