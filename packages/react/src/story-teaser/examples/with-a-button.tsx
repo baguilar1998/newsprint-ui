@@ -5,7 +5,7 @@ export default function WithAButton() {
   const [isSaved, setIsSaved] = useState(false);
   return (
     <StoryTeaser
-      variant="row"
+      variant="list"
       title={<a href="#mill">The mill by the river</a>}
       details="Textiles, by Tomas Adeyemi"
     >

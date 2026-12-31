@@ -6,7 +6,7 @@ export default function ArtworkOrShow() {
       style={{ display: "grid", gap: "var(--np-space-6)" }}
     >
       <StoryTeaser
-        variant="row"
+        variant="list"
         title={<a href="#weather">Paper Weather</a>}
         details={
           <>
@@ -16,7 +16,7 @@ export default function ArtworkOrShow() {
         }
       />
       <StoryTeaser
-        variant="row"
+        variant="list"
         title={
           <a href="#jug">
             <i>Jug and Lime</i>

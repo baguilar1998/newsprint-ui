@@ -75,7 +75,7 @@ function LargeSkeleton() {
   const [loading, setLoading] = useState(true);
   const show = (
     <StoryTeaser
-      variant="row"
+      variant="list"
       title={loading ? <Skeleton /> : <a href="#options">Paper Weather</a>}
       details={loading ? <Skeleton /> : "Until 28 February"}
     />

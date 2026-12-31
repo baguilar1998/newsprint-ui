@@ -90,7 +90,7 @@ describe("a picture", () => {
 
   test.each<[string, (picture: ReactNode) => ReactNode]>([
     ["a teaser", (picture) => <StoryTeaser title="High tide" picture={picture} />],
-    ["a row", (picture) => <StoryTeaser variant="row" title="High tide" picture={picture} />],
+    ["a row", (picture) => <StoryTeaser variant="list" title="High tide" picture={picture} />],
     ["a lead", (picture) => <StoryTeaser variant="lead" title="High tide" picture={picture} />],
     ["an opinion", (picture) => <StoryTeaser variant="opinion" title="High tide" picture={picture} />],
     ["a figure", (picture) => <Figure>{picture}</Figure>],

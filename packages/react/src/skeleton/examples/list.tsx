@@ -14,7 +14,7 @@ export default function List() {
         {rows.map((row) => (
           <StoryTeaser
             key={row}
-            variant="row"
+            variant="list"
             title={<Skeleton />}
             details={<Skeleton />}
           />

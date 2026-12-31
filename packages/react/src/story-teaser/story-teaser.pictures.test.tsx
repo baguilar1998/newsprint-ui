@@ -34,7 +34,7 @@ test.each([
           style={{ width: 170 }}
         />
         <StoryTeaser
-          variant="row"
+          variant="list"
           title={<a href="#jug">A jug and one lime</a>}
           picture={<img {...jug} alt="" />}
           summary="It took a year."

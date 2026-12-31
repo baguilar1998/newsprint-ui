@@ -13,7 +13,7 @@ export default function List() {
       {stories.map(([title, author]) => (
         <StoryTeaser
           key={title}
-          variant="row"
+          variant="list"
           title={<a href="#story">{title}</a>}
           details={`By ${author}`}
         />

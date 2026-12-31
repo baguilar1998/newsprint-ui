@@ -325,17 +325,17 @@ export const FrontPage: Story = {
         <PageSection title="Shows">
           <StoryGrid layout="list">
             <StoryTeaser
-              variant="row"
+              variant="list"
               title={<a href="#weather">Paper Weather</a>}
               details="Harbour Print Room, Bristol. Until 28 February"
             />
             <StoryTeaser
-              variant="row"
+              variant="list"
               title={<a href="#frame">Everything but the Frame</a>}
               details="Kiln Street Gallery, Chicago. Until 7 March"
             />
             <StoryTeaser
-              variant="row"
+              variant="list"
               title={<a href="#looms">Slow Looms</a>}
               details="Museum of Work, Norrköping. Opens 16 January"
             />
@@ -344,22 +344,22 @@ export const FrontPage: Story = {
         <PageSection title="Short reads">
           <StoryGrid layout="list">
             <StoryTeaser
-              variant="row"
+              variant="list"
               title={<a href="#number">What the number under a print really tells you</a>}
               details={by("Printmaking", "blue", "Marc Oyelaran")}
             />
             <StoryTeaser
-              variant="row"
+              variant="list"
               title={<a href="#mill">The mill that still weaves by the inch</a>}
               details={by("Textiles", "pink", "Tomas Adeyemi")}
             />
             <StoryTeaser
-              variant="row"
+              variant="list"
               title={<a href="#footnote">Letters: in defence of the footnote</a>}
               details={by("Books", "teal", "our readers")}
             />
             <StoryTeaser
-              variant="row"
+              variant="list"
               title={<a href="#seaweed">The first photobook was about seaweed</a>}
               details={by("Books", "teal", "Ines Calloway")}
             />
@@ -509,13 +509,13 @@ export const Recipe: Story = {
         <PageSection title="Try next">
           <StoryGrid layout="list">
             <StoryTeaser
-              variant="row"
+              variant="list"
               title={<a href="#oaxaca">Oaxaca Old Fashioned</a>}
               summary="An old fashioned that went to the desert."
               details={by("Mezcal", "mezcal", "Sol Reyes")}
             />
             <StoryTeaser
-              variant="row"
+              variant="list"
               title={<a href="#plane">Paper Plane</a>}
               summary="Equal parts, no regrets."
               details={by("Whiskey", "whiskey", "Mira Castellano")}

@@ -169,7 +169,7 @@ export const OneOrTwo: Story = {
 export const Many: Story = { args: { children: Object.values(stories) } };
 export const ManyInASection: Story = { render: () => <ManyExample /> };
 
-const longWords = (variant: "picture" | "row") =>
+const longWords = (variant: "picture" | "list") =>
   ["Donaudampfschifffahrtsgesellschaftskapitän", "Ink", "Photographs of British Algae: Cyanotype Impressions"].map(
     (title) => (
       <StoryTeaser
@@ -188,7 +188,7 @@ export const LongWords: Story = {
       <StoryGrid>{longWords("picture")}</StoryGrid>
       <Column>
         <StoryGrid layout="list" style={{ marginTop: "var(--np-space-16)" }}>
-          {longWords("row")}
+          {longWords("list")}
         </StoryGrid>
       </Column>
     </>
@@ -211,7 +211,7 @@ const Look = () => (
     </StoryGrid>
     <StoryGrid layout="list" style={{ marginTop: "var(--np-space-12)" }}>
       <StoryTeaser
-        variant="row"
+        variant="list"
         title={
           <a href="#hover" className="is-hover">
             Hover
@@ -220,7 +220,7 @@ const Look = () => (
         details="By our readers"
       />
       <StoryTeaser
-        variant="row"
+        variant="list"
         title={
           <a href="#pressed" className="is-pressed">
             Pressed

@@ -1,9 +1,9 @@
 import { StoryTeaser } from "newsprint-ui";
 
-export default function Row() {
+export default function List() {
   return (
     <StoryTeaser
-      variant="row"
+      variant="list"
       title={
         <a href="#footnote">In defence of the footnote</a>
       }

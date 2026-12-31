@@ -29,12 +29,12 @@ export function Sample({ scheme }: { scheme: SchemeName }) {
       <div className="maker-part">
         <StoryGrid layout="list">
           <StoryTeaser
-            variant="row"
+            variant="list"
             title={<a href="#sample">A crooked stair in Chartres</a>}
             details={<StoryLabel block="stone">Photography</StoryLabel>}
           />
           <StoryTeaser
-            variant="row"
+            variant="list"
             title={<a href="#sample">Apples, and nothing else</a>}
             details={<StoryLabel block="orange">Painting</StoryLabel>}
           />

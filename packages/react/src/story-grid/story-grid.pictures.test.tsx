@@ -21,7 +21,7 @@ const pictures = [
 ));
 
 const rows = ["The number under a print", "The mill that weaves by the inch", "Letters"].map((name) => (
-  <StoryTeaser key={name} variant="row" title={<a href="#story">{name}</a>} details="By our readers" />
+  <StoryTeaser key={name} variant="list" title={<a href="#story">{name}</a>} details="By our readers" />
 ));
 
 const Stories = () => (

@@ -85,9 +85,9 @@ function Loads({ seconds }: { seconds: number }) {
         <ListExample />
       ) : (
         <StoryGrid layout="list">
-          <StoryTeaser variant="row" title={<a href="#weather">Paper Weather</a>} details="Until 28 February" />
-          <StoryTeaser variant="row" title={<a href="#frame">Off the Frame</a>} details="Until 7 March" />
-          <StoryTeaser variant="row" title={<a href="#looms">Slow Looms</a>} details="From 16 January" />
+          <StoryTeaser variant="list" title={<a href="#weather">Paper Weather</a>} details="Until 28 February" />
+          <StoryTeaser variant="list" title={<a href="#frame">Off the Frame</a>} details="Until 7 March" />
+          <StoryTeaser variant="list" title={<a href="#looms">Slow Looms</a>} details="From 16 January" />
         </StoryGrid>
       )}
     </div>

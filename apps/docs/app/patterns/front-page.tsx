@@ -100,17 +100,17 @@ export default function FrontPage() {
       <PageSection title="Shows">
         <StoryGrid layout="list">
           <StoryTeaser
-            variant="row"
+            variant="list"
             title={<a href="#weather">Paper Weather</a>}
             details="Harbour Print Room, Bristol. Until 28 February"
           />
           <StoryTeaser
-            variant="row"
+            variant="list"
             title={<a href="#frame">Everything but the Frame</a>}
             details="Kiln Street Gallery, Chicago. Until 7 March"
           />
           <StoryTeaser
-            variant="row"
+            variant="list"
             title={<a href="#looms">Slow Looms</a>}
             details="Museum of Work, Norrköping. Opens 16 January"
           />
@@ -119,7 +119,7 @@ export default function FrontPage() {
       <PageSection title="Short reads">
         <StoryGrid layout="list">
           <StoryTeaser
-            variant="row"
+            variant="list"
             title={
               <a href="#number">
                 What the number under a print really tells you
@@ -133,7 +133,7 @@ export default function FrontPage() {
             }
           />
           <StoryTeaser
-            variant="row"
+            variant="list"
             title={
               <a href="#mill">
                 The mill that still weaves by the inch
@@ -147,7 +147,7 @@ export default function FrontPage() {
             }
           />
           <StoryTeaser
-            variant="row"
+            variant="list"
             title={
               <a href="#footnote">
                 Letters: in defence of the footnote
@@ -158,7 +158,7 @@ export default function FrontPage() {
             }
           />
           <StoryTeaser
-            variant="row"
+            variant="list"
             title={
               <a href="#seaweed">
                 The first photobook was about seaweed
