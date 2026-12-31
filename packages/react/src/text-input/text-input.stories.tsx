@@ -39,7 +39,7 @@ export const OpenCalendarFromRightToLeft: Story = {
   render: () => (
     <div dir="rtl" lang="ar" data-np-block="teal" style={{ minHeight: "32rem", padding: "var(--np-space-4)" }}>
       <Field label="يوم الزيارة">
-        <TextInput type="date" defaultValue="2026-12-18" dateWords={{ open: "اختر تاريخًا" }} />
+        <TextInput type="date" defaultValue="2026-12-18" calendarText="اختر تاريخًا" />
       </Field>
     </div>
   ),

@@ -1,4 +1,4 @@
-import { type ComponentType, createContext, type ReactNode, useContext } from "react";
+import { type ComponentType, createContext, Fragment, type ReactNode, useContext } from "react";
 import { Link } from "react-router";
 import { Code, More, mdxComponents } from "./mdx.tsx";
 import { playgroundPathOf } from "./pages.ts";
@@ -100,6 +100,18 @@ function LightAndDark() {
   );
 }
 
+/** On a small phone, a name such as "previousMonthText" goes on to a second line, between two of its words. */
+const breakable = (name: string) =>
+  name.length > 14
+    ? name.split(/(?=[A-Z])/).map((word, index) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: the words of a name never move
+        <Fragment key={index}>
+          {index > 0 && <wbr />}
+          {word}
+        </Fragment>
+      ))
+    : name;
+
 function Props({ of: component }: { of?: string }) {
   const { props } = useDocs().docs;
   const rows = component ? props[component] : Object.values(props)[0];
@@ -117,7 +129,7 @@ function Props({ of: component }: { of?: string }) {
         {rows.map(({ name, type, description, defaultValue, required }) => (
           <tr key={name}>
             <th scope="row">
-              <code>{name}</code>
+              <code>{breakable(name)}</code>
             </th>
             <td>
               <code>{type}</code>
