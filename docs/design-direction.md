@@ -245,8 +245,9 @@ Approved by Brian in step 3. It is the only page where pictures move, apart from
 
 - Flat shapes in the category colours rearrange on a white wall, every 4 seconds. A Pause button is always there.
 - Beside the reasons to use the library, the shapes rearrange as the reader scrolls. On a phone, each reason has its own picture.
-- It ends with one show, made twice: as a page for an app, and with Newsprint UI. Visitors drag a line between them. The app side is
-  a parody, so it is the only place with a gradient, shadows and rounded cards. Under it are four numbers, all true.
+- It ends with "Go on, break it": the page of a small print room, made only from components. Visitors choose what happens to it, such
+  as an endless headline, a lost picture, a very small phone or an edition in Arabic, one by one or all at once. Asked for by Brian on
+  30 December 2026, in place of one show made twice. Brian has not judged it yet.
 - For people who ask for less motion, the wall waits for Play, and shapes change place without sliding.
 
 ## What to avoid
