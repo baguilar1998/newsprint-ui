@@ -183,13 +183,28 @@ async function checkEveryExample({ check, open }: Checks) {
   const alone = await open("/playground/preview/");
   const problems = await alone.evaluate(async (examples) => {
     const found: string[] = [];
+    const heard = new Set<string>();
     window.addEventListener("message", ({ data }) => {
-      if (data.kind === "result" && data.problem) found.push(`${data.id}: ${data.problem.text}`);
+      if (data.kind !== "result") return;
+      heard.add(data.id);
+      if (data.problem) found.push(`${data.id}: ${data.problem.text}`);
     });
+    const comes = async (isThere: () => boolean, patience: number) => {
+      const end = performance.now() + patience;
+      while (!isThere() && performance.now() < end) await new Promise((done) => setTimeout(done, 5));
+      return isThere();
+    };
+    const work = () => document.querySelector(".preview")?.firstChild;
+
     for (const { id, code } of examples) {
-      window.postMessage({ kind: "code", id, code }, location.origin);
+      const last = work();
+      const send = () => window.postMessage({ kind: "code", id, code }, location.origin);
+      send();
+      // A slow page may not listen yet when the first example comes.
+      for (let tries = 0; tries < 10 && !(await comes(() => heard.has(id), 500)); tries++) send();
+      if (!(await comes(() => Boolean(work()) && work() !== last, 5000))) found.push(`${id}: it shows nothing`);
+      // A mistake after the first look needs a moment to be heard.
       await new Promise((done) => setTimeout(done, 30));
-      if (!document.querySelector(".preview")?.firstChild) found.push(`${id}: it shows nothing`);
     }
     return found;
   }, examples);
