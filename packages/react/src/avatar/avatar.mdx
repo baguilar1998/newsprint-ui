@@ -71,7 +71,7 @@ Inside a block, the initials are dark on white.
 | Size | Square | Beside |
 | --- | --- | --- |
 | `small` | 32px | One line, such as the name above a comment |
-| `medium` | 48px | Two lines, such as a name and a date |
+| `base` | 48px | Two lines, such as a name and a date |
 | `large` | 96px | A few sentences about the person |
 
 They grow with the reader's own text size.
@@ -145,7 +145,7 @@ All attributes of a normal `<span>` also work, including `ref`, `className` and 
 <Section title="Your own CSS">
 
 The styles are in the cascade layer `newsprint`, so your own CSS wins without `!important`. The class names stay the same between
-versions: `np-avatar`, `np-avatar-initials`, `np-avatar-small`, `np-avatar-medium` and `np-avatar-large`.
+versions: `np-avatar`, `np-avatar-initials`, `np-avatar-small`, `np-avatar-base` and `np-avatar-large`.
 
 For another size, set `--np-avatar-size`. The corners follow the theme's `--np-corner`, and are square by default. For round
 pictures only, set `border-radius: 50%` on `np-avatar`.
