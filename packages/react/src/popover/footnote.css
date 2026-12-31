@@ -1,0 +1,108 @@
+@layer newsprint.components {
+  .np-footnote {
+    anchor-scope: --np-footnote;
+  }
+
+  .np-footnote-mark {
+    anchor-name: --np-footnote;
+    position: relative;
+    padding-block: 0.12em;
+  }
+
+  .np-footnote-mark > label {
+    cursor: pointer;
+  }
+
+  .np-footnote-word > .np-footnote-mark > label {
+    text-decoration: underline dotted 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .np-footnote-number > .np-footnote-mark {
+    padding-inline-start: 0.1em;
+    white-space: nowrap;
+  }
+
+  .np-footnote-number > .np-footnote-mark > label {
+    font-family: var(--np-font-control);
+    font-size: 0.75em;
+    font-weight: var(--np-weight-control);
+    line-height: 0;
+    vertical-align: super;
+  }
+
+  /* As high as one line. When a word breaks over two lines, its label takes the rest. */
+  .np-footnote-mark > button {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 1em;
+    block-size: min(100%, 1.55em);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* A number is small, so its button also covers the space after it. */
+  .np-footnote-number > .np-footnote-mark > button {
+    min-inline-size: 0;
+    inline-size: calc(100% + 0.25em);
+  }
+
+  .np-footnote-mark:has(> button:focus-visible) > label {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+  }
+
+  @media (hover: hover) {
+    .np-footnote-mark:hover > label {
+      text-decoration: underline 2px;
+    }
+  }
+
+  .np-footnote-note {
+    padding: var(--np-space-3) var(--np-space-4);
+    font-size: var(--np-text-small);
+    line-height: var(--np-line-height-small);
+  }
+
+  /* Safari would draw the focus after a tap too. The note is not in the Tab order, and its edge shows where focus is. */
+  .np-footnote-note:focus-visible {
+    outline: none;
+  }
+
+  @supports (inset-block-start: anchor(self-end)) and (position-anchor: auto) {
+    .np-footnote-note[popover] {
+      position-anchor: --np-footnote;
+    }
+  }
+
+  .np-footnote-bracket {
+    display: none;
+  }
+
+  /* On paper, the note stands in brackets in its sentence. */
+  @media print {
+    .np-footnote-note {
+      display: inline;
+      position: static;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-size: 0.85em;
+    }
+
+    .np-footnote-bracket {
+      display: inline;
+    }
+  }
+}

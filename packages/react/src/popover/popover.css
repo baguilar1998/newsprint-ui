@@ -1,0 +1,177 @@
+@layer newsprint.components {
+  .np-popover {
+    --np-popover-width: min(20rem, 100vw - 2 * var(--np-space-4));
+    box-sizing: border-box;
+    inline-size: max-content;
+    max-inline-size: var(--np-popover-width);
+    max-block-size: calc(100dvh - 2 * var(--np-space-2));
+    padding: var(--np-space-4);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: var(--np-line-width) solid var(--np-color-field);
+    border-radius: var(--np-corner);
+    background-color: var(--np-color-page);
+    color: var(--np-color-ink);
+    font-family: var(--np-font-control);
+    font-size: var(--np-text-base);
+    font-style: normal;
+    font-weight: var(--np-weight-text);
+    line-height: var(--np-line-height-base);
+    letter-spacing: normal;
+    text-align: start;
+    text-indent: 0;
+    text-transform: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* Stronger than the space that ArticleText gives the parts inside it. */
+  .np-popover[popover] {
+    margin: auto;
+  }
+
+  .np-popover:focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+  }
+
+  /* Without this, it opens in the middle of the window. Chrome tries five places at most. */
+  @supports (inset-block-start: anchor(self-end)) and (position-anchor: auto) {
+    .np-popover[popover] {
+      --np-popover-from-start: max(
+        var(--np-space-4),
+        min(anchor(self-start), 100% - var(--np-popover-width) - var(--np-space-4))
+      );
+      position-anchor: auto;
+      position-try-fallbacks:
+        flip-inline,
+        flip-block,
+        flip-block flip-inline,
+        --np-popover-long,
+        --np-popover-low;
+      inset-block: calc(anchor(self-end) + var(--np-space-2)) auto;
+      inset-inline: anchor(self-start) auto;
+      margin-block: 0 var(--np-space-2);
+      margin-inline: 0 var(--np-space-4);
+    }
+
+    /* Too narrow to line up with a side of every button, so it may move along. */
+    @media (max-width: 42rem) {
+      .np-popover[popover] {
+        position-try-fallbacks:
+          flip-block,
+          --np-popover-long,
+          --np-popover-long flip-block,
+          --np-popover-low;
+        inline-size: var(--np-popover-width);
+        inset-inline: var(--np-popover-from-start) auto;
+        margin-inline: 0;
+      }
+    }
+  }
+
+  /* As high as the room beside the button. The words scroll. */
+  @position-try --np-popover-long {
+    inline-size: var(--np-popover-width);
+    block-size: auto;
+    min-block-size: 12rem;
+    align-self: stretch;
+    inset-block: calc(anchor(self-end) + var(--np-space-2)) var(--np-space-2);
+    inset-inline: var(--np-popover-from-start) auto;
+    margin: 0;
+  }
+
+  /* For a low window, with no room above or below the button. */
+  @position-try --np-popover-low {
+    inline-size: var(--np-popover-width);
+    inset-block: auto var(--np-space-2);
+    inset-inline: var(--np-popover-from-start) auto;
+    margin: 0;
+  }
+
+  .np-popover > :where(p, ul, ol, nav):not([class^="np-"]),
+  .np-popover > nav > :where(ul, ol):not([class^="np-"]) {
+    display: block;
+    margin: 0;
+  }
+
+  .np-popover > * + :where(p, ul, ol, nav):not([class^="np-"], :empty) {
+    margin-block-start: var(--np-space-3);
+  }
+
+  .np-popover a:not([class^="np-"]) {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--np-link-line-color, currentColor);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    .np-popover a:not([class^="np-"]):hover {
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .np-popover a:not([class^="np-"]):active {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 3px;
+  }
+
+  .np-popover a:not([class^="np-"]):focus-visible {
+    outline: var(--np-focus-width) solid var(--np-color-focus);
+  }
+
+  /* A list of links and buttons is a list of rows. */
+  .np-popover:has(> :is(ul, nav):first-child) {
+    padding-block-start: var(--np-space-2);
+  }
+
+  .np-popover:has(> :is(ul, nav):last-child, > :is(ul, nav) + p:empty) {
+    padding-block-end: var(--np-space-2);
+  }
+
+  :is(.np-popover, .np-popover > nav) > ul:not([class^="np-"]) {
+    padding: 0;
+    list-style: none;
+  }
+
+  :is(.np-popover, .np-popover > nav) > ul:not([class^="np-"]) > li > :is(a, button):not([class^="np-"]) {
+    display: block;
+    box-sizing: border-box;
+    inline-size: calc(100% + 2 * var(--np-space-2));
+    max-inline-size: none;
+    min-block-size: var(--np-control-size);
+    margin: 0 calc(-1 * var(--np-space-2));
+    padding: max(var(--np-space-2), (var(--np-control-size) - 1lh) / 2) var(--np-space-2);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--np-weight-control);
+    letter-spacing: inherit;
+    text-align: start;
+    text-decoration-line: none;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: var(--np-line-current-width);
+    text-underline-offset: 0.4em;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: var(--np-focus-width) solid var(--np-color-focus);
+      outline-offset: calc(-1 * var(--np-focus-width));
+    }
+
+    &:is(:active, [aria-current]:not([aria-current="false"])) {
+      text-decoration-line: underline;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-line: underline;
+        text-decoration-thickness: var(--np-line-current-width);
+      }
+    }
+  }
+}

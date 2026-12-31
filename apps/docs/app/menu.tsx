@@ -7,16 +7,23 @@ import { useMenu } from "./use-menu.ts";
 const before = [{ path: "/start", name: "Start" }, foundationsPage];
 const after = [patternsPage, releasesPage];
 
-const longest = Math.max(...pageGroups.map(({ pages }) => pages.length));
+const columnCount = 4;
 
-/** Short groups share a column, so that no column is much longer than the longest group. */
-const columns: PageGroup[][] = [];
-for (const group of pageGroups) {
-  const last = columns.at(-1);
-  const used = last?.flatMap(({ pages }) => pages).length ?? longest;
-  if (last && used + group.pages.length <= longest) last.push(group);
-  else columns.push([group]);
+/** Short groups share a column, as long as it does not get longer than the limit. */
+function inColumns(limit: number) {
+  const columns: PageGroup[][] = [];
+  for (const group of pageGroups) {
+    const last = columns.at(-1);
+    const used = last?.flatMap(({ pages }) => pages).length ?? limit;
+    if (last && used + group.pages.length <= limit) last.push(group);
+    else columns.push([group]);
+  }
+  return columns;
 }
+
+let limit = Math.max(...pageGroups.map(({ pages }) => pages.length));
+while (inColumns(limit).length > columnCount) limit++;
+const columns = inColumns(limit);
 
 const links = (pages: { path: string; name: string }[]) =>
   pages.map(({ path, name }) => (

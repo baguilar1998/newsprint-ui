@@ -208,7 +208,7 @@ skeleton and the spinner repeat. People who ask for less motion get none.
 
 ## Lists that open
 
-- The list of a select and the calendar of a date are page coloured, with the same thin edge as their box, and no shadow.
+- The list of a select, the calendar of a date and a popover are page coloured, with the same thin edge as their box, and no shadow.
 - The chosen one is filled with ink. Hover underlines the words.
 - Phones keep their own pickers, which people know and which are easier to touch.
 
@@ -303,6 +303,10 @@ These are not in the mockup. Brian judges each one when it is first built.
   then the results in the same place. A result is a flat ink bar, 12px high, with the words and the percentage above it and a thin line
   under its whole width. When the reader has voted, the other bars are ink at 55%, which is at least 3:1 on the page and on every block.
   A bar counts as a line, so it never has a block colour. It does not grow or slide. Brian has not judged it yet.
+- Popover, with footnotes and hard words. Asked for by Brian on 30 December 2026 and built without a mockup: a panel in the page
+  colour, 320px wide at most, with the thin edge of the lists that open and no arrow. It opens at once, 8px below the start of its
+  button. Links in it are rows without lines. A footnote is a small bold number in the control font, and a hard word has a dotted line
+  under it, so that neither looks like a link. On paper, the note stands in brackets. Brian has not judged it yet.
 
 ## What was checked
 

@@ -22,6 +22,7 @@ export * from "./notice/index.ts";
 export * from "./page-section/index.ts";
 export * from "./pagination/index.ts";
 export * from "./poll/index.ts";
+export * from "./popover/index.ts";
 export * from "./pull-quote/index.ts";
 export * from "./questionnaire/index.ts";
 export * from "./radio-group/index.ts";
