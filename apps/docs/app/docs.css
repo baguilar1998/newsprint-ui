@@ -1,4 +1,5 @@
-.page .np-skip-link {
+.page .np-skip-link,
+.preview .np-skip-link {
   position: static;
   max-width: 100%;
   clip-path: none;
@@ -156,7 +157,7 @@
   margin-left: auto;
 }
 
-@media (max-width: 66rem) {
+@media (max-width: 76rem) {
   .top {
     gap: var(--np-space-4);
   }
@@ -437,6 +438,23 @@
 .caption .option {
   margin-top: var(--np-space-1);
   color: var(--np-color-soft);
+}
+
+/* The link stays on the line of "Code", and goes below the code when it is open. */
+.caption-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--np-space-6);
+}
+
+.caption-links details[open] {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+
+.caption-links > a {
+  font-weight: var(--np-weight-control);
+  line-height: var(--np-control-size);
 }
 
 .gallery-pages {
@@ -778,6 +796,21 @@
 .section > div > .rows:first-child > li:first-child {
   padding-top: 0;
   border-top: 0;
+}
+
+/* A part of a page touches the edges, as it does on a site. Everything else has some room. */
+.preview:not(:has(> .np-layout:not(.np-artwork-facts))) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--np-space-2);
+  align-items: start;
+  padding: var(--np-space-6);
+}
+
+/* Small things stand beside each other, and the others get the whole width. */
+.preview > :not(.np-button, .np-icon-button, .np-avatar, .np-story-label, .np-link, svg, dialog, [popover]) {
+  width: 100%;
+  min-width: 0;
 }
 
 .maker {

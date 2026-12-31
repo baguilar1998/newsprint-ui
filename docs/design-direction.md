@@ -252,6 +252,13 @@ Approved by Brian in step 3. It is the only page where pictures move, apart from
   30 December 2026, in place of one show made twice. Brian has not judged it yet.
 - For people who ask for less motion, the wall waits for Play, and shapes change place without sliding.
 
+## The docs playground
+
+- It is a code editor in a window of its own, without the docs around it: examples on the left, code in the middle, the
+  result on the right, and problems along the bottom. A phone shows one of these at a time. Brian asked for an editor
+  in place of a form on a page. Brian has not judged this one yet.
+- There is no link that carries someone's code. Opening it would run a stranger's code on our site.
+
 ## What to avoid
 
 - Gradients, shadows, rounded cards, and boxes around things that a line or space can separate.

@@ -55,6 +55,7 @@ import source${index} from ${path(`examples/${file}?raw`)};`,
   )
   .join("")}
 export default {
+  slug: ${JSON.stringify(name)},
   Text,
   props: ${JSON.stringify(Object.fromEntries(props))},
   examples: {

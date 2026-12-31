@@ -1,5 +1,7 @@
 import { type ComponentType, createContext, type ReactNode, useContext } from "react";
+import { Link } from "react-router";
 import { Code, More, mdxComponents } from "./mdx.tsx";
+import { playgroundPathOf } from "./pages.ts";
 import { Canvas, type Prints, PrintsContext, usePrint } from "./print.tsx";
 
 export interface Prop {
@@ -11,6 +13,7 @@ export interface Prop {
 }
 
 export interface ComponentDocs {
+  slug: string;
   Text: ComponentType<{ components: object }>;
   examples: Record<string, { Live: ComponentType; source: string }>;
   /** By the name of each component in the folder. The page's own component comes first. */
@@ -46,7 +49,8 @@ const widths = {
 };
 
 function Work({ name, title, option, children }: { name: string; title: string; option: string; children: ReactNode }) {
-  const example = useDocs().docs.examples[name];
+  const { slug, examples } = useDocs().docs;
+  const example = examples[name];
   const print = usePrint(name);
   if (!example) throw new Error(`There is no example called ${name}`);
   return (
@@ -60,11 +64,16 @@ function Work({ name, title, option, children }: { name: string; title: string; 
           <code>{option}</code>
         </p>
         {children}
-        <More title="Code">
-          <Code>
-            <code>{example.source.trim()}</code>
-          </Code>
-        </More>
+        <div className="caption-links">
+          <More title="Code">
+            <Code>
+              <code>{example.source.trim()}</code>
+            </Code>
+          </More>
+          <Link to={playgroundPathOf(`${slug}/${name}`)}>
+            Try it<span className="np-visually-hidden"> in the playground: {title}</span>
+          </Link>
+        </div>
       </div>
     </li>
   );

@@ -51,7 +51,7 @@ export async function checkMenu({ check, open }: Checks) {
 
 /** The menu, the pattern pages, the choice of light or dark, and addresses that do not exist. */
 export async function checkSite({ check, open }: Checks) {
-  for (const width of [320, 390, 720, 1440]) {
+  for (const width of [320, 390, 720, 1100, 1220, 1440]) {
     const page = await open("/components/tabs/", { viewport: { width, height: 900 } });
     const menu = page.getByRole("navigation", { name: "Docs" });
     const title = page.getByRole("heading", { level: 1 });
@@ -62,7 +62,16 @@ export async function checkSite({ check, open }: Checks) {
     const height = await page.locator(".top").evaluate((top) => top.getBoundingClientRect().height);
     check(height === 68, `the header at ${width}px is ${height}px high, so it wraps`);
     const links = await menu.getByRole("link").allInnerTexts();
-    for (const name of ["Start", "Foundations", "Patterns", "Releases", "Button", "Dialog", "Artwork facts"]) {
+    for (const name of [
+      "Start",
+      "Foundations",
+      "Playground",
+      "Patterns",
+      "Releases",
+      "Button",
+      "Dialog",
+      "Artwork facts",
+    ]) {
       check(links.filter((link) => link === name).length === 1, `the menu at ${width}px does not show ${name} once`);
     }
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
