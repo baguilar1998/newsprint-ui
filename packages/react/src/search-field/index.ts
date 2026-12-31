@@ -1,7 +1,8 @@
 export {
   SearchField,
+  type SearchFieldCount,
+  type SearchFieldLinkProps,
   type SearchFieldProps,
   type SearchFieldSize,
-  type SearchSuggestion,
-  type SuggestionLinkProps,
+  type SearchFieldSuggestion,
 } from "./search-field.tsx";

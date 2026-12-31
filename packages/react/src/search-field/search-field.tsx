@@ -23,7 +23,7 @@ import { useIsLate, useWhenQuiet } from "./use-timing.ts";
 
 export type SearchFieldSize = "base" | "large";
 
-export interface SearchSuggestion {
+export interface SearchFieldSuggestion {
   text: string;
   /** A second, soft line, such as "Artist" or a date. */
   note?: string;
@@ -31,7 +31,7 @@ export interface SearchSuggestion {
   href?: string;
 }
 
-export interface SuggestionLinkProps {
+export interface SearchFieldLinkProps {
   href: string;
   id: string;
   role: "option";
@@ -41,13 +41,18 @@ export interface SuggestionLinkProps {
   children: ReactNode;
 }
 
+export interface SearchFieldCount {
+  /** How many suggestions there are. */
+  total: number;
+}
+
 export interface SearchFieldProps extends Omit<ComponentProps<"input">, "role" | "size" | "type"> {
   /** What to show under the box for the words in it. Start with an empty list. Without it, this is a plain search box. */
-  suggestions?: SearchSuggestion[];
+  suggestions?: SearchFieldSuggestion[];
   /** Set it to true while your server looks for suggestions. */
   loading?: boolean;
   /** Draws each suggestion that has an href with the Link of your router. Pass on everything that it gets. */
-  renderLink?: (props: SuggestionLinkProps) => ReactNode;
+  renderLink?: (props: SearchFieldLinkProps) => ReactNode;
   /** Use large at the top of a search page. */
   size?: SearchFieldSize;
   /** The name of the button that searches. */
@@ -57,15 +62,15 @@ export interface SearchFieldProps extends Omit<ComponentProps<"input">, "role" |
   /** Shown and read out while loading, when there are no suggestions yet. */
   loadingText?: string;
   /** How many suggestions there are. It is read out, and with 0 also shown. */
-  countText?: (count: number) => string;
+  countText?: (count: SearchFieldCount) => string;
 }
 
-const defaultCountText = (count: number) => {
-  if (count === 0) return "No suggestions";
-  return count === 1 ? "1 suggestion" : `${count} suggestions`;
+const defaultCountText = ({ total }: SearchFieldCount) => {
+  if (total === 0) return "No suggestions";
+  return total === 1 ? "1 suggestion" : `${total} suggestions`;
 };
 
-const isSame = (one?: SearchSuggestion, other?: SearchSuggestion) =>
+const isSame = (one?: SearchFieldSuggestion, other?: SearchFieldSuggestion) =>
   one?.text === other?.text && one?.note === other?.note && one?.href === other?.href;
 
 // Safari has already ended the composition when its Enter arrives, but keeps this key code.
@@ -98,7 +103,7 @@ export function SearchField({
 
   const [isOpen, setIsOpen] = useState(false);
   const [typed, setTyped] = useState("");
-  const [active, setActive] = useState<{ index: number; suggestion?: SearchSuggestion }>({ index: -1 });
+  const [active, setActive] = useState<{ index: number; suggestion?: SearchFieldSuggestion }>({ index: -1 });
 
   const control = useFieldControl(props);
   const canType = !control.disabled && !control.readOnly;
@@ -111,10 +116,10 @@ export function SearchField({
   const isLate = useIsLate(showsList || wantsMessage);
   const showsMessage = wantsMessage && isLate;
   const isShown = showsList || showsMessage;
-  const message = loading ? loadingText : countText(0);
+  const message = loading ? loadingText : countText({ total: 0 });
   // An answer that comes late can put another suggestion in the same place.
   const activeIndex = showsList && isSame(list[active.index], active.suggestion) ? active.index : -1;
-  const status = useWhenQuiet(showsMessage ? message : showsList ? countText(count) : "", typed);
+  const status = useWhenQuiet(showsMessage ? message : showsList ? countText({ total: count }) : "", typed);
   const optionId = (index: number) => `${listId}-${index}`;
   const activeId = activeIndex < 0 ? undefined : optionId(activeIndex);
 
@@ -252,7 +257,9 @@ export function SearchField({
           className="np-search-field-panel"
           onMouseDown={keepFocusInBox}
           onClick={choose}
-          {...(showsList ? { id: listId, role: "listbox", "aria-label": countText(count) } : { "aria-hidden": true })}
+          {...(showsList
+            ? { id: listId, role: "listbox", "aria-label": countText({ total: count }) }
+            : { "aria-hidden": true })}
         >
           {showsList
             ? list.map(({ text, note, href }, index) => {

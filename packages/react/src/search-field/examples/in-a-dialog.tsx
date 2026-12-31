@@ -3,12 +3,12 @@ import {
   Dialog,
   Field,
   SearchField,
+  type SearchFieldSuggestion,
   SearchIcon,
-  type SearchSuggestion,
 } from "newsprint-ui";
 import { useRef, useState } from "react";
 
-const stories: SearchSuggestion[] = [
+const stories: SearchFieldSuggestion[] = [
   { text: "After the wave", href: "#after", note: "Essay" },
   { text: "Under the wave", href: "#under", note: "Essay" },
   {
