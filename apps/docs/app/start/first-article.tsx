@@ -59,14 +59,14 @@ export default function FirstArticle() {
         <PageSection title="More stories">
           <StoryGrid layout="list">
             <StoryTeaser
-              variant="row"
+              variant="list"
               title={
                 <a href="#horses">Rosa Bonheur goes to market</a>
               }
               details="By Hanna Lindqvist"
             />
             <StoryTeaser
-              variant="row"
+              variant="list"
               title={<a href="#stair">A crooked stair in Chartres</a>}
               details="By Marc Oyelaran"
             />

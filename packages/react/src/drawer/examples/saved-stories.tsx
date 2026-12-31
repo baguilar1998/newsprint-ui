@@ -18,7 +18,7 @@ export default function SavedStories() {
         {stories.map(({ title, minutes }) => (
           <StoryTeaser
             key={title}
-            variant="row"
+            variant="list"
             title={<a href="#story">{title}</a>}
             details={`${minutes} minutes`}
           />

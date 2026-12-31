@@ -35,7 +35,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .np-story-grid-list > li:where(:not(:has(> :is(.np-story-teaser-row, .np-card)))) {
+  .np-story-grid-list > li:where(:not(:has(> :is(.np-story-teaser-list, .np-card)))) {
     padding-block-start: var(--np-space-3);
     border-block-start: var(--np-line-width) solid var(--np-color-line);
   }

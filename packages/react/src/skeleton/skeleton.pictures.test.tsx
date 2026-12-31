@@ -20,7 +20,7 @@ const Stories = () => (
     </StoryGrid>
     <StoryGrid layout="list" style={{ margin: "48px var(--np-layout-margin) 0" }}>
       {["first", "second", "third"].map((row) => (
-        <StoryTeaser key={row} variant="row" title={<Skeleton />} summary={<Skeleton lines={3} />} />
+        <StoryTeaser key={row} variant="list" title={<Skeleton />} summary={<Skeleton lines={3} />} />
       ))}
     </StoryGrid>
   </SkeletonGroup>

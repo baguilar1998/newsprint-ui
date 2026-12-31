@@ -308,7 +308,7 @@ describe("a list", () => {
   const rows = (count: number) =>
     Array.from({ length: count }, (_, index) => (
       // biome-ignore lint/suspicious/noArrayIndexKey: the list never changes
-      <StoryTeaser key={index} variant="row" title={<a href="#row">Row {index + 1}</a>} details="By our readers" />
+      <StoryTeaser key={index} variant="list" title={<a href="#row">Row {index + 1}</a>} details="By our readers" />
     ));
   const columns = () => getComputedStyle(list()).gridTemplateColumns.split(" ").length;
 
@@ -357,7 +357,7 @@ test.each(["pictures", "list"] as const)("%s: long words stay in 320px with text
   await render(
     <StoryGrid layout={layout}>
       <StoryTeaser
-        variant={layout === "list" ? "row" : "picture"}
+        variant={layout === "list" ? "list" : "picture"}
         title={<a href="#long">Donaudampfschifffahrtsgesellschaftskapitänsmütze</a>}
       />
     </StoryGrid>,

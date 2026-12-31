@@ -164,12 +164,12 @@ export default function Exhibition() {
       <PageSection title="Other shows">
         <StoryGrid layout="list">
           <StoryTeaser
-            variant="row"
+            variant="list"
             title={<a href="#frame">Everything but the Frame</a>}
             details="Kiln Street Gallery, Chicago. Until 7 March"
           />
           <StoryTeaser
-            variant="row"
+            variant="list"
             title={<a href="#looms">Slow Looms</a>}
             details="Museum of Work, Norrköping. Opens 16 January"
           />

@@ -12,7 +12,7 @@ import MissingPictureExample from "./examples/missing-picture.tsx";
 import WithAButtonExample from "./examples/with-a-button.tsx";
 import { StoryTeaser, type StoryTeaserVariant } from "./index.ts";
 
-const variants: StoryTeaserVariant[] = ["picture", "row", "lead", "opinion"];
+const variants: StoryTeaserVariant[] = ["picture", "list", "lead", "opinion"];
 
 const meta = {
   title: "Components/Story teaser",
@@ -47,15 +47,15 @@ const narrow = (Story: () => React.ReactNode) => (
 
 export const Picture: Story = { args: { picture: quiltPicture }, decorators: [narrow] };
 
-export const Row: Story = {
+export const List: Story = {
   args: {
-    variant: "row",
+    variant: "list",
     summary: "Elizabeth Van Horne Clarkson pieced hundreds of cotton hexagons into one quilt.",
   },
   decorators: [narrow],
 };
 
-export const RowWithAPicture: Story = { args: { variant: "row", picture: quiltPicture }, decorators: [narrow] };
+export const ListWithAPicture: Story = { args: { variant: "list", picture: quiltPicture }, decorators: [narrow] };
 
 const lead = {
   variant: "lead",
@@ -113,7 +113,7 @@ export const MissingPicture: Story = {
       <StoryTeaser {...opinion} picture={lostPicture} />
       <div style={{ ...stack, padding: "var(--np-layout-margin)" }}>
         <StoryTeaser title={title} details={details} picture={lostPicture} />
-        <StoryTeaser title={title} details={details} picture={lostPicture} variant="row" />
+        <StoryTeaser title={title} details={details} picture={lostPicture} variant="list" />
         <div>
           <MissingPictureExample />
         </div>
@@ -158,7 +158,7 @@ export const EveryState: Story = {
           {["is-focus", "is-pressed"].map((state) => (
             <StoryTeaser
               key={state}
-              variant="row"
+              variant="list"
               title={
                 <a className={state} href="#quilt">
                   Cut, fold, stitch, repeat, {state.replace("is-", "")}

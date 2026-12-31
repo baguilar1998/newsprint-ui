@@ -22,7 +22,7 @@ const prints: Prints = {
       </>
     ),
   },
-  row: {
+  list: {
     stacked: true,
     shapes: (
       <>
@@ -33,7 +33,7 @@ const prints: Prints = {
       </>
     ),
   },
-  "row-with-a-picture": {
+  "list-with-a-picture": {
     stacked: true,
     shapes: (
       <>

@@ -15,7 +15,7 @@ const lost = "data:,";
 
 const image = (props: ComponentProps<"img"> = {}) => <img src={wide} width={300} height={200} alt="" {...props} />;
 const title = <a href="#tide">High tide</a>;
-const variants: StoryTeaserVariant[] = ["picture", "row", "lead", "opinion"];
+const variants: StoryTeaserVariant[] = ["picture", "list", "lead", "opinion"];
 
 const teaser = () => page.getByRole("article").element() as HTMLElement;
 const find = (name: string) => teaser().querySelector<HTMLElement>(`.np-story-teaser-${name}`)!;
@@ -36,7 +36,7 @@ beforeEach(() => page.viewport(1280, 900));
 describe("words", () => {
   test.each<[StoryTeaserVariant, number, string]>([
     ["picture", 3, "np-heading-large"],
-    ["row", 3, "np-heading-large"],
+    ["list", 3, "np-heading-large"],
     ["lead", 2, "np-heading-lead"],
     ["opinion", 2, "np-heading-display"],
   ])("a %s has a headline of level %i, and another level keeps its size", async (variant, level, size) => {
@@ -134,7 +134,7 @@ describe("picture", () => {
     await inPlace(1000, <StoryTeaser title={title} variant={variant} picture={image({ src: lost })} />);
     await expect.poll(() => getComputedStyle(find("frame")).display).toBe("none");
     expect(boxOf("words").width).toBe(teaser().getBoundingClientRect().width);
-    expect(boxOf("words").top).toBeCloseTo(teaser().getBoundingClientRect().top + (variant === "row" ? 13 : 0), 0);
+    expect(boxOf("words").top).toBeCloseTo(teaser().getBoundingClientRect().top + (variant === "list" ? 13 : 0), 0);
   });
 
   test("it comes back when the picture changes to one that loads", async () => {
@@ -229,7 +229,7 @@ describe("lead and opinion", () => {
     expect(color()).toBe("rgb(169, 200, 247)");
     await screen.rerender(<StoryTeaser title={title} variant="lead" />);
     expect(color()).toBe("rgb(247, 207, 29)");
-    await screen.rerender(<StoryTeaser title={title} variant="row" block="blue" />);
+    await screen.rerender(<StoryTeaser title={title} variant="list" block="blue" />);
     expect(color()).toBe("rgba(0, 0, 0, 0)");
   });
 });

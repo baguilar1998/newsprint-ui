@@ -4,7 +4,7 @@ import { textClass } from "../text/index.ts";
 import { pictureRatio } from "./picture-ratio.ts";
 import { TeaserArticle } from "./teaser-article.tsx";
 
-export type StoryTeaserVariant = "picture" | "row" | "lead" | "opinion";
+export type StoryTeaserVariant = "picture" | "list" | "lead" | "opinion";
 
 export interface StoryTeaserProps extends Omit<ComponentProps<"article">, "title"> {
   /** The headline, as a link to the story. */
@@ -15,7 +15,7 @@ export interface StoryTeaserProps extends Omit<ComponentProps<"article">, "title
   summary?: ReactNode;
   /** The small line under it, such as a story label and the author. */
   details?: ReactNode;
-  /** Picture hangs above the words. Row has a line above it, for lists. Lead and opinion are large, on a block. */
+  /** Picture hangs above the words. List has a line above it, and stands in a list. Lead and opinion are large, on a block. */
   variant?: StoryTeaserVariant;
   /** The name of a block colour for a lead or an opinion, such as blue. Without it, the theme's own. The others have no block. */
   block?: string;
@@ -25,7 +25,7 @@ export interface StoryTeaserProps extends Omit<ComponentProps<"article">, "title
 
 const sizes: Record<StoryTeaserVariant, HeadingSize> = {
   picture: "large",
-  row: "large",
+  list: "large",
   lead: "lead",
   opinion: "display",
 };

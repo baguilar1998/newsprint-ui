@@ -89,7 +89,7 @@ function LargeStoryGrid() {
   return (
     <StoryGrid layout="list">
       {stories.map((title) => (
-        <StoryTeaser key={title} variant="row" title={<a href="#options">{title}</a>} />
+        <StoryTeaser key={title} variant="list" title={<a href="#options">{title}</a>} />
       ))}
     </StoryGrid>
   );
@@ -100,8 +100,8 @@ const sample = (
     layout="list"
     style={{ gridTemplateColumns: "minmax(0, 1fr)", width: "14rem", maxWidth: "90%", marginInline: "auto" }}
   >
-    <StoryTeaser variant="row" title={<a href="#sample">Slow Looms</a>} details="Norrköping" />
-    <StoryTeaser variant="row" title={<a href="#sample">Paper</a>} details="Bristol" />
+    <StoryTeaser variant="list" title={<a href="#sample">Slow Looms</a>} details="Norrköping" />
+    <StoryTeaser variant="list" title={<a href="#sample">Paper</a>} details="Bristol" />
   </StoryGrid>
 );
 
