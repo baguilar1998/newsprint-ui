@@ -67,6 +67,8 @@ export function Canvas({ print, viewBox, children }: { print: Print; viewBox: st
       {children && (
         <div
           ref={work}
+          // An example shows a real form, but its address is not on this site.
+          onSubmit={(event) => event.preventDefault()}
           className={["canvas-work", print.stacked && "canvas-work-stacked", print.edge && "canvas-work-edge"]
             .filter(Boolean)
             .join(" ")}
