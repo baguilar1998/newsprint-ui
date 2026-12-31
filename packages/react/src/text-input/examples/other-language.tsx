@@ -8,11 +8,9 @@ export default function OtherLanguage() {
           type="date"
           name="visite"
           defaultValue="2026-12-18"
-          dateWords={{
-            open: "Choisir une date",
-            previousMonth: "Mois précédent",
-            nextMonth: "Mois suivant",
-          }}
+          calendarText="Choisir une date"
+          previousMonthText="Mois précédent"
+          nextMonthText="Mois suivant"
         />
       </Field>
     </div>

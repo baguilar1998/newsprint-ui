@@ -9,15 +9,10 @@ import { type Day, readLimits, toDay, todayHere, toText } from "./calendar-days.
 import { readLanguage } from "./calendar-language.ts";
 import { typeInto } from "./type-into.ts";
 
-export interface DateWords {
-  /** The button in the field, and the name of the calendar. */
-  open: string;
-  previousMonth: string;
-  nextMonth: string;
-}
-
 export interface DateInputProps {
-  words?: Partial<DateWords>;
+  calendarText?: string;
+  previousMonthText?: string;
+  nextMonthText?: string;
   disabled?: boolean;
   readOnly?: boolean;
   /** The browser's own input, with or without a box around it. */
@@ -34,8 +29,14 @@ const readInput = (input: HTMLInputElement) => ({
 const opensCalendar = ({ key, altKey, ctrlKey, metaKey, shiftKey }: KeyboardEvent) =>
   !ctrlKey && !metaKey && !shiftKey && (altKey ? key === "ArrowDown" : key === " " || key === "F4");
 
-export function DateInput({ words = {}, disabled, readOnly, children }: DateInputProps) {
-  const { open = "Choose a date", previousMonth = "Previous month", nextMonth = "Next month" } = words;
+export function DateInput({
+  calendarText = "Choose a date",
+  previousMonthText = "Previous month",
+  nextMonthText = "Next month",
+  disabled,
+  readOnly,
+  children,
+}: DateInputProps) {
   const calendarId = useId();
   const calendar = useRef<HTMLSpanElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -90,7 +91,7 @@ export function DateInput({ words = {}, disabled, readOnly, children }: DateInpu
           <IconButton
             ref={button}
             variant="text"
-            label={open}
+            label={calendarText}
             disabled={disabled}
             aria-haspopup="dialog"
             popoverTarget={calendarId}
@@ -104,7 +105,7 @@ export function DateInput({ words = {}, disabled, readOnly, children }: DateInpu
             popover="auto"
             role="dialog"
             aria-modal="true"
-            aria-label={open}
+            aria-label={calendarText}
             className="np-calendar"
             onBeforeToggle={beforeToggle}
             onToggle={({ newState }) => {
@@ -112,7 +113,9 @@ export function DateInput({ words = {}, disabled, readOnly, children }: DateInpu
             }}
             onKeyDown={keepFocusInside}
           >
-            {shown && <Calendar {...shown} previousMonth={previousMonth} nextMonth={nextMonth} onChoose={choose} />}
+            {shown && (
+              <Calendar {...shown} previousMonth={previousMonthText} nextMonth={nextMonthText} onChoose={choose} />
+            )}
           </span>
         </>
       )}
