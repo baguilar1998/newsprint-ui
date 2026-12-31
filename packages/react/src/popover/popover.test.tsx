@@ -602,3 +602,12 @@ test("the share example says that the link is copied, and starts again the next 
   await button("Share this story").click();
   await expect.element(page.getByRole("status")).toHaveTextContent("");
 });
+
+test("the types stop a footnote without a mark, or with two", () => {
+  // @ts-expect-error: it needs a number or a word
+  const none = <Footnote>A.</Footnote>;
+  const marks = { number: 1, word: "Berlin" };
+  // @ts-expect-error: not both
+  const both = <Footnote {...marks}>A.</Footnote>;
+  expect([none, both]).toHaveLength(2);
+});

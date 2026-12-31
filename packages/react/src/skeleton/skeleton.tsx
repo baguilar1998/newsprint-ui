@@ -1,6 +1,6 @@
 import type { ComponentProps, CSSProperties } from "react";
 
-export interface SkeletonProps extends Omit<ComponentProps<"span">, "children"> {
+interface SkeletonOptions extends Omit<ComponentProps<"span">, "children"> {
   /** How many lines of words to stand for. The last one is shorter. */
   lines?: number;
   /** The width of the picture to come, in pixels. Give a height too, as on an image. */
@@ -8,6 +8,10 @@ export interface SkeletonProps extends Omit<ComponentProps<"span">, "children"> 
   /** The height of the picture to come, in pixels. */
   height?: number;
 }
+
+/** The docs page shows only the options above, so this has just the rule: a width and a height, or neither. */
+export type SkeletonProps = SkeletonOptions &
+  ({ width: number; height: number } | { width?: undefined; height?: undefined });
 
 export function Skeleton({ lines = 1, width, height, className, style, ...props }: SkeletonProps) {
   const isPicture = Boolean(width && height);

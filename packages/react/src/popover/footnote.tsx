@@ -3,7 +3,7 @@
 import { type ComponentProps, type ReactNode, useId, useRef } from "react";
 import { closeOnLink, closeWhenFocusLeaves, rememberButton } from "./leave.ts";
 
-export interface FootnoteProps extends ComponentProps<"span"> {
+interface FootnoteOptions extends ComponentProps<"span"> {
   /** The number in the sentence. Give each note a number or a word. */
   number?: number | string;
   /** The word that the note explains, in place of a number. */
@@ -13,6 +13,13 @@ export interface FootnoteProps extends ComponentProps<"span"> {
   /** The note: words and links, but no paragraphs or lists, because it stands inside a sentence. */
   children: ReactNode;
 }
+
+/** The docs page shows only the options above, so this has just the rule: a number or a word, and not both. */
+export type FootnoteProps = FootnoteOptions &
+  (
+    | { number: number | string; word?: undefined }
+    | { number?: undefined; word: Exclude<ReactNode, boolean | null | undefined> }
+  );
 
 // React leaves this attribute out in the browser.
 const startHere = (note: HTMLElement | null) => note?.setAttribute("autofocus", "");
