@@ -248,3 +248,11 @@ describe("colour", () => {
     expect(getComputedStyle(find(".np-skeleton-picture")).backgroundColor).toBe(wall);
   });
 });
+
+test("the types stop a picture with only one of its sizes", () => {
+  // @ts-expect-error: it needs a height
+  const wide = <Skeleton width={320} />;
+  // @ts-expect-error: it needs a width
+  const high = <Skeleton height={200} />;
+  expect([wide, high]).toHaveLength(2);
+});
