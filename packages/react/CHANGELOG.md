@@ -1,5 +1,21 @@
 # newsprint-ui
 
+## 0.4.0
+
+### Minor Changes
+
+- [#28](https://github.com/baguilar1998/newsprint-ui/pull/28) [`44f6bc4`](https://github.com/baguilar1998/newsprint-ui/commit/44f6bc4cb626383044839e7ab895b6c1a79df1fe) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Add ImageViewer and ImageViewerPicture, to look closely at a picture. Each picture gets a button in its corner that opens it over the
+  whole window, uncropped, with its caption and credit. Readers zoom and move around with buttons, fingers, a mouse or the keyboard, and
+  go on to the other pictures of the story. A larger file loads only when somebody opens it. Also add `ZoomInIcon` and `ZoomOutIcon`.
+
+- [#27](https://github.com/baguilar1998/newsprint-ui/pull/27) [`a9b4084`](https://github.com/baguilar1998/newsprint-ui/commit/a9b408495e262a1bb4e4274258814d75000a9827) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Add Popover, a small panel beside the button that was pressed, for a few links, ways to share or a short explanation. It takes the place
+  of the tooltip and the menu of other libraries, opens on a press and also before JavaScript starts, and closes when a reader follows a
+  link in it. `Footnote` puts one inside a sentence, on a number or on a hard word, and prints the note in brackets.
+
+- [#26](https://github.com/baguilar1998/newsprint-ui/pull/26) [`0660b81`](https://github.com/baguilar1998/newsprint-ui/commit/0660b8100231386a72e0d1dc3f2c201802caae78) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Add SearchField, for the search of a magazine or a museum. It has a button that searches and one that empties the box, and shows the
+  suggestions that you give it while someone types. A suggestion is a link to a page or words to search for, with a soft second line. It
+  works in a Field, a Dialog and a header, with the `Link` of your router, and before JavaScript starts it is a normal form.
+
 ## 0.3.0
 
 ### Minor Changes
