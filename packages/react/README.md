@@ -40,7 +40,7 @@ It names its fonts but does not include them: Besley, Source Serif 4 and Archivo
 
 ## Versions
 
-It is early work. While the version starts with 0, a new minor version, such as 0.2.0, can change names and options. The [Releases](https://newsprint-ui.netlify.app/releases/) page says what to do for each one.
+A change that can break your site comes only in a new major version, such as 2.0. The [Releases](https://newsprint-ui.netlify.app/releases/) page says what to do for each one.
 
 ## Help and contribute
 

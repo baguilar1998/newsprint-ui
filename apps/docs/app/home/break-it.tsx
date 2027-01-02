@@ -166,7 +166,7 @@ export function BreakIt() {
         <ShowPage happened={happened} />
       </div>
       <div className="stack">
-        <Text>It is early work. You could be the first to make something with it.</Text>
+        <Text>You could be the first to make something with it.</Text>
         <div className="hero-links">
           <Link className={buttonClass({ variant: "main" })} to="/start">
             Get started

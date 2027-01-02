@@ -107,21 +107,20 @@ you make on a Mac or Windows stay on your computer. To make new ones without Lin
 
 ## Version numbers
 
-| The change                                                  | Before 1.0 | From 1.0 |
-| ----------------------------------------------------------- | ---------- | -------- |
-| A fix                                                       | patch      | patch    |
-| A small addition that breaks nothing, such as a new option  | patch      | minor    |
-| A new component                                             | minor      | minor    |
-| A new look on purpose: other colours, sizes, space or type  | minor      | minor    |
-| Something that can break a site                             | minor      | major    |
+| The change                                                  | Choose |
+| ----------------------------------------------------------- | ------ |
+| A fix                                                       | patch  |
+| A small addition that breaks nothing, such as a new option  | minor  |
+| A new component                                             | minor  |
+| A new look on purpose: other colours, sizes, space or type  | minor  |
+| Something that can break a site                             | major  |
 
-**It breaks a site** if it renames or removes a component, option, CSS class, data attribute, token or file that people import, or
-if it needs a newer React. Start that changeset with `Breaking:` and say how to update, with the old and the new code.
+**It breaks a site** if it renames or removes a component, an option or a file that people import, or a CSS class, data attribute or
+CSS variable that the docs name, or if it needs a newer React. Classes and variables that the docs do not name can change in any
+version, so name one in the docs only if it should stay. Start that changeset with `Breaking:` and say how to update, with the old and the new code.
 
 **A change people can see** is a fix when the old look was a mistake: it did not match the docs or the design, or it was hard to
 read. If the old look was right and we now want another, it is a new look. Say in the changeset what people will see. If a new look
 can push other things on a page out of place, or a CSS variable gets another meaning, treat it as something that can break a site.
-
-Before 1.0, do not choose "major". It would release 1.0, so a check stops it.
 
 By sending a change you agree that it is published under the MIT licence.

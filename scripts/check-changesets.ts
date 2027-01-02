@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readdir, readFile } from "node:fs/promises";
 
 /** Turn this on in the pull request that is meant to release 1.0. */
-const planned1 = false;
+const planned1 = true;
 
 const steps = ["patch", "minor", "major"];
 const manifestPath = "packages/react/package.json";
