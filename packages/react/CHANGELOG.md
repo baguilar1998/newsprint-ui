@@ -1,5 +1,40 @@
 # newsprint-ui
 
+## 1.0.0
+
+### Major Changes
+
+- [#34](https://github.com/baguilar1998/newsprint-ui/pull/34) [`c88e28d`](https://github.com/baguilar1998/newsprint-ui/commit/c88e28d0d2d54d375bfba18906cb8e6a52c0d6bc) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Newsprint UI 1.0. From now on, a change that can break your site comes only in a new major version, such as 2.0. That holds for every
+  component, option and file, and for every CSS class, data attribute and CSS variable that the docs name. The Releases page has a guide
+  for coming from 0.x.
+
+### Minor Changes
+
+- [#35](https://github.com/baguilar1998/newsprint-ui/pull/35) [`c88c0df`](https://github.com/baguilar1998/newsprint-ui/commit/c88c0df3417c3d869bcbb91fae29130fd4c3dc44) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Breaking: remove `newsprint-ui/themes/bevy.css`. It is the theme of one site, and not part of a library for every site. If you use it,
+  copy `node_modules/newsprint-ui/dist/themes/bevy.css` from version 0.4 into your own project, and import it from there.
+
+- [#36](https://github.com/baguilar1998/newsprint-ui/pull/36) [`deab7b4`](https://github.com/baguilar1998/newsprint-ui/commit/deab7b47f3bfb7d2b97e7619d3afdd436520e332) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Breaking: the words of the calendar in TextInput are options of their own, as in every other component. Write
+  `calendarText="…" previousMonthText="…" nextMonthText="…"` in place of
+  `dateWords={{ open: "…", previousMonth: "…", nextMonth: "…" }}`. The type `DateWords` is gone.
+
+- [#40](https://github.com/baguilar1998/newsprint-ui/pull/40) [`ee1fd64`](https://github.com/baguilar1998/newsprint-ui/commit/ee1fd648552f2bc5f50344952afd785aca3ee976) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Breaking: two names are the same as elsewhere. The middle size of Avatar is `size="base"`, not `size="medium"`, and its CSS class is
+  `np-avatar-base`. The type `ControlProps`, for `useFieldControl`, is `FieldControlProps`.
+
+- [#33](https://github.com/baguilar1998/newsprint-ui/pull/33) [`573e959`](https://github.com/baguilar1998/newsprint-ui/commit/573e959a7a0fc868d28f32231d2a80c62d12f1b4) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Add print styles. On paper, words are dark also when the page is dark on a screen, and a picture and its caption stay together. The
+  pictures of a Carousel or a StoryGrid that scroll sideways go on in the next row, and the closed parts of an Accordion are open. Buttons,
+  the links in SiteHeader and SiteFooter, Pagination and SkipLink are left out, and so is a SiteFooter without a `note`.
+
+- [#37](https://github.com/baguilar1998/newsprint-ui/pull/37) [`10b7cc3`](https://github.com/baguilar1998/newsprint-ui/commit/10b7cc3a79626f63e6d05fdfc09f56af63d554ba) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Breaking: SearchField is written like the other components. Its `countText` gets an object, as in Carousel, ImageViewer and
+  Questionnaire: write `countText={({ total }) => …}` in place of `countText={(count) => …}`. The type `SearchSuggestion` is
+  `SearchFieldSuggestion`, and `SuggestionLinkProps` is `SearchFieldLinkProps`.
+
+- [#39](https://github.com/baguilar1998/newsprint-ui/pull/39) [`d2699ce`](https://github.com/baguilar1998/newsprint-ui/commit/d2699cec533d979285b7a7edacee9a1864c4207b) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Breaking: two mistakes no longer pass the type check. Give `Footnote` a `number` or a `word`, and not both: without them, a screen
+  reader said "Note undefined". Give `Skeleton` a `width` and a `height`, or neither: with one of them, it was a line of text. Both props
+  are types now, so write `type MyProps = FootnoteProps & { … }` in place of `interface MyProps extends FootnoteProps`.
+
+- [#38](https://github.com/baguilar1998/newsprint-ui/pull/38) [`e519378`](https://github.com/baguilar1998/newsprint-ui/commit/e51937850682128f63431ecfeac6f28b8f5f48f7) Thanks [@baguilar1998](https://github.com/baguilar1998)! - Breaking: the StoryTeaser that stands in a list is `variant="list"`, not `variant="row"`. "Row" now always means side by side, as in
+  `<Carousel layout="row">`. The CSS class `np-story-teaser-row` is `np-story-teaser-list`.
+
 ## 0.4.0
 
 ### Minor Changes
