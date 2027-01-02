@@ -240,17 +240,17 @@ importers:
         specifier: 6.44.5
         version: 6.44.5
       '@fontsource/archivo':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 6.0.1
+        version: 6.0.1
       '@fontsource/besley':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 6.0.0
+        version: 6.0.0
       '@fontsource/libre-franklin':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 6.0.1
+        version: 6.0.1
       '@fontsource/source-serif-4':
-        specifier: 5.3.2
-        version: 5.3.2
+        specifier: 6.0.2
+        version: 6.0.2
       '@lezer/highlight':
         specifier: 1.2.5
         version: 1.2.5
@@ -312,17 +312,17 @@ importers:
   apps/storybook:
     devDependencies:
       '@fontsource/archivo':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 6.0.1
+        version: 6.0.1
       '@fontsource/besley':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 6.0.0
+        version: 6.0.0
       '@fontsource/libre-franklin':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 6.0.1
+        version: 6.0.1
       '@fontsource/source-serif-4':
-        specifier: 5.3.2
-        version: 5.3.2
+        specifier: 6.0.2
+        version: 6.0.2
       '@newsprint-ui/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
@@ -369,17 +369,17 @@ importers:
   packages/react:
     devDependencies:
       '@fontsource/archivo':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 6.0.1
+        version: 6.0.1
       '@fontsource/besley':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 6.0.0
+        version: 6.0.0
       '@fontsource/libre-franklin':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 6.0.1
+        version: 6.0.1
       '@fontsource/source-serif-4':
-        specifier: 5.3.2
-        version: 5.3.2
+        specifier: 6.0.2
+        version: 6.0.2
       '@newsprint-ui/tokens':
         specifier: workspace:*
         version: link:../tokens
@@ -846,17 +846,17 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/archivo@5.3.1':
-    resolution: {integrity: sha512-SLs+3vQMMo7NFsXwt+gP+ufJnpuCQHRetBGzPqMyIalxUIkb9s2R6KZXIv8SwON8ujPYT4qBAPh3SO8wKm0ffw==}
+  '@fontsource/archivo@6.0.1':
+    resolution: {integrity: sha512-M9Qwyxxm6uIOa6KEyoBc//WXbjFCpbagTEfuR0693RCtyUji16eS1s7Pe/BDQW+lo9glTUIjtP97hUbQlrd0KA==}
 
-  '@fontsource/besley@5.3.1':
-    resolution: {integrity: sha512-YDW0/BTAv1xBTGSx2r7l/KLHfEdN+WFRtOiPLzqqdob7juXliBWz4OpaX9t8Vp2yMevfN+wqk0xzpg29BTT2Ow==}
+  '@fontsource/besley@6.0.0':
+    resolution: {integrity: sha512-5tpLK+dOb9FCl2lF1I2R6PiZp/buxzGGwQZnCLIIYgjo9LDRJY5cE/2csWXu9hT4ImHIX+4CBzsW63ucSZeD8w==}
 
-  '@fontsource/libre-franklin@5.3.1':
-    resolution: {integrity: sha512-xLKwMuE5vshuav1QVumzBAUIBkwozkZSVLk7H76y3fAre6xVlgQ4h2Ol8+8wI0MQ92IuOERCmmI8P8KLNM/5Tg==}
+  '@fontsource/libre-franklin@6.0.1':
+    resolution: {integrity: sha512-Fxcd3ySBhSdEZ3ZEI5PUr1bkF9QivdCnoWo0tCDMDLydoG4xyj3eMNsz0JsKBdkaSmkyTRdcFazxzfpgJAf/Bw==}
 
-  '@fontsource/source-serif-4@5.3.2':
-    resolution: {integrity: sha512-HA1ODuOAOy/gNDqPIqzFA9R6d0zmqtpHVBnhZzDBfvWVodYSy57CD0V5hHdduZ+67YV6w10tZqJ2ngrUAwuWKQ==}
+  '@fontsource/source-serif-4@6.0.2':
+    resolution: {integrity: sha512-HwTZsGKcDz1sfZpQdXyxc8CM1/HJ6m0O9IvUjsw7uSNe/q9Xmy9dCVS6VzPPeTDOf6xPdzk/BkL57fxlxuLOVw==}
 
   '@humanwhocodes/momoa@3.3.16':
     resolution: {integrity: sha512-DCWRt3+bpkqufboz3ITteXTTK/O59SZ9g+j3uuzhgcS7gk5QzWVN38ghNpXfwRJmyG3JIpBwR2sonTlgw7fE+A==}
@@ -3640,13 +3640,13 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource/archivo@5.3.1': {}
+  '@fontsource/archivo@6.0.1': {}
 
-  '@fontsource/besley@5.3.1': {}
+  '@fontsource/besley@6.0.0': {}
 
-  '@fontsource/libre-franklin@5.3.1': {}
+  '@fontsource/libre-franklin@6.0.1': {}
 
-  '@fontsource/source-serif-4@5.3.2': {}
+  '@fontsource/source-serif-4@6.0.2': {}
 
   '@humanwhocodes/momoa@3.3.16': {}
 
