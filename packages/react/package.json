@@ -59,10 +59,10 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@fontsource/archivo": "5.3.1",
-    "@fontsource/besley": "5.3.1",
-    "@fontsource/libre-franklin": "5.3.1",
-    "@fontsource/source-serif-4": "5.3.2",
+    "@fontsource/archivo": "6.0.1",
+    "@fontsource/besley": "6.0.0",
+    "@fontsource/libre-franklin": "6.0.1",
+    "@fontsource/source-serif-4": "6.0.2",
     "@newsprint-ui/tokens": "workspace:*",
     "@storybook/react-vite": "11.1.2",
     "@types/react": "19.3.4",
